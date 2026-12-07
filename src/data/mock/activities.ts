@@ -1,4 +1,4 @@
-import { placeholderImage as img } from "@/utils/placeholder";
+
 import type { Activity } from "@/types/content";
 import HelpInEducation from "@/data/image/activites/HelpInEducation.png";
 import MedicalHelp from "@/data/image/activites/MedicalHelp.png";

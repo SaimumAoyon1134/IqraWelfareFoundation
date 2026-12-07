@@ -1,4 +1,4 @@
-import { placeholderImage as img } from "@/utils/placeholder";
+
 import type { Campaign } from "@/types/content";
 import HelpInEducation from "@/data/image/activites/HelpInEducation.png";
 import HelpInCriticalSituation from "@/data/image/activites/HelpInCriticalSituation.png";

@@ -1,13 +1,13 @@
 import { memo } from "react";
 import { Link } from "react-router-dom";
 import { Button, Card, LazyImage } from "@/components/common";
-import { ACTIVITY_ICONS } from "./activityIcons";
+
 import { useLanguage } from "@/hooks/useLanguage";
 import type { Activity } from "@/types/content";
 
 export const ActivityCard = memo(function ActivityCard({ activity }: { activity: Activity }) {
   const { t, language } = useLanguage();
-  const Icon = ACTIVITY_ICONS[activity.icon];
+
   const title = activity.title[language];
   const to = `/activities/${activity.slug}`;
   return (

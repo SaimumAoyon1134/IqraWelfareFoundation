@@ -1,12 +1,12 @@
 import { memo } from "react";
-import { Badge, Button, Card, LazyImage, ProgressBar } from "@/components/common";
+import {  Button, Card, LazyImage } from "@/components/common";
 import { useLanguage } from "@/hooks/useLanguage";
 import type { Campaign } from "@/types/content";
 
 /** `onDonate` scrolls within the donation page; without it the button links to /donations. */
 export const CampaignCard = memo(function CampaignCard({ campaign, onDonate }: { campaign: Campaign; onDonate?: () => void }) {
   const { t, language } = useLanguage();
-  const c = t.home.campaigns;
+
   const title = campaign.title[language];
   return (
     <Card interactive className="flex h-full w-full flex-col">
