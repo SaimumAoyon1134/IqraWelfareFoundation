@@ -1,0 +1,9 @@
+{
+  "name": "Iqra Welfare Foundation",
+  "short_name": "Iqra Welfare",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAF7",
+  "theme_color": "#14532D",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

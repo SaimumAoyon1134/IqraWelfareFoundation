@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* Design tokens: Iqra Welfare Foundation palette */
+@theme {
+  --color-forest: #14532d;
+  --color-forest-dark: #0e3f21;
+  --color-gold-soft: #f6ecc9;
+  --color-mist: #eef4ef;
+  --color-emerald: #16a34a;
+  --color-gold: #d4a017;
+  --color-paper: #fafaf7;
+  --color-ink: #1f2937;
+
+  --font-display: "Fraunces", "Hind Siliguri", Georgia, serif;
+  --shadow-soft: 0 1px 2px rgb(20 83 45 / .06), 0 8px 24px -8px rgb(20 83 45 / .14);
+  --shadow-lift: 0 2px 4px rgb(20 83 45 / .06), 0 18px 40px -12px rgb(20 83 45 / .26);
+  --font-sans: "Source Sans 3", "Hind Siliguri", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* Bangla needs extra line-height for matras and conjuncts */
+  html[lang="bn"] body { line-height: 1.8; }
+  html[lang="bn"] h1, html[lang="bn"] h2, html[lang="bn"] h3 { line-height: 1.35; letter-spacing: 0; }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+}
+
+/* Type scale (fluid). Headings use the display face, body uses sans. */
+@utility text-h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.5rem, 1.6rem + 4vw, 4.75rem); line-height: 1.05; letter-spacing: -0.02em; }
+@utility text-h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.875rem, 1.4rem + 2vw, 3rem); line-height: 1.15; letter-spacing: -0.015em; }
+@utility text-h3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.25rem, 1.1rem + .7vw, 1.625rem); line-height: 1.25; }
+@utility text-lead { font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); line-height: 1.65; }
+@utility skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--color-forest); color: #fff; padding: .75rem 1rem; border-radius: .5rem; }

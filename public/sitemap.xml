@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.org</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://example.org/about</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://example.org/organizational-body</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://example.org/activities</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://example.org/news</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://example.org/notices</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://example.org/gallery</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://example.org/gallery/videos</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://example.org/contact</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://example.org/donations</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://example.org/activities/educational-assistance</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://example.org/activities/medical-assistance</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://example.org/activities/food-distribution</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://example.org/activities/poverty-alleviation</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://example.org/activities/emergency-disaster-relief</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://example.org/activities/community-development</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://example.org/activities/winter-clothing-distribution</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://example.org/activities/social-awareness-programs</loc><lastmod>2026-12-07</lastmod></url>
+</urlset>

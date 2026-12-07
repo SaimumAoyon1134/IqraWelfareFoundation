@@ -1,0 +1,34 @@
+// Generates public/sitemap.xml and public/robots.txt. Runs automatically before `npm run build`.
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+
+function envValue(name) {
+  if (process.env[name]) return process.env[name];
+  for (const file of [".env.production.local", ".env.production", ".env.local", ".env"]) {
+    if (!existsSync(file)) continue;
+    const m = readFileSync(file, "utf8").match(new RegExp(`^${name}=(.*)$`, "m"));
+    if (m && m[1].trim()) return m[1].trim();
+  }
+  return "";
+}
+
+const site = (envValue("VITE_SITE_URL") || "https://example.org").replace(/\/$/, "");
+if (site === "https://example.org") console.warn("[sitemap] VITE_SITE_URL is not set: using https://example.org. Set it in .env.production.");
+
+const read = (f) => readFileSync(f, "utf8");
+const all = (src, re) => [...src.matchAll(re)].map((m) => m[1]);
+
+// Pages come from the navigation config; detail pages from the data files.
+const pages = all(read("src/data/site.ts"), /path:\s*"(\/[^"]*)"/g);
+const activities = all(read("src/data/mock/activities.ts"), /slug:\s*"([^"]+)"/g).map((s) => `/activities/${s}`);
+// Slugs starting with "sample-" are placeholder content and stay out of the sitemap.
+const news = all(read("src/data/mock/news.ts"), /slug:\s*"([^"]+)"/g).filter((s) => !s.startsWith("sample-")).map((s) => `/news/${s}`);
+
+const urls = [...new Set([...pages, ...activities, ...news])];
+const today = new Date().toISOString().slice(0, 10);
+const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+  .map((u) => `  <url><loc>${site}${u === "/" ? "" : u}</loc><lastmod>${today}</lastmod></url>`)
+  .join("\n")}\n</urlset>\n`;
+
+writeFileSync("public/sitemap.xml", xml);
+writeFileSync("public/robots.txt", `User-agent: *\nAllow: /\nDisallow: /design-system\n\nSitemap: ${site}/sitemap.xml\n`);
+console.log(`[sitemap] ${urls.length} URLs written for ${site}`);
