@@ -17,7 +17,7 @@ const BODY = {
 export const NEWS: NewsItem[] = [
   {
     id: "n1",
-    slug: "details",
+    slug: "Welfare of Humanity",
     category: "event",
     isSample: false,
     date: "2026-11-28",
@@ -34,7 +34,7 @@ export const NEWS: NewsItem[] = [
   },
   {
     id: "n2",
-    slug: "details",
+    slug: "our foundation have officially begun",
     category: "event",
     isSample: false,
     date: "2026-12-05",
@@ -83,14 +83,14 @@ Through this small initiative, we hope to bring some relief to families in need.
   },
     {
     id: "n3",
-    slug: "details",
+    slug: "Winter Clothing Distribution Campaigngit ",
     category: "announcement",
     isSample: false,
     date: "2026-12-19",
     image: winterclothes,
     body: BODY,
     title: {
-      en: "The activities of our foundation have officially begun.",
+      en: "",
       bn: "হাড়কাঁপানো শীতে আপনার একটুখানি সহযোগিতা বাঁচাতে পারে একটি প্রাণ!",
     },
     excerpt: {
