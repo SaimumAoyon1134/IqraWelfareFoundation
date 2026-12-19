@@ -13,7 +13,7 @@ export default function AboutPage() {
       <MissionVision />
       <CoreValues />
       <GoalsList />
-      <Timeline />
+      {/* <Timeline /> */}
       <Commitment />
     </>
   );

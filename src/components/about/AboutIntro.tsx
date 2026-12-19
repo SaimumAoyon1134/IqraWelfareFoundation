@@ -1,8 +1,7 @@
 import { LazyImage, Reveal, Section, SectionHeading } from "@/components/common";
 import { useLanguage } from "@/hooks/useLanguage";
-import { placeholderImage } from "@/utils/placeholder";
 
-const INTRO_IMAGE = placeholderImage(61, "green", 1000, 800);
+import INTRO_IMAGE  from "/Users/saimumislam/Downloads/iqra-welfare-foundation foundation/src/data/image/general/logo.png";
 
 export function AboutIntro() {
   const { t } = useLanguage();
@@ -18,7 +17,7 @@ export function AboutIntro() {
           </div>
         </Reveal>
         <Reveal delay={0.1}>
-          <LazyImage src={INTRO_IMAGE} alt={a.introTitle} aspect="aspect-[5/4]" className="rounded-3xl shadow-lift" sizes="(min-width:1024px) 45vw, 100vw" />
+          <LazyImage src={INTRO_IMAGE} alt={a.introTitle} aspect="aspect-[5/4]" className="rounded-full md:w-80 lg:h-150 lg:w-150 md:h-80 rounded-full shadow-lift" />
         </Reveal>
       </div>
     </Section>

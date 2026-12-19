@@ -1,3 +1,4 @@
+
 type Tone = "green" | "gold" | "mist";
 const PALETTE: Record<Tone, [string, string, string]> = {
   green: ["#0e3f21", "#14532D", "#16A34A"],

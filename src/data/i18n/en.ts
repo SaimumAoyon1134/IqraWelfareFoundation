@@ -31,7 +31,7 @@ export const en = {
   },
   categories: { news: "News", announcement: "Announcement", event: "Event" },
   home: {
-    heroTitle: "Together, We Can Make a Difference.",
+    heroTitle: "Together, we stand in the service of humanity.",
     heroText:
       "Iqra Welfare Foundation is a nonprofit humanitarian organization dedicated to serving humanity.",
     exploreCta: "Explore Our Activities",
@@ -39,9 +39,9 @@ export const en = {
       title: "Who we are",
       text: "Iqra Welfare Foundation is a nonprofit humanitarian organization. We work to serve people in need with compassion, honesty and transparency.",
       missionTitle: "Our mission",
-      mission: "Serving the Humanity.",
+      mission: "The mission of Iqra Welfare Foundation is to stand beside orphans, the underprivileged, vulnerable individuals, and disadvantaged communities by providing essential support in food, clean water, clothing, education, healthcare, and other basic necessities. The foundation also strives to create educational opportunities for underprivileged children, support widows, the elderly, and persons with disabilities, provide emergency relief and rehabilitation during disasters, and improve livelihoods through skills development and self-employment opportunities. By encouraging people from all walks of life to participate in voluntary service, charitable giving, and humanitarian activities, the foundation is committed to upholding honesty, trustworthiness, transparency, impartiality, and accountability while safeguarding human dignity, rights, and privacy. Ultimately, it seeks to build a compassionate and welfare-oriented society founded on mutual cooperation, empathy, and humanitarian values.",
       visionTitle: "Our vision",
-      vision: "A society where every person is treated with dignity and no one is left without help.",
+      vision: "To stand beside orphans, the destitute, and underprivileged helpless people in society, and to build a benevolent, humane, and enlightened society.",
       cta: "Learn More",
     },
     impact: {
@@ -92,9 +92,9 @@ export const en = {
     intro2: "We bring together volunteers and supporters to help people in need through education, healthcare, food, relief and community work.",
     missionTitle: "Our Mission",
     mission: "Serving the Humanity.",
-    missionText: "We serve people in need with compassion, honesty and transparency.",
+    missionText: "The mission of Iqra Welfare Foundation is to stand beside orphans, the underprivileged, vulnerable individuals, and disadvantaged communities by providing essential support in food, clean water, clothing, education, healthcare, and other basic necessities. The foundation also strives to create educational opportunities for underprivileged children, support widows, the elderly, and persons with disabilities, provide emergency relief and rehabilitation during disasters, and improve livelihoods through skills development and self-employment opportunities. By encouraging people from all walks of life to participate in voluntary service, charitable giving, and humanitarian activities, the foundation is committed to upholding honesty, trustworthiness, transparency, impartiality, and accountability while safeguarding human dignity, rights, and privacy. Ultimately, it seeks to build a compassionate and welfare-oriented society founded on mutual cooperation, empathy, and humanitarian values.",
     visionTitle: "Our Vision",
-    vision: "A society where every person is treated with dignity and no one is left without help.",
+    vision: "To stand beside orphans, the destitute, and underprivileged helpless people in society, and to build a benevolent, humane, and enlightened society..",
     valuesTitle: "Our Core Values",
     valuesText: "The principles that guide every decision we make.",
     values: {

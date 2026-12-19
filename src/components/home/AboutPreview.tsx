@@ -1,5 +1,5 @@
 import { Button, LazyImage, Reveal, Section, SectionHeading } from "@/components/common";
-import { aboutSrc } from "@/data/media";
+import aboutSrc  from "/Users/saimumislam/Downloads/iqra-welfare-foundation foundation/src/data/image/general/logo.png";
 import { useLanguage } from "@/hooks/useLanguage";
 
 export function AboutPreview() {
@@ -9,7 +9,7 @@ export function AboutPreview() {
     <Section labelledBy="about-title">
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <Reveal>
-          <LazyImage src={aboutSrc} alt={a.title} aspect="aspect-[4/5]" className="mx-auto max-w-md rounded-3xl shadow-lift lg:max-w-none" sizes="(min-width:1024px) 40vw, 90vw" />
+          <LazyImage src={aboutSrc} alt={a.title}  className="mx-auto max-w-md md:w-80 lg:h-150 lg:w-150 md:h-80 rounded-full shadow-lift lg:max-w-none"  />
         </Reveal>
         <Reveal delay={0.1}>
           <SectionHeading id="about-title" title={a.title} description={a.text} />
