@@ -1,5 +1,5 @@
 import { Button, LazyImage, Reveal, Section, SectionHeading } from "@/components/common";
-import aboutSrc  from "/Users/saimumislam/Downloads/iqra-welfare-foundation foundation/src/data/image/general/logo.png";
+import aboutSrc  from "@/data/image/general/logo.png";
 import { useLanguage } from "@/hooks/useLanguage";
 
 export function AboutPreview() {

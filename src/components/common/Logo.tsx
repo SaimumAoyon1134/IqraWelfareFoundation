@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { cn } from "@/utils/cn";
 import { useLanguage } from "@/hooks/useLanguage";
-import logo from "/Users/saimumislam/Downloads/iqra-welfare-foundation foundation/src/data/image/general/logo.png";
+import logo from "@/data/image/general/logo.png";
 /** Placeholder mark (open book + leaf). Replace with the official logo when provided. */
 export function LogoMark({ className }: { className?: string }) {
   return (

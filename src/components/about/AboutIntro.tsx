@@ -1,7 +1,7 @@
 import { LazyImage, Reveal, Section, SectionHeading } from "@/components/common";
 import { useLanguage } from "@/hooks/useLanguage";
 
-import INTRO_IMAGE  from "/Users/saimumislam/Downloads/iqra-welfare-foundation foundation/src/data/image/general/logo.png";
+import INTRO_IMAGE  from "@/data/image/general/logo.png";
 
 export function AboutIntro() {
   const { t } = useLanguage();

@@ -1,12 +1,12 @@
 
 import { formatNumber } from "@/utils/format";
 import type { GalleryPhoto, PhotoCategory } from "@/types/content";
-import img from "/Users/saimumislam/Downloads/iqra-welfare-foundation foundation/src/data/image/foundationActivityImg/image.png";
-import img1 from "/Users/saimumislam/Downloads/iqra-welfare-foundation foundation/src/data/image/foundationActivityImg/image copy.png";
-import img2 from "/Users/saimumislam/Downloads/iqra-welfare-foundation foundation/src/data/image/foundationActivityImg/image copy 2.png";
-import img3 from "/Users/saimumislam/Downloads/iqra-welfare-foundation foundation/src/data/image/foundationActivityImg/image copy 3.png";
-import img4 from "/Users/saimumislam/Downloads/iqra-welfare-foundation foundation/src/data/image/foundationActivityImg/image copy 4.png";
-import img5 from "/Users/saimumislam/Downloads/iqra-welfare-foundation foundation/src/data/image/foundationActivityImg/image copy 5.png";
+import img from "@/data/image/foundationActivityImg/image.png";
+import img1 from "@/data/image/foundationActivityImg/image copy.png";
+import img2 from "@/data/image/foundationActivityImg/image copy 2.png";
+import img3 from "@/data/image/foundationActivityImg/image copy 3.png";
+import img4 from "@/data/image/foundationActivityImg/image copy 4.png";
+import img5 from "@/data/image/foundationActivityImg/image copy 5.png";
 type Tone = "green" | "gold" | "mist";
 const SPEC: [PhotoCategory, number, number, Tone][] = [
   ["relief", 1200, 800, "green"], ["relief", 800, 1100, "gold"], ["relief", 900, 900, "mist"],
