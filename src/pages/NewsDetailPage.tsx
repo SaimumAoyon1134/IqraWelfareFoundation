@@ -1,5 +1,5 @@
-import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, CalendarDays, MapPin, Tag } from "lucide-react";
+import { useParams } from "react-router-dom";
+import {  CalendarDays, MapPin } from "lucide-react";
 import {
   Badge,
   Button,
@@ -23,7 +23,7 @@ import NotFoundPage from "./NotFoundPage";
 export default function NewsDetailPage() {
   const { slug } = useParams();
   const { t, language } = useLanguage();
-  const { news, loading, error, reload, getBySlug } = useNews();
+  const {  loading, error, reload, getBySlug } = useNews();
   const item = getBySlug(slug);
   if (error && !item)
     return (
@@ -36,14 +36,7 @@ export default function NewsDetailPage() {
 
   const p = t.newsPage;
   const title = item.title[language];
-  const related = [...news]
-    .filter((n) => n.id !== item.id)
-    .sort(
-      (a, b) =>
-        Number(b.category === item.category) -
-          Number(a.category === item.category) || b.date.localeCompare(a.date),
-    )
-    .slice(0, 3);
+ 
 
   return (
     <>

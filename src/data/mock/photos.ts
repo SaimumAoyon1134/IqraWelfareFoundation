@@ -1,4 +1,4 @@
-import { placeholderImage } from "@/utils/placeholder";
+
 import { formatNumber } from "@/utils/format";
 import type { GalleryPhoto, PhotoCategory } from "@/types/content";
 import img from "/Users/saimumislam/Downloads/iqra-welfare-foundation foundation/src/data/image/foundationActivityImg/image.png";
@@ -23,7 +23,7 @@ const IMAGES = [
 ] as const;
 
 export const PHOTOS: GalleryPhoto[] = SPEC.map(
-  ([category, width, height, tone], i) => {
+  ([category, width, height], i) => {
     const image = IMAGES[i];
 
     if (!image) {

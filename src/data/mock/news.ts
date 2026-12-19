@@ -12,7 +12,6 @@ const BODY = {
     "কারা জড়িত, কী ঘটেছে বা ঘটবে এবং মানুষ কীভাবে অংশ নিতে পারে, এসব তথ্য যোগ করুন।",
   ],
 };
-const VENUE = { en: "Venue to be announced", bn: "স্থান ঘোষণা করা হবে" };
 
 /** SAMPLE items so layouts and filters can be reviewed. Replace with official news and remove `isSample`. */
 export const NEWS: NewsItem[] = [

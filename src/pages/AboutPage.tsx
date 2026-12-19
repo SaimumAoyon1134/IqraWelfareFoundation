@@ -1,6 +1,6 @@
 import { PageHero } from "@/components/common";
 import { Seo } from "@/components/common/Seo";
-import { AboutIntro, Commitment, CoreValues, GoalsList, MissionVision, Timeline } from "@/components/about";
+import { AboutIntro, Commitment, CoreValues, GoalsList, MissionVision } from "@/components/about";
 import { useLanguage } from "@/hooks/useLanguage";
 
 export default function AboutPage() {
