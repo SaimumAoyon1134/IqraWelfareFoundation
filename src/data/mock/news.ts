@@ -1,7 +1,7 @@
 import type { NewsItem } from "@/types/content";
 import oldPeopleHelping from "@/data/image/foundationActivityImg/image copy 5.png";
 import activityBegun from "@/data/image/foundationActivityImg/image copy 2.png";
-import winterclothes from "@/data/image/activites/WinterCloths.png"
+import winterclothes from "@/data/image/activites/WinterCloths.png";
 const BODY = {
   en: [
     "This is placeholder content. Replace it with the full text of an official story, announcement or event description.",
@@ -81,9 +81,9 @@ Through this small initiative, we hope to bring some relief to families in need.
 সর্বমোট- ২০০০ টাকা`,
     },
   },
-    {
+  {
     id: "n3",
-    slug: "Winter Clothing Distribution Campaigngit ",
+    slug: "WinterClothDetails",
     category: "announcement",
     isSample: false,
     date: "2026-12-19",
@@ -94,7 +94,7 @@ Through this small initiative, we hope to bring some relief to families in need.
       bn: "হাড়কাঁপানো শীতে আপনার একটুখানি সহযোগিতা বাঁচাতে পারে একটি প্রাণ!",
     },
     excerpt: {
-      en:`Winter Clothing Distribution Campaign.Let Your Love Bring Warmth to Someone in Need This Winter. Through Iqra Welfare Foundation's Winter Clothing Distribution Campaign... Each elderly member of a family will receive:
+      en: `Winter Clothing Distribution Campaign.Let Your Love Bring Warmth to Someone in Need This Winter. Through Iqra Welfare Foundation's Winter Clothing Distribution Campaign... Each elderly member of a family will receive:
 
 - 1 high-quality winter blanket
 - 1 winter hoodie
@@ -108,7 +108,7 @@ Bank Account Details
 - bKash: 01323073675
 
 This Winter, Let Your Love Bring Warmth to Another Family.`,
-      bn:`ইকরা ওয়েলফেয়ার ফাউন্ডেশনের ‘শীতবস্ত্র বিতরণ কর্মসূচি’র মাধ্যমে দেশের প্রত্যন্ত অঞ্চলের সুবিধাবঞ্চিত অসহায় মানুষদের হাতে পৌঁছে যাবে শীতের উষ্ণতা। আমাদের এই মানবিক উদ্যোগকে আরও বড় পরিসরে ছড়িয়ে দিতে আপনার সহযোগিতা একান্ত প্রয়োজন। আজই এগিয়ে আসুন, ওদের শীতের রাতগুলো একটু নিরাপদ ও উষ্ণ করে তুলুন। শীতপ্রধান ২টি জেলার (কুমিল্লা ও সিলেট) শীতার্ত দরিদ্র পরিবারের মাঝে শীতবস্ত্র বিতরণের কাজ শুরু করেছে আপনাদের প্রিয় প্রতিষ্ঠান ইকরা ওয়েলফেয়ার  ফাউন্ডেশন। শীত এসে গেছে। শহুরে বিত্তবানদের মাঝে শীতকে বরণ করার আমেজ ও উৎসবও শুরু হয়ে গেছে। নতুন ঋতুকে বরণ করার এই আনন্দঘন মুহূর্তে আমাদের সেইসব অভাবী মানুষের কথা কি মনে পড়ছে, যাদের শীত নিবারণের পর্যাপ্ত পোশাক নেই, যাদের কাছে শীত এক আতঙ্কের ঋতু? এইসব দারিদ্র্যপীড়িত শীতার্ত জনগোষ্ঠীর কাছে শীতের পোশাক পৌঁছে দিতে কাজ করছে ইকরা ওয়েলফেয়ার ফাউন্ডেশন। একটি পরিবারের বয়োজ্যেষ্ঠ বৃদ্ধ/বৃদ্ধাকে দেয়া হচ্ছে ১ টি উন্নতমানের কম্বল, ১ টি শীতের হুডি, ১ টি শীতের টুপি ও এক মুঠো ভালোবাসা।প্যাকেজের মূল্য মাত্র ১০০০ টাকা। মাত্র ১০০০ টাকা দান করে আপনি একটি পরিবারের শীত নিবারণের দায়িত্ব নিতে পারেন। এছাড়া এ খাতে যে কোনো পরিমাণ টাকা দান করা যাবে।
+      bn: `ইকরা ওয়েলফেয়ার ফাউন্ডেশনের ‘শীতবস্ত্র বিতরণ কর্মসূচি’র মাধ্যমে দেশের প্রত্যন্ত অঞ্চলের সুবিধাবঞ্চিত অসহায় মানুষদের হাতে পৌঁছে যাবে শীতের উষ্ণতা। আমাদের এই মানবিক উদ্যোগকে আরও বড় পরিসরে ছড়িয়ে দিতে আপনার সহযোগিতা একান্ত প্রয়োজন। আজই এগিয়ে আসুন, ওদের শীতের রাতগুলো একটু নিরাপদ ও উষ্ণ করে তুলুন। শীতপ্রধান ২টি জেলার (কুমিল্লা ও সিলেট) শীতার্ত দরিদ্র পরিবারের মাঝে শীতবস্ত্র বিতরণের কাজ শুরু করেছে আপনাদের প্রিয় প্রতিষ্ঠান ইকরা ওয়েলফেয়ার  ফাউন্ডেশন। শীত এসে গেছে। শহুরে বিত্তবানদের মাঝে শীতকে বরণ করার আমেজ ও উৎসবও শুরু হয়ে গেছে। নতুন ঋতুকে বরণ করার এই আনন্দঘন মুহূর্তে আমাদের সেইসব অভাবী মানুষের কথা কি মনে পড়ছে, যাদের শীত নিবারণের পর্যাপ্ত পোশাক নেই, যাদের কাছে শীত এক আতঙ্কের ঋতু? এইসব দারিদ্র্যপীড়িত শীতার্ত জনগোষ্ঠীর কাছে শীতের পোশাক পৌঁছে দিতে কাজ করছে ইকরা ওয়েলফেয়ার ফাউন্ডেশন। একটি পরিবারের বয়োজ্যেষ্ঠ বৃদ্ধ/বৃদ্ধাকে দেয়া হচ্ছে ১ টি উন্নতমানের কম্বল, ১ টি শীতের হুডি, ১ টি শীতের টুপি ও এক মুঠো ভালোবাসা।প্যাকেজের মূল্য মাত্র ১০০০ টাকা। মাত্র ১০০০ টাকা দান করে আপনি একটি পরিবারের শীত নিবারণের দায়িত্ব নিতে পারেন। এছাড়া এ খাতে যে কোনো পরিমাণ টাকা দান করা যাবে।
 
 ব্যাংক অ্যাকাউন্টঃ
 ব্যাংক: Shahjalal Islami Bank PLC
@@ -121,5 +121,5 @@ Savings Account
 
 এই শীতে আপনার ভালোবাসায় উষ্ণ হোক আরেকটি পরিবার।`,
     },
-  },  
+  },
 ];
