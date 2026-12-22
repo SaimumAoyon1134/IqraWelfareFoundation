@@ -1,4 +1,4 @@
-import { Badge, ErrorState, Reveal, Section, SectionHeading, SkeletonGrid } from "@/components/common";
+import {  ErrorState, Reveal, Section, SectionHeading, SkeletonGrid } from "@/components/common";
 import { useOrganization } from "@/context/OrganizationContext";
 import { MemberCard } from "./MemberCard";
 import { useLanguage } from "@/hooks/useLanguage";
@@ -20,7 +20,7 @@ export function OrgHierarchy() {
   const o = t.org;
   const { members, loading, error, reload } = useOrganization();
   const executive = byRole(members, "executiveMember");
-  const general = byRole(members, "generalMember");
+
 
   if (error) return <Section><ErrorState message={error} onRetry={reload} /></Section>;
   if (loading) return <Section><div role="status" aria-busy="true"><span className="sr-only">{t.common.loading}</span><SkeletonGrid count={4} columns="sm:grid-cols-2 lg:grid-cols-4" /></div></Section>;
@@ -30,7 +30,7 @@ export function OrgHierarchy() {
       <Section labelledBy="leadership-title">
         <div className="flex flex-col items-center text-center">
           <SectionHeading id="leadership-title" align="center" title={o.leadershipTitle} />
-          <Badge tone="gold" className="mt-6">{o.note}</Badge>
+     
         </div>
 
         <div className="mt-12">
@@ -61,14 +61,14 @@ export function OrgHierarchy() {
         </Reveal>
       </Section>
 
-      <Section tone="white" labelledBy="general-title">
+      {/* <Section tone="white" labelledBy="general-title">
         <Reveal><SectionHeading id="general-title" title={o.generalTitle} /></Reveal>
         <Reveal className="mt-10">
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {general.map((m) => <li key={m.id}><MemberCard member={m} /></li>)}
           </ul>
         </Reveal>
-      </Section>
+      </Section> */}
     </>
   );
 }

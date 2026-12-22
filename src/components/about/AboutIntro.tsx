@@ -14,10 +14,11 @@ export function AboutIntro() {
           <div className="mt-8 max-w-xl space-y-5 text-lead text-ink/80">
             <p>{a.intro1}</p>
             <p>{a.intro2}</p>
+            
           </div>
         </Reveal>
-        <Reveal delay={0.1}>
-          <LazyImage src={INTRO_IMAGE} alt={a.introTitle} aspect="aspect-[5/4]" className="rounded-full md:w-80 lg:h-150 lg:w-150 md:h-80 rounded-full shadow-lift" />
+        <Reveal delay={0.1} className="flex mx-auto ">
+          <LazyImage src={INTRO_IMAGE} alt={a.introTitle}  className=" w-60 lg:h-150 lg:w-150 h-60 rounded-full shadow-lift" />
         </Reveal>
       </div>
     </Section>
