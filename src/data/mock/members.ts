@@ -76,8 +76,8 @@ As the Founder and Chairman of the Iqra Welfare Foundation, Mohammad Nazrul Isla
     id: "m4",
     role: "executiveMember",
     name: {
-      en: "Mohammad Abid Mia",
-      bn: "মোহাম্মদ আবিদ মিয়া",
+      en: "Professor Mohammad Abid Mia",
+      bn: "প্রফেসর মোহাম্মদ আবিদ মিয়া",
     },
     bio: {
       en: `BA (Honours) MA (English), Jagannath University,
@@ -94,8 +94,8 @@ As the Founder and Chairman of the Iqra Welfare Foundation, Mohammad Nazrul Isla
       bn: "প্রফেসর তৌহিদুল ইসলাম",
     },
     bio: {
-      en: "Associate Professor, Economics, Habiganj Govt. Brindaban College.",
-      bn: "সহযোগী অধ্যাপক, অর্থনীতি, হবিগঞ্জ সরকারি বৃন্দাবন কলেজ।",
+      en: " Associate Professor,Department of Economics, Brindaban Government College, Habiganj .24th BCS (General Education) SSC (1993)(10th Board Stand)Ramkrishnapur KKRK High School ,Homna, Cumilla ,HSC (1995) Dhaka Residential Model College, Dhaka. BSS ( Honours ), Economics,Dhaka University(1999) .MSS(Economics) Dhaka University (2000).M Ed(Open University)",
+      bn: "মোহাম্মদ তৌহিদুল ইসলাম ২৪তম বিসিএস (সাধারণ শিক্ষা) ক্যাডারের একজন কর্মকর্তা। তিনি বর্তমানে হবিগঞ্জের বৃন্দাবন সরকারি কলেজের অর্থনীতি বিভাগের সহযোগী অধ্যাপক হিসেবে কর্মরত রয়েছেন। তিনি ১৯৯৩ সালে কুমিল্লার হোমনার রামকৃষ্ণপুর কে.কে.আর.কে. উচ্চ বিদ্যালয় থেকে এসএসসি পরীক্ষায় অংশগ্রহণ করে দশম স্থান অর্জন করেন এবং ১৯৯৫ সালে ঢাকা রেসিডেনশিয়াল মডেল কলেজ থেকে এইচএসসি সম্পন্ন করেন। পরবর্তীতে তিনি ঢাকা বিশ্ববিদ্যালয়ের অর্থনীতি বিভাগ থেকে ১৯৯৯ সালে বিএসএস (সম্মান) এবং ২০০০ সালে এমএসএস ডিগ্রি অর্জন করেন। এ ছাড়া তিনি বাংলাদেশ উন্মুক্ত বিশ্ববিদ্যালয় থেকে এমএড ডিগ্রি লাভ করেন। শিক্ষা ও পেশাগত জীবনে অর্জিত অভিজ্ঞতার মাধ্যমে তিনি শিক্ষাদান, জ্ঞানচর্চা এবং শিক্ষার্থীদের একাডেমিক ও নৈতিক বিকাশে অবদান রেখে চলেছেন।",
     },
     photo: towhidul,
   },
