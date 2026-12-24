@@ -19,8 +19,8 @@ export const MEMBERS: Member[] = [
     id: "m1",
     role: "chairman",
     name: {
-      en: "Md. Nazrul Islam",
-      bn: "মোঃ নজরুল ইসলাম",
+      en: "Mohammad Nazrul Islam",
+      bn: "মোহাম্মদ নজরুল ইসলাম",
     },
     bio: {
       en: `Mohammad Nazrul Islam is a distinguished education professional currently serving as an Instructor at the Upazila Resource Centre (URC) in Companiganj, Sylhet. He holds an MSc in Education (Early Years Pedagogy) from the University of the West of Scotland (UWS). Recognized for his excellence in the field, he was awarded the Best National URC Instructor in 2012.
