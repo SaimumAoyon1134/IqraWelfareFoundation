@@ -9,7 +9,7 @@ export function OrganizationJsonLd() {
   return (
     <JsonLd
       data={{
-        "@context": "https://schema.org",
+        "@context": "https://iqrawelfarefoundation.com",
         "@graph": [
           {
             "@type": "NGO",

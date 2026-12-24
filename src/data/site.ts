@@ -42,12 +42,12 @@ export const ALL_PAGES: readonly NavItem[] = [
  * the footer shows a "will be published" note instead of invented contacts.
  */
 export const SITE = {
-  url: import.meta.env.VITE_SITE_URL ?? "https://example.org",
-  email: "",
-  phone: "",
-  address: "",
+  url: import.meta.env.VITE_SITE_URL ?? "https://iqrawelfarefoundation.com",
+  email: "welfarefoundationiqra@gmail.com",
+  phone: "01323073675",
+  address: "Amena Villa, Vill: Shovarampur (2), P. O: Chanderchar, Upazila: Homna, Dist: Cumilla, Bangladesh",
   /** Google Maps embed URL: Maps > Share > Embed a map > copy the src="..." value. Leave empty until the address is verified. */
-  mapEmbedUrl: "",
+  mapEmbedUrl:"https://www.google.com/maps?q=23.6812594,91.0241647&output=embed",
 };
 
 /** Social profiles render only when a verified URL is set. */

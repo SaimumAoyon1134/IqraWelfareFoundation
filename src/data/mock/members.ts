@@ -2,6 +2,8 @@ import type { Member } from "@/types/content";
 import president from "@/data/image/leaders/Nazrul Islam.jpg";
 import vp from "@/data/image/leaders/Oli Ullah.jpeg";
 import member1 from "@/data/image/leaders/Faisal Sarkar.jpeg";
+import towhidul from "@/data/image/leaders/Towhidul.jpeg";
+import abid from "@/data/image/leaders/abid.png";
 
 /**
  * PLACEHOLDER organizational body. No real names or positions are invented.
@@ -21,8 +23,13 @@ export const MEMBERS: Member[] = [
       bn: "মোঃ নজরুল ইসলাম",
     },
     bio: {
-      en: "Chairman of Iqra Welfare Foundation",
-      bn: "ইকরা ওয়েলফেয়ার ফাউন্ডেশনের চেয়ারম্যান",
+      en: `MSc in Education (Early Years Pedagogy) from  University of the West of Scotland (UWS).
+      Instructor, Upazila Resource Centre (URC), Companiganj, Sylhet.
+      Awarded the Best National URC Instructor in 2012
+      `,
+      bn: `ইউনিভার্সিটি অব দ্য ওয়েস্ট অব স্কটল্যান্ড (UWS) থেকে শিক্ষা বিষয়ে (প্রারম্ভিক শৈশব শিক্ষণ পদ্ধতি) স্নাতকোত্তর (MSc) ডিগ্রি অর্জন করেছেন।
+উপজেলা রিসোর্স সেন্টার (URC), কোম্পানীগঞ্জ, সিলেট-এ ইন্সট্রাক্টর হিসেবে কর্মরত।
+২০১২ সালে জাতীয় পর্যায়ে শ্রেষ্ঠ উপজেলা রিসোর্স সেন্টার (URC) ইন্সট্রাক্টর হিসেবে পুরস্কৃত হয়েছেন।`,
     },
     photo: president,
   },
@@ -34,8 +41,8 @@ export const MEMBERS: Member[] = [
       bn: "মোঃ উলি উল্লাহ",
     },
     bio: {
-      en: "President of Iqra Welfare Foundation",
-      bn: "ইকরা ওয়েলফেয়ার ফাউন্ডেশনের সভাপতি",
+      en: "General Secretary of Iqra Welfare Foundation",
+      bn: "ইকরা ওয়েলফেয়ার ফাউন্ডেশনের সাধারন সম্পাদক",
     },
     photo: vp,
   },
@@ -60,8 +67,34 @@ export const MEMBERS: Member[] = [
       bn: "প্রফেসর আবিদুর রহমান",
     },
     bio: {
-      en: "Executive Member of Iqra Welfare Foundation",
-      bn: "ইকরা ওয়েলফেয়ার ফাউন্ডেশনের নির্বাহী সদস্য",
+      en: "Associate Professor, Department of English, Dania College, Jatrabari, Dhaka-1236",
+      bn: "সহযোগী অধ্যাপক, ইংরেজি বিভাগ, দানিয়া কলেজ, যাত্রাবাড়ী, ঢাকা-১২৩৬",
+    },
+    photo: abid,
+  },
+   {
+    id: "m7",
+    role: "executiveMember",
+    name: {
+      en: "Professor Touhidul Islam",
+      bn: "প্রফেসর তৌহিদুল ইসলাম",
+    },
+    bio: {
+      en: "Associate Professor, Economics, Habiganj Govt. Brindaban College.",
+      bn: "সহযোগী অধ্যাপক, অর্থনীতি, হবিগঞ্জ সরকারি বৃন্দাবন কলেজ।",
+    },
+    photo: towhidul,
+  },
+    {
+    id: "m6",
+    role: "executiveMember",
+    name: {
+      en: "Dr. Billal Hossain",
+      bn: "ড. বিল্লাল হোসাইন",
+    },
+    bio: {
+      en: "General Member of Iqra Welfare Foundation",
+      bn: "ইকরা ওয়েলফেয়ার ফাউন্ডেশনের সাধারণ সদস্য",
     },
     photo: null,
   },
@@ -78,30 +111,6 @@ export const MEMBERS: Member[] = [
     },
     photo: member1,
   },
-  {
-    id: "m6",
-    role: "executiveMember",
-    name: {
-      en: "Dr. Billal Hossain",
-      bn: "ড. বিল্লাল হোসাইন",
-    },
-    bio: {
-      en: "General Member of Iqra Welfare Foundation",
-      bn: "ইকরা ওয়েলফেয়ার ফাউন্ডেশনের সাধারণ সদস্য",
-    },
-    photo: null,
-  },
-  {
-    id: "m7",
-    role: "executiveMember",
-    name: {
-      en: "Professor Touhidul Islam",
-      bn: "প্রফেসর তৌহিদুল ইসলাম",
-    },
-    bio: {
-      en: "General Member of Iqra Welfare Foundation",
-      bn: "ইকরা ওয়েলফেয়ার ফাউন্ডেশনের সাধারণ সদস্য",
-    },
-    photo: null,
-  },
+
+ 
 ];

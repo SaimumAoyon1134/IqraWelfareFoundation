@@ -8,7 +8,7 @@ export const NOTICES: Notice[] = [
     pinned: true,
     isSample: false,
     date: "2026-12-19",
-    attachment: { url: "public/documents/পরিচালনা-পরিষদের-পরিচয়.pdf" },
+    attachment: { url: "/documents/পরিচালনা-পরিষদের-পরিচয়.pdf" },
     title: { en: "Important notice", bn: "পরিচালনা পরিষদের পরিচয়" },
     summary: {
       en: "All administrative, organisational, financial, and social welfare activities of Iqra Welfare Foundation shall be executed by the Central Governing Committee. This committee shall serve as the governing body of the organisation.",
