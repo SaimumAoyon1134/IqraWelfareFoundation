@@ -144,6 +144,7 @@ export const bn: DeepStrings<Translation> = {
     leadershipTitle: "নেতৃত্ব",
     executiveTitle: "কার্যনির্বাহী কমিটি",
     generalTitle: "উপদেষ্টা পরিষদ",
+    honourableTitle: "সম্মানিত সদস্যবৃন্দ",
     social: "প্রোফাইল",
     roles: {
       chairman: "প্রতিষ্ঠাতা / চেয়ারম্যান",
@@ -154,6 +155,7 @@ export const bn: DeepStrings<Translation> = {
       treasurer: "কোষাধ্যক্ষ",
       executiveMember: "কার্যনির্বাহী কমিটির সদস্য",
       generalMember: "উপদেষ্টা পরিষদ সদস্য",
+      honourableMember: "সম্মানিত সদস্য",
     },
   },
   activitiesPage: {

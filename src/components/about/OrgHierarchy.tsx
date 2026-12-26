@@ -21,6 +21,7 @@ export function OrgHierarchy() {
   const { members, loading, error, reload } = useOrganization();
   const executive = byRole(members, "executiveMember");
   const general = byRole(members, "generalMember");
+  const honourable = byRole(members, "honourableMember");
 
   if (error) return <Section><ErrorState message={error} onRetry={reload} /></Section>;
   if (loading) return <Section><div role="status" aria-busy="true"><span className="sr-only">{t.common.loading}</span><SkeletonGrid count={4} columns="sm:grid-cols-2 lg:grid-cols-4" /></div></Section>;
@@ -69,6 +70,17 @@ export function OrgHierarchy() {
           </ul>
         </Reveal>
       </Section>
+
+      {honourable.length > 0 && (
+        <Section tone="mist" labelledBy="honourable-title">
+          <Reveal><SectionHeading id="honourable-title" title={o.honourableTitle} /></Reveal>
+          <Reveal className="mt-10">
+            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {honourable.map((m) => <li key={m.id}><MemberCard member={m} /></li>)}
+            </ul>
+          </Reveal>
+        </Section>
+      )}
     </>
   );
 }
