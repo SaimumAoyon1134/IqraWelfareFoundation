@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /design-system
+Disallow: /admin
+Disallow: /donations/result
+
+Sitemap: https://iqrawelfarefoundation.com/sitemap.xml
