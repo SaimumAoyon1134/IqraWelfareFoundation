@@ -49,7 +49,9 @@ export const toDhakaLocal = (iso: string): string => {
 export const fromDhakaLocal = (local: string): string => `${local}:00+06:00`;
 
 /** "FOOD_DISTRIBUTION" -> "Food distribution" */
-export const labelOf = (value: string): string => value.charAt(0) + value.slice(1).toLowerCase().replace(/_/g, " ");
+/** Backend codes whose visible name differs from the code itself. */
+const LABEL_OVERRIDES: Record<string, string> = { GENERAL_MEMBER: "Advisory council member" };
+export const labelOf = (value: string): string => LABEL_OVERRIDES[value] ?? value.charAt(0) + value.slice(1).toLowerCase().replace(/_/g, " ");
 export const optionsOf = (values: readonly string[]) => values.map((v) => ({ value: v, label: labelOf(v) }));
 
 /** Every form key a definition produces: used to place the server's error messages next to the right inputs. */

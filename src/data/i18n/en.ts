@@ -127,7 +127,7 @@ export const en = {
     bioTbd: "A short biography will be added.",
     leadershipTitle: "Leadership",
     executiveTitle: "Executive Committee",
-    generalTitle: "General Members",
+    generalTitle: "Advisory Council",
     social: "Profiles",
     roles: {
       chairman: "Founder / Chairman",
@@ -137,7 +137,7 @@ export const en = {
       jointSecretary: "Joint Secretary",
       treasurer: "Treasurer",
       executiveMember: "Executive Committee Member",
-      generalMember: "General Member",
+      generalMember: "Advisory Council Member",
     },
   },
   activitiesPage: {

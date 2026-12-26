@@ -132,7 +132,7 @@ export const bn: DeepStrings<Translation> = {
     bioTbd: "সংক্ষিপ্ত পরিচিতি যোগ করা হবে।",
     leadershipTitle: "নেতৃত্ব",
     executiveTitle: "কার্যনির্বাহী কমিটি",
-    generalTitle: "সাধারণ সদস্য",
+    generalTitle: "উপদেষ্টা পরিষদ",
     social: "প্রোফাইল",
     roles: {
       chairman: "প্রতিষ্ঠাতা / চেয়ারম্যান",
@@ -142,7 +142,7 @@ export const bn: DeepStrings<Translation> = {
       jointSecretary: "যুগ্ম সম্পাদক",
       treasurer: "কোষাধ্যক্ষ",
       executiveMember: "কার্যনির্বাহী কমিটির সদস্য",
-      generalMember: "সাধারণ সদস্য",
+      generalMember: "উপদেষ্টা পরিষদ সদস্য",
     },
   },
   activitiesPage: {

@@ -30,7 +30,7 @@ export function OrgHierarchy() {
       <Section labelledBy="leadership-title">
         <div className="flex flex-col items-center text-center">
           <SectionHeading id="leadership-title" align="center" title={o.leadershipTitle} />
-          <Badge tone="gold" className="mt-6">{o.note}</Badge>
+          {o.note && <Badge tone="gold" className="mt-6">{o.note}</Badge>}
         </div>
 
         <div className="mt-12">

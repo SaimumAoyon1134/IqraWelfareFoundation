@@ -5,7 +5,7 @@ const m = (id: string, role: MemberRole): Member => ({ id, role, name: null, bio
 /**
  * PLACEHOLDER organizational body. No real names or positions are invented.
  * To fill in a member: set `name`, `bio` (both languages), `photo` ("/images/members/x.webp") and optional `socials`.
- * To add executive or general members, add more entries with the matching role.
+ * To add executive or advisory council (generalMember) members, add more entries with the matching role.
  */
 export const MEMBERS: Member[] = [
   m("m1", "chairman"),
