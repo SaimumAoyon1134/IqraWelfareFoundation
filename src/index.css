@@ -14,6 +14,7 @@
   --font-display: "Fraunces", "Hind Siliguri", Georgia, serif;
   --shadow-soft: 0 1px 2px rgb(20 83 45 / .06), 0 8px 24px -8px rgb(20 83 45 / .14);
   --shadow-lift: 0 2px 4px rgb(20 83 45 / .06), 0 18px 40px -12px rgb(20 83 45 / .26);
+  --font-quran: "Amiri", "Traditional Arabic", "Geeza Pro", serif;
   --font-sans: "Source Sans 3", "Hind Siliguri", system-ui, sans-serif;
 }
 
@@ -41,4 +42,6 @@
 @utility text-h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.875rem, 1.4rem + 2vw, 3rem); line-height: 1.15; letter-spacing: -0.015em; }
 @utility text-h3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.25rem, 1.1rem + .7vw, 1.625rem); line-height: 1.25; }
 @utility text-lead { font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); line-height: 1.65; }
+/* Quranic Arabic: tall lines so stacked diacritics never touch. */
+@utility text-quran { font-family: var(--font-quran); font-weight: 400; font-size: clamp(1.625rem, 1.35rem + 1.2vw, 2.25rem); line-height: 2.15; letter-spacing: 0; }
 @utility skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--color-forest); color: #fff; padding: .75rem 1rem; border-radius: .5rem; }

@@ -35,6 +35,7 @@ export const en = {
     heroText:
       "Iqra Welfare Foundation is a nonprofit humanitarian organization dedicated to serving humanity.",
     exploreCta: "Explore Our Activities",
+    ayat: { prev: "Previous verse", next: "Next verse", pause: "Pause", play: "Play" },
      about: {
       title: "Who we are",
       text: "Iqra Welfare Foundation is a nonprofit humanitarian organization. We work to serve people in need with compassion, honesty and transparency.",
