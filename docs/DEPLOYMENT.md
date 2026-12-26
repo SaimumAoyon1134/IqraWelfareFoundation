@@ -17,7 +17,7 @@ Set these as **build** variables (Settings > Build > Variables and secrets), not
 
 Leave `VITE_ADMIN_PASSWORD_LOGIN` and `VITE_FIREBASE_AUTH_EMULATOR` unset. **Everything starting with `VITE_` is visible to every visitor's browser: never put a secret in one.** These values are built into the site, so **rebuild (retry the latest build) after changing any of them.**
 
-The project already contains what the host needs: `wrangler.jsonc` (every address opens the single-page app, so refreshing `/news/some-article` works), `public/_headers` (security headers, search-engine exclusion for the admin pages, long caching for the hashed files) and `.node-version`.
+The project already contains what the host needs: `wrangler.jsonc` (every address opens the single-page app, so refreshing `/news/some-article` works), `public/_headers` (security headers, search-engine exclusion for the admin pages) and `.node-version`.
 
 ## The security policy (`public/_headers`)
 It is shipped in *report-only* mode and lists the API at `https://api.example.org`.

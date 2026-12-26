@@ -10,6 +10,8 @@ export default defineConfig(({ mode }) => ({
   esbuild: { drop: mode === "production" ? ["console", "debugger"] : [] },
   build: {
     target: "es2020",
+    // Not "assets": browsers may hold wrong copies of old /assets/ files for a year (see public/_headers).
+    assetsDir: "static",
     rollupOptions: {
       output: {
         // Keep heavy animation libraries out of the entry chunk

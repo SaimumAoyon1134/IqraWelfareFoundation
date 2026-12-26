@@ -1,5 +1,6 @@
 import { Component, type ReactNode } from "react";
 import { ErrorState } from "./ErrorState";
+import { isChunkError } from "@/utils/lazyPage";
 
 interface Props { children: ReactNode; /** Boundary clears itself when this changes (pass the pathname) */ resetKey?: string }
 interface State { error: Error | null }
@@ -12,9 +13,14 @@ export class ErrorBoundary extends Component<Props, State> {
   }
   render() {
     if (this.state.error) {
+      // React.lazy remembers a failed page load, so only a real reload can recover from one.
+      const outdated = isChunkError(this.state.error);
       return (
         <div className="px-5 py-24">
-          <ErrorState message={this.state.error.message} onRetry={() => this.setState({ error: null })} />
+          <ErrorState
+            message={outdated ? undefined : this.state.error.message}
+            onRetry={() => (outdated ? window.location.reload() : this.setState({ error: null }))}
+          />
         </div>
       );
     }

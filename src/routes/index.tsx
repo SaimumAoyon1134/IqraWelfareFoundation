@@ -1,36 +1,37 @@
-import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from "react";
+import { Suspense, type ComponentType, type LazyExoticComponent } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ErrorBoundary } from "@/components/common/ErrorBoundary";
 import { PageLoader } from "@/components/common/PageLoader";
 import { ALL_PAGES } from "@/data/site";
 import type { PageKey } from "@/types";
+import { lazyPage } from "@/utils/lazyPage";
 
 // Route-based code splitting: each page is its own chunk.
-const HomePage = lazy(() => import("@/pages/HomePage"));
-const PlaceholderPage = lazy(() => import("@/pages/PlaceholderPage"));
-const AboutPage = lazy(() => import("@/pages/AboutPage"));
-const OrganizationalBodyPage = lazy(() => import("@/pages/OrganizationalBodyPage"));
-const ActivitiesPage = lazy(() => import("@/pages/ActivitiesPage"));
-const ActivityDetailPage = lazy(() => import("@/pages/ActivityDetailPage"));
-const NewsPage = lazy(() => import("@/pages/NewsPage"));
-const NewsDetailPage = lazy(() => import("@/pages/NewsDetailPage"));
-const NoticesPage = lazy(() => import("@/pages/NoticesPage"));
-const GalleryPage = lazy(() => import("@/pages/GalleryPage"));
-const VideoGalleryPage = lazy(() => import("@/pages/VideoGalleryPage"));
-const DonationPage = lazy(() => import("@/pages/DonationPage"));
-const ContactPage = lazy(() => import("@/pages/ContactPage"));
-const DonationResultPage = lazy(() => import("@/pages/DonationResultPage"));
-const AdminLoginPage = lazy(() => import("@/pages/admin/AdminLoginPage"));
-const AdminDashboardPage = lazy(() => import("@/pages/admin/AdminDashboardPage"));
-const AdminPlaceholderPage = lazy(() => import("@/pages/admin/AdminPlaceholderPage"));
-const AdminSectionPage = lazy(() => import("@/pages/admin/AdminSectionPage"));
-const AdminNewsListPage = lazy(() => import("@/pages/admin/AdminNewsPages").then((m) => ({ default: m.AdminNewsListPage })));
-const AdminNewsEditPage = lazy(() => import("@/pages/admin/AdminNewsPages").then((m) => ({ default: m.AdminNewsEditPage })));
-const AdminNoticesListPage = lazy(() => import("@/pages/admin/AdminNewsPages").then((m) => ({ default: m.AdminNoticesListPage })));
-const AdminNoticeEditPage = lazy(() => import("@/pages/admin/AdminNewsPages").then((m) => ({ default: m.AdminNoticeEditPage })));
-const DesignSystemPage = lazy(() => import("@/pages/DesignSystemPage"));
-const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
+const HomePage = lazyPage(() => import("@/pages/HomePage"));
+const PlaceholderPage = lazyPage(() => import("@/pages/PlaceholderPage"));
+const AboutPage = lazyPage(() => import("@/pages/AboutPage"));
+const OrganizationalBodyPage = lazyPage(() => import("@/pages/OrganizationalBodyPage"));
+const ActivitiesPage = lazyPage(() => import("@/pages/ActivitiesPage"));
+const ActivityDetailPage = lazyPage(() => import("@/pages/ActivityDetailPage"));
+const NewsPage = lazyPage(() => import("@/pages/NewsPage"));
+const NewsDetailPage = lazyPage(() => import("@/pages/NewsDetailPage"));
+const NoticesPage = lazyPage(() => import("@/pages/NoticesPage"));
+const GalleryPage = lazyPage(() => import("@/pages/GalleryPage"));
+const VideoGalleryPage = lazyPage(() => import("@/pages/VideoGalleryPage"));
+const DonationPage = lazyPage(() => import("@/pages/DonationPage"));
+const ContactPage = lazyPage(() => import("@/pages/ContactPage"));
+const DonationResultPage = lazyPage(() => import("@/pages/DonationResultPage"));
+const AdminLoginPage = lazyPage(() => import("@/pages/admin/AdminLoginPage"));
+const AdminDashboardPage = lazyPage(() => import("@/pages/admin/AdminDashboardPage"));
+const AdminPlaceholderPage = lazyPage(() => import("@/pages/admin/AdminPlaceholderPage"));
+const AdminSectionPage = lazyPage(() => import("@/pages/admin/AdminSectionPage"));
+const AdminNewsListPage = lazyPage(() => import("@/pages/admin/AdminNewsPages").then((m) => ({ default: m.AdminNewsListPage })));
+const AdminNewsEditPage = lazyPage(() => import("@/pages/admin/AdminNewsPages").then((m) => ({ default: m.AdminNewsEditPage })));
+const AdminNoticesListPage = lazyPage(() => import("@/pages/admin/AdminNewsPages").then((m) => ({ default: m.AdminNoticesListPage })));
+const AdminNoticeEditPage = lazyPage(() => import("@/pages/admin/AdminNewsPages").then((m) => ({ default: m.AdminNoticeEditPage })));
+const DesignSystemPage = lazyPage(() => import("@/pages/DesignSystemPage"));
+const NotFoundPage = lazyPage(() => import("@/pages/NotFoundPage"));
 
 /** Pages built so far; everything else renders the placeholder until its phase. */
 const PAGES: Partial<Record<PageKey, LazyExoticComponent<ComponentType>>> = {
