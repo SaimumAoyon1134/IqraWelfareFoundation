@@ -7,9 +7,10 @@ import { useLanguage } from "@/hooks/useLanguage";
 const ease = [0.22, 1, 0.36, 1] as const;
 const viewport = { once: true, margin: "-80px" } as const;
 
-const portrait: Variants = { hidden: { opacity: 0, x: -40 }, shown: { opacity: 1, x: 0, transition: { duration: 0.8, ease } } };
-const frame: Variants = { hidden: { opacity: 0, x: -16, y: -16 }, shown: { opacity: 1, x: 0, y: 0, transition: { delay: 0.35, duration: 0.7, ease } } };
+const portrait: Variants = { hidden: { opacity: 0, scale: 0.8 }, shown: { opacity: 1, scale: 1, transition: { duration: 0.9, ease } } };
 const quote: Variants = { hidden: { opacity: 0, scale: 0, rotate: -45 }, shown: { opacity: 1, scale: 1, rotate: 0, transition: { delay: 0.6, type: "spring", stiffness: 220, damping: 16 } } };
+/** One slow bob, shared by the photo and its shadow so they stay in step. Skipped for visitors who prefer reduced motion. */
+const float = { duration: 5, repeat: Infinity, ease: "easeInOut" } as const;
 const rise: Variants = { hidden: { opacity: 0, y: 24 }, shown: { opacity: 1, y: 0, transition: { duration: 0.7, ease } } };
 
 /** Shown on the home and about pages. The photo is the chairman's profile photo from the backend; the logo stands in without one. */
@@ -21,30 +22,39 @@ export function ChairmanMessage() {
 
   return (
     <Section tone="white" labelledBy="chairman-title" className="overflow-x-clip">
-      <div className="grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
-        <motion.div initial="hidden" whileInView="shown" viewport={viewport} className="mx-auto w-full max-w-sm self-start lg:sticky lg:top-28 lg:max-w-none">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+        <motion.div initial="hidden" whileInView="shown" viewport={viewport} className="mx-auto w-full max-w-72 self-start sm:max-w-sm lg:sticky lg:top-32">
           <motion.figure variants={portrait}>
-            <div className="relative mb-4 mr-4">
-              <motion.div aria-hidden variants={frame} className="absolute inset-0">
-                <div className="h-full w-full translate-x-4 translate-y-4 rounded-3xl border-2 border-gold" />
-              </motion.div>
+            <motion.div className="relative" animate={{ y: [0, -16, 0] }} transition={float}>
+              <motion.div
+                aria-hidden
+                className="absolute -inset-4 rounded-full border-2 border-dashed border-gold"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+              />
               {loading ? (
-                <div aria-hidden className="relative aspect-[4/5] animate-pulse rounded-3xl bg-mist" />
+                <div aria-hidden className="aspect-square animate-pulse rounded-full bg-mist" />
               ) : (
                 <LazyImage
                   key={photo ?? "logo"}
                   src={photo ?? "/logo-512.png"}
                   alt={photo ? m.name : t.brand.name}
-                  aspect="aspect-[4/5]"
-                  className="rounded-3xl shadow-lift"
-                  imgClassName={photo ? "object-top" : "!object-contain p-8"}
-                  sizes="(min-width:1024px) 40vw, 90vw"
+                  aspect="aspect-square"
+                  className="rounded-full shadow-lift ring-4 ring-gold"
+                  imgClassName={photo ? "object-top" : undefined}
+                  sizes="(min-width:640px) 384px, 288px"
                 />
               )}
-              <motion.span aria-hidden variants={quote} className="absolute -right-6 -top-6 grid h-16 w-16 place-items-center rounded-full bg-gold text-forest-dark shadow-lift">
+              <motion.span aria-hidden variants={quote} className="absolute bottom-[6%] right-[6%] grid h-16 w-16 place-items-center rounded-full bg-gold text-forest-dark shadow-lift ring-4 ring-white">
                 <Quote className="h-7 w-7" />
               </motion.span>
-            </div>
+            </motion.div>
+            <motion.div
+              aria-hidden
+              className="mx-auto mt-10 h-4 w-1/2 rounded-full bg-forest/20 blur-md"
+              animate={{ scaleX: [1, 0.8, 1], opacity: [1, 0.6, 1] }}
+              transition={float}
+            />
           </motion.figure>
         </motion.div>
 
