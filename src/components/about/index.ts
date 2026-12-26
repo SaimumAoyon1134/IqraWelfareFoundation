@@ -1,4 +1,5 @@
 export * from "./AboutIntro";
+export * from "./ChairmanMessage";
 export * from "./Commitment";
 export * from "./CoreValues";
 export * from "./GoalsList";

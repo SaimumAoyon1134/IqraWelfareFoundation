@@ -82,6 +82,17 @@ export const en = {
       volunteer: "Volunteer",
     },
   },
+  chairmanMessage: {
+    title: "Message from the Chairman",
+    greeting: "Welcome to the Iqra Welfare Foundation.",
+    p1: "Throughout my career as an educator, I have witnessed firsthand how access to quality education and compassionate community support can transform lives. We have founded the Iqra Welfare Foundation with a simple yet profound belief: every individual, regardless of their background, deserves the opportunity to learn, grow, and live with dignity.",
+    p2: "At the heart of our foundation is a commitment to holistic, grassroots empowerment. We work tirelessly to address the most urgent needs of underserved families through four core pillars: providing food for the hungry, ensuring essential healthcare for poor patients, offering scholarships and educational support to brilliant yet underprivileged students, and delivering timely seasonal relief during times of crisis.",
+    p3: "By combining a clear vision with direct community engagement, we strive to bring hope, dignity, and lasting, positive change to those who need it most. None of this would be possible without the dedication of our volunteers, the trust of our partners, and the generosity of our supporters. Together, we are building a stronger, more equitable society—one child, one family, and one community at a time.",
+    p4: "Thank you for visiting us and for standing with humanity.",
+    regards: "Warm regards,",
+    name: "Mohammad Nazrul Islam",
+    role: "Founder & Chairman",
+  },
   about: {
     description: "Who we are, why we exist, and what guides our work.",
     introTitle: "Serving the Humanity",

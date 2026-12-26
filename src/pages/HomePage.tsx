@@ -1,6 +1,7 @@
+import { ChairmanMessage } from "@/components/about/ChairmanMessage";
 import { Seo } from "@/components/common/Seo";
 import {
-  AboutPreview, ActivitiesPreview, CallToAction, FeaturedCampaigns,
+  AboutPreview, ActivitiesPreview, CallToAction,
   GalleryPreview, HeroSection, ImpactStats, NewsPreview,
 } from "@/components/home";
 
@@ -9,6 +10,7 @@ export default function HomePage() {
     <>
       <Seo />
       <HeroSection />
+      <ChairmanMessage />
       <AboutPreview />
       <ImpactStats />
       <ActivitiesPreview />

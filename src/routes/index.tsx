@@ -54,8 +54,9 @@ export function AppRoutes() {
   const location = useLocation();
   return (
     <ErrorBoundary resetKey={location.pathname}>
-      {/* mode="wait": old page fades out, then the new one fades in. Scroll resets after the exit. */}
-      <AnimatePresence mode="wait" initial={false} onExitComplete={() => window.scrollTo(0, 0)}>
+      {/* mode="wait": old page fades out, then the new one fades in. Scroll resets after the exit.
+          No initial={false} here: it would switch off every scroll entrance on the first page a visitor opens. */}
+      <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
         <motion.div
           key={location.pathname}
           initial={{ opacity: 0, y: 12 }}
