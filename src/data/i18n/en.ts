@@ -47,7 +47,7 @@ export const en = {
     impact: {
       title: "Our Impact",
       text: "The difference we make, shared openly.",
-      sample: "Figures shown are placeholders until the foundation verifies them.",
+      sample: "",
       peopleHelped: "People Helped",
       projects: "Total Projects",
       volunteers: "Volunteers",
@@ -117,7 +117,7 @@ export const en = {
     },
     historyTitle: "History and Background",
     historyText: "The story of how the foundation began and grew.",
-    historyNote: "These milestones are placeholders. Replace them with the foundation's verified history.",
+    historyNote: "",
     placeholder: "Placeholder",
     dateTbc: "Date to be confirmed",
     commitmentTitle: "Our Commitment to Humanity",
@@ -125,7 +125,7 @@ export const en = {
   },
   org: {
     description: "The people who guide and serve the foundation.",
-    note: "Profiles on this page are placeholders until the foundation provides official information.",
+    note: "",
     nameTbd: "Name to be announced",
     bioTbd: "A short biography will be added.",
     leadershipTitle: "Leadership",
