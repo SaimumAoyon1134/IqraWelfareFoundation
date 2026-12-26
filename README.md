@@ -23,7 +23,7 @@ For dynamic content (news, activities, members) use `Localized<T>` from `src/typ
 - `src/data/site.ts`: set `SITE.email`, `SITE.phone`, `SITE.address` and the `SOCIALS` URLs. Footer entries appear only when a value is set.
 
 ## Placeholder content (replace before launch)
-- `src/data/mock/*`: sample campaigns, news and impact figures. Impact stays flagged `verified: false` (a notice shows) until real numbers are entered.
+- `src/data/mock/*`: sample campaigns, news and impact figures. Impact stays flagged `verified: false` until real numbers are entered.
 - Images: `src/utils/placeholder.ts` generates abstract SVGs. Put real photos in `public/images/` and point the `image` fields (and `HERO_IMAGE` in `src/data/media.ts`) at them. Prefer WebP/AVIF.
 - `src/data/mock/members.ts`: organizational body (no names invented). Add `name`, `bio`, `photo`, `socials`.
 - `src/data/mock/history.ts`: timeline milestones are prompts. Replace with verified history and set `year`.

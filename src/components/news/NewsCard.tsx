@@ -16,7 +16,6 @@ export const NewsCard = memo(function NewsCard({ item }: { item: NewsItem }) {
       <article className="flex flex-1 flex-col gap-3 p-6">
         <div className="flex flex-wrap items-center gap-2">
           <Badge>{t.categories[item.category]}</Badge>
-          {item.isSample && <Badge tone="gold">{t.home.news.sample}</Badge>}
         </div>
         <time dateTime={item.date} className="text-sm text-ink/60">{formatDate(item.date, language)}</time>
         <h3 className="text-h3 text-forest"><Link to={to} className="hover:underline">{title}</Link></h3>

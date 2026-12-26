@@ -1,7 +1,7 @@
 import { useDeferredValue, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { CalendarDays } from "lucide-react";
-import { AsyncContent, Badge, Card, EmptyState, FilterChips, PageHero, Reveal, SearchInput, Section, SectionHeading, SkeletonGrid } from "@/components/common";
+import { AsyncContent, Card, EmptyState, FilterChips, PageHero, Reveal, SearchInput, Section, SectionHeading, SkeletonGrid } from "@/components/common";
 import { Seo } from "@/components/common/Seo";
 import { NewsCard } from "@/components/news";
 import { useNews } from "@/context/NewsContext";
@@ -59,7 +59,6 @@ export default function NewsPage() {
                     <div className="min-w-0">
                       <time dateTime={e.eventDate} className="text-sm font-semibold text-forest">{formatDate(e.eventDate!, language)}</time>
                       <h3 className="text-h3 text-forest"><Link to={`/news/${e.slug}`} className="hover:underline">{e.title[language]}</Link></h3>
-                      {e.isSample && <Badge tone="gold" className="mt-1">{t.home.news.sample}</Badge>}
                     </div>
                   </Card>
                 </li>

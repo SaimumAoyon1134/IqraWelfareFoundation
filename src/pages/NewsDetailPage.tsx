@@ -42,7 +42,6 @@ export default function NewsDetailPage() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Badge>{t.categories[item.category]}</Badge>
-            {item.isSample && <Badge tone="gold">{t.home.news.sample}</Badge>}
             <span className="text-sm text-ink/65">{p.published}: <time dateTime={item.date}>{formatDate(item.date, language)}</time></span>
           </div>
 

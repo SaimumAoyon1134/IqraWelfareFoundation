@@ -38,7 +38,6 @@ export function ImpactStats() {
             );
           })}
         </dl>
-        {!impact.verified && <p className="mt-12 text-sm text-white/75">{i.sample}</p>}
       </AsyncContent>
     </Section>
   );

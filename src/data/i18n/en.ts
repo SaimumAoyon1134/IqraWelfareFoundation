@@ -47,7 +47,6 @@ export const en = {
     impact: {
       title: "Our Impact",
       text: "The difference we make, shared openly.",
-      sample: "",
       peopleHelped: "People Helped",
       projects: "Total Projects",
       volunteers: "Volunteers",
@@ -65,14 +64,12 @@ export const en = {
       raised: "Raised",
       goal: "Goal",
       progress: "Fundraising progress",
-      sample: "Sample",
     },
     news: {
       title: "Latest News & Updates",
       text: "Announcements, events and stories from the foundation.",
       readMore: "Read more",
       viewAll: "All news and events",
-      sample: "Sample content",
     },
     gallery: {
       title: "Gallery",
@@ -181,7 +178,6 @@ export const en = {
     deadline: "Deadline",
     download: "Download attachment",
     important: "Pinned",
-    sample: "Sample",
     types: {
       official: "Official Announcement",
       event: "Event",
@@ -200,7 +196,6 @@ export const en = {
     layoutLabel: "Layout",
     grid: "Grid",
     masonry: "Masonry",
-    sampleNote: "Sample images are shown until the foundation adds real photographs.",
     results: "{count} items",
     open: "Open photo",
     prev: "Previous photo",

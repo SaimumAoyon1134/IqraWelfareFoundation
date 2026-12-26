@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Columns3, LayoutGrid } from "lucide-react";
-import { AsyncContent, Badge, EmptyState, FilterChips, PageHero, Section, SkeletonTiles } from "@/components/common";
+import { AsyncContent, EmptyState, FilterChips, PageHero, Section, SkeletonTiles } from "@/components/common";
 import { Seo } from "@/components/common/Seo";
 import { GalleryTabs, Lightbox, PhotoTile } from "@/components/gallery";
 import { useGallery } from "@/context/GalleryContext";
@@ -24,7 +24,6 @@ export default function GalleryPage() {
   const photos = useMemo(() => (category === "all" ? allPhotos : allPhotos.filter((p) => p.category === category)), [allPhotos, category]);
   const close = useCallback(() => setOpenIndex(null), []);
   const masonry = layout === "masonry";
-  const hasSamples = allPhotos.some((p) => p.isSample);
 
   const layouts = [
     { value: "grid" as const, label: g.grid, Icon: LayoutGrid },
@@ -63,7 +62,6 @@ export default function GalleryPage() {
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <p role="status" aria-live="polite" className="text-sm text-ink/65">{g.results.replace("{count}", String(photos.length))}</p>
-          {hasSamples && <Badge tone="gold">{g.sampleNote}</Badge>}
         </div>
 
         <div className="mt-6">

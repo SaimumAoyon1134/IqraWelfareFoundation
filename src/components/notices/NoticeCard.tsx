@@ -17,7 +17,6 @@ export const NoticeCard = memo(function NoticeCard({ notice }: { notice: Notice 
       <div className="flex flex-wrap items-center gap-2">
         <Badge tone={TONE[notice.type]}>{n.types[notice.type]}</Badge>
         {notice.pinned && <Badge tone="gold"><Pin aria-hidden className="mr-1 h-3.5 w-3.5" />{n.important}</Badge>}
-        {notice.isSample && <Badge tone="gold">{n.sample}</Badge>}
       </div>
       <h3 className="text-h3 mt-4 text-forest">{notice.title[language]}</h3>
       <p className="mt-2 flex-1 text-ink/75">{notice.summary[language]}</p>

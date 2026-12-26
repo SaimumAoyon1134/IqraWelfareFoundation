@@ -52,7 +52,6 @@ export const bn: DeepStrings<Translation> = {
     impact: {
       title: "আমাদের প্রভাব",
       text: "আমাদের কাজের ফল, খোলামেলাভাবে।",
-      sample: "",
       peopleHelped: "সহায়তাপ্রাপ্ত মানুষ",
       projects: "মোট প্রকল্প",
       volunteers: "স্বেচ্ছাসেবক",
@@ -70,14 +69,12 @@ export const bn: DeepStrings<Translation> = {
       raised: "সংগৃহীত",
       goal: "লক্ষ্যমাত্রা",
       progress: "অর্থ সংগ্রহের অগ্রগতি",
-      sample: "নমুনা",
     },
     news: {
       title: "সর্বশেষ সংবাদ ও আপডেট",
       text: "ফাউন্ডেশনের ঘোষণা, ইভেন্ট ও খবর।",
       readMore: "বিস্তারিত পড়ুন",
       viewAll: "সব সংবাদ ও ইভেন্ট",
-      sample: "",
     },
     gallery: {
       title: "গ্যালারি",
@@ -186,7 +183,6 @@ export const bn: DeepStrings<Translation> = {
     deadline: "শেষ তারিখ",
     download: "সংযুক্তি ডাউনলোড করুন",
     important: "পিন করা",
-    sample: "নমুনা",
     types: {
       official: "অফিসিয়াল ঘোষণা",
       event: "ইভেন্ট",
@@ -205,7 +201,6 @@ export const bn: DeepStrings<Translation> = {
     layoutLabel: "বিন্যাস",
     grid: "গ্রিড",
     masonry: "ম্যাসনরি",
-    sampleNote: "",
     results: "{count}টি আইটেম",
     open: "ছবি খুলুন",
     prev: "আগের ছবি",
