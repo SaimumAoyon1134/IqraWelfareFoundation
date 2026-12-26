@@ -62,7 +62,7 @@ With `VITE_API_BASE_URL` empty, services return the files in `src/data/mock`. Se
 3. Add a 1200x630 PNG/JPG for social sharing and pass its absolute URL as `image` to `<Seo>` on the home page.
 4. `npm run build && npm run preview`, then run Lighthouse (mobile) on /, /about, /donations, /gallery. Targets: LCP < 2.5 s, CLS < 0.1, INP < 200 ms.
 5. Real photos: export AVIF + WebP + a JPEG fallback at 600/1200/1800 px and use `LazyImage` `sources`/`srcSet`. Give the hero photo `priority`.
-6. Deploy: `public/_redirects` and `public/_headers` work on Netlify and Cloudflare Pages. On other hosts, add an SPA fallback to index.html and the same cache/security headers.
+6. Deploy: `wrangler.jsonc` (single-page-app fallback) and `public/_headers` are set up for Cloudflare Workers. On other hosts, add an SPA fallback to index.html and the same cache/security headers.
 7. SEO caveat: this is a client-rendered SPA. Google renders it, but other crawlers and social previews read only index.html. For the best result, add prerendering (e.g. vite-plugin-ssr / a prerender step) once content is final.
 8. Remove the `/design-system` route in `src/routes/index.tsx` (it is already noindex and excluded from the sitemap).
 
