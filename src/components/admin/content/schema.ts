@@ -50,7 +50,7 @@ export const fromDhakaLocal = (local: string): string => `${local}:00+06:00`;
 
 /** "FOOD_DISTRIBUTION" -> "Food distribution" */
 /** Backend codes whose visible name differs from the code itself. */
-const LABEL_OVERRIDES: Record<string, string> = { GENERAL_MEMBER: "Advisory council member" };
+const LABEL_OVERRIDES: Record<string, string> = { GENERAL_MEMBER: "Advisory council member", REGULAR_MEMBER: "General member" };
 export const labelOf = (value: string): string => LABEL_OVERRIDES[value] ?? value.charAt(0) + value.slice(1).toLowerCase().replace(/_/g, " ");
 export const optionsOf = (values: readonly string[]) => values.map((v) => ({ value: v, label: labelOf(v) }));
 

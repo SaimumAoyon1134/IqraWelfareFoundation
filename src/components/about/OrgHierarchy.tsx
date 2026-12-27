@@ -20,8 +20,10 @@ export function OrgHierarchy() {
   const o = t.org;
   const { members, loading, error, reload } = useOrganization();
   const executive = byRole(members, "executiveMember");
+  // The codes predate the labels: "generalMember" is the Advisory Council, "regularMember" is a General Member.
   const general = byRole(members, "generalMember");
   const honourable = byRole(members, "honourableMember");
+  const regular = byRole(members, "regularMember");
 
   if (error) return <Section><ErrorState message={error} onRetry={reload} /></Section>;
   if (loading) return <Section><div role="status" aria-busy="true"><span className="sr-only">{t.common.loading}</span><SkeletonGrid count={4} columns="sm:grid-cols-2 lg:grid-cols-4" /></div></Section>;
@@ -77,6 +79,17 @@ export function OrgHierarchy() {
           <Reveal className="mt-10">
             <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {honourable.map((m) => <li key={m.id}><MemberCard member={m} /></li>)}
+            </ul>
+          </Reveal>
+        </Section>
+      )}
+
+      {regular.length > 0 && (
+        <Section tone={honourable.length > 0 ? "white" : "mist"} labelledBy="regular-title">
+          <Reveal><SectionHeading id="regular-title" title={o.regularTitle} /></Reveal>
+          <Reveal className="mt-10">
+            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {regular.map((m) => <li key={m.id}><MemberCard member={m} /></li>)}
             </ul>
           </Reveal>
         </Section>

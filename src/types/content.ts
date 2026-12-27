@@ -61,7 +61,7 @@ export interface HistoryMilestone {
 
 export type MemberRole =
   | "chairman" | "president" | "vicePresident" | "generalSecretary"
-  | "jointSecretary" | "treasurer" | "executiveMember" | "generalMember" | "honourableMember";
+  | "jointSecretary" | "treasurer" | "executiveMember" | "generalMember" | "honourableMember" | "regularMember";
 
 export interface Member {
   id: string;

@@ -141,6 +141,7 @@ export const en = {
     executiveTitle: "Executive Committee",
     generalTitle: "Advisory Council",
     honourableTitle: "Honourable Members",
+    regularTitle: "General Members",
     social: "Profiles",
     roles: {
       chairman: "Founder / Chairman",
@@ -152,6 +153,7 @@ export const en = {
       executiveMember: "Executive Committee Member",
       generalMember: "Advisory Council Member",
       honourableMember: "Honourable Member",
+      regularMember: "General Member",
     },
   },
   activitiesPage: {
