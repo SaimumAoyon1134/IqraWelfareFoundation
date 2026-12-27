@@ -31,7 +31,7 @@ export function Footer() {
 
   return (
     <footer className="border-t-4 border-gold bg-forest-dark text-white">
-      <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+      <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.2fr_.9fr_.9fr_1.6fr]">
         <div className="space-y-4">
           <Logo tone="light" />
           <p className="max-w-xs text-white/80">{t.footer.about}</p>
@@ -54,7 +54,7 @@ export function Footer() {
             <ul className="space-y-3 text-white/80">
               {SITE.address && <li className="flex gap-3"><MapPin aria-hidden className="mt-1 h-5 w-5 shrink-0 text-gold" />{SITE.address}</li>}
               {SITE.phone && <li className="flex gap-3"><Phone aria-hidden className="mt-1 h-5 w-5 shrink-0 text-gold" /><a href={`tel:${SITE.phone}`} className="hover:text-white">{SITE.phone}</a></li>}
-              {SITE.email && <li className="flex gap-3"><Mail aria-hidden className="mt-1 h-5 w-5 shrink-0 text-gold" /><a href={`mailto:${SITE.email}`} className="hover:text-white">{SITE.email}</a></li>}
+              {SITE.email && <li className="flex gap-3"><Mail aria-hidden className="mt-1 h-5 w-5 shrink-0 text-gold" /><a href={`mailto:${SITE.email}`} className="min-w-0 wrap-anywhere hover:text-white">{SITE.email}</a></li>}
             </ul>
           ) : (
             <p className="text-white/70">{t.footer.pending}</p>
