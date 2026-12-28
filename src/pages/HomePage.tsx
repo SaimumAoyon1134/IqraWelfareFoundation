@@ -2,7 +2,7 @@ import { ChairmanMessage } from "@/components/about/ChairmanMessage";
 import { Seo } from "@/components/common/Seo";
 import {
   AboutPreview, ActivitiesPreview, CallToAction,
-  GalleryPreview, HeroSection, ImpactStats, NewsPreview,
+  GalleryPreview, HeroSection, NewsPreview,
 } from "@/components/home";
 
 export default function HomePage() {
