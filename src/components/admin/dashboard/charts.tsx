@@ -39,7 +39,9 @@ export function ContentStatusChart({ rows }: { rows: StatusRow[] }) {
           </div>
         ))}
       </div>
-      <table className="sr-only">
+      {/* The wrapper is what hides it: a table ignores the 1px width of sr-only and would widen the page. */}
+      <div className="sr-only">
+      <table>
         <caption>Content by status</caption>
         <thead><tr><th>Type</th>{SEGMENTS.map((s) => <th key={s.key}>{s.label}</th>)}<th>Total</th></tr></thead>
         <tbody>
@@ -48,6 +50,7 @@ export function ContentStatusChart({ rows }: { rows: StatusRow[] }) {
           ))}
         </tbody>
       </table>
+      </div>
     </figure>
   );
 }
@@ -62,7 +65,7 @@ export function DonutChart({ slices, centerLabel }: { slices: Slice[]; centerLab
   const C = 2 * Math.PI * R;
   let offset = 0;
   return (
-    <figure className="flex flex-col items-center gap-5 sm:flex-row sm:items-center lg:flex-col xl:flex-row">
+    <figure className="flex flex-col items-center gap-5 sm:flex-row lg:flex-col 2xl:flex-row">
       <svg viewBox="0 0 120 120" role="img" aria-label={`${centerLabel}: ${total}. ${slices.map((s) => `${s.label} ${s.value}`).join(", ")}`} className="h-40 w-40 shrink-0">
         <circle cx="60" cy="60" r={R} fill="none" stroke="#eef4ef" strokeWidth="18" />
         {slices.map((s, i) => {
@@ -86,7 +89,7 @@ export function DonutChart({ slices, centerLabel }: { slices: Slice[]; centerLab
             <span aria-hidden className="h-3 w-3 shrink-0 rounded-sm" style={{ backgroundColor: PALETTE[i % PALETTE.length] }} />
             <span className="flex-1 text-ink/80">{s.label}</span>
             <span className="font-semibold tabular-nums text-forest">{formatNumber(s.value, "en")}</span>
-            <span className="w-10 text-right tabular-nums text-ink/55">{Math.round((s.value / total) * 100)}%</span>
+            <span className="w-10 text-right tabular-nums text-ink/70">{Math.round((s.value / total) * 100)}%</span>
           </li>
         ))}
       </ul>

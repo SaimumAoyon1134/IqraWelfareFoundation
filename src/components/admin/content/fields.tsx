@@ -12,9 +12,9 @@ export function AdminField({ id, label, required, hint, error, children }: { id:
   return (
     <div>
       <label htmlFor={id} className="mb-1 block font-semibold text-forest">
-        {label}{required ? <span aria-hidden className="ml-1 text-red-700">*</span> : <span className="ml-1 font-normal text-ink/55">(optional)</span>}
+        {label}{required ? <span aria-hidden className="ml-1 text-red-700">*</span> : <span className="ml-1 font-normal text-ink/70">(optional)</span>}
       </label>
-      {hint && <p id={`${id}-hint`} className="mb-2 text-sm text-ink/65">{hint}</p>}
+      {hint && <p id={`${id}-hint`} className="mb-2 text-sm text-ink/70">{hint}</p>}
       {children}
       {error && <p id={`${id}-error`} role="alert" className="mt-2 text-sm font-medium text-red-700">{error}</p>}
     </div>
@@ -53,7 +53,7 @@ export function LocalizedField({ id, label, en, bn, onChange, multiline, rows = 
   return (
     <div>
       <div className="mb-2 flex flex-wrap items-end justify-between gap-2">
-        <label htmlFor={inputId} className="font-semibold text-forest">{label}{required ? <span aria-hidden className="ml-1 text-red-700">*</span> : <span className="ml-1 font-normal text-ink/55">(optional)</span>}</label>
+        <label htmlFor={inputId} className="font-semibold text-forest">{label}{required ? <span aria-hidden className="ml-1 text-red-700">*</span> : <span className="ml-1 font-normal text-ink/70">(optional)</span>}</label>
         <div role="tablist" aria-label={`${label}: language`} className="inline-flex rounded-xl bg-mist p-1 text-sm">
           {tabs.map((t) => (
             <button
@@ -67,14 +67,14 @@ export function LocalizedField({ id, label, en, bn, onChange, multiline, rows = 
           ))}
         </div>
       </div>
-      {hint && lang === "en" && <p id={`${inputId}-hint`} className="mb-2 text-sm text-ink/65">{hint}</p>}
-      {lang === "bn" && <p id={`${inputId}-hint`} className="mb-2 text-sm text-ink/65">Optional. If this is empty, visitors who choose Bangla see the English text.</p>}
+      {hint && lang === "en" && <p id={`${inputId}-hint`} className="mb-2 text-sm text-ink/70">{hint}</p>}
+      {lang === "bn" && <p id={`${inputId}-hint`} className="mb-2 text-sm text-ink/70">Optional. If this is empty, visitors who choose Bangla see the English text.</p>}
       <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${lang}`}>
         {multiline ? <textarea rows={rows} {...props} /> : <input type="text" {...props} />}
       </div>
       <div className="mt-1 flex justify-between gap-3 text-sm">
         <span>{error && <span id={`${inputId}-error`} role="alert" className="font-medium text-red-700">{error}</span>}</span>
-        {showCount && <span className={cn("tabular-nums", value.trim().length > maxLength ? "font-semibold text-red-700" : "text-ink/55")}>{value.trim().length}/{maxLength}</span>}
+        {showCount && <span className={cn("tabular-nums", value.trim().length > maxLength ? "font-semibold text-red-700" : "text-ink/70")}>{value.trim().length}/{maxLength}</span>}
       </div>
     </div>
   );
@@ -125,8 +125,8 @@ export function ImageUploadField({ id, label, value, onChange, hint, error }: { 
   const shown = problem ?? error;
   return (
     <div>
-      <p id={`${id}-label`} className="mb-1 font-semibold text-forest">{label}<span className="ml-1 font-normal text-ink/55">(optional)</span></p>
-      <p id={`${id}-hint`} className="mb-2 text-sm text-ink/65">{hint ?? "JPEG, PNG or WebP, up to 5 MB."}</p>
+      <p id={`${id}-label`} className="mb-1 font-semibold text-forest">{label}<span className="ml-1 font-normal text-ink/70">(optional)</span></p>
+      <p id={`${id}-hint`} className="mb-2 text-sm text-ink/70">{hint ?? "JPEG, PNG or WebP, up to 5 MB."}</p>
       <input ref={input} id={id} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" aria-labelledby={`${id}-label`} aria-describedby={describedBy(id, true, !!shown)} onChange={(e) => void choose(e.target.files?.[0])} />
       {value ? (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
@@ -142,7 +142,7 @@ export function ImageUploadField({ id, label, value, onChange, hint, error }: { 
           <span className="font-semibold">Choose a picture</span>
         </button>
       )}
-      {percent !== null && <div className="mt-3"><Progress percent={percent} /><p className="mt-1 text-sm text-ink/65" role="status">Uploading {percent}%</p></div>}
+      {percent !== null && <div className="mt-3"><Progress percent={percent} /><p className="mt-1 text-sm text-ink/70" role="status">Uploading {percent}%</p></div>}
       {shown && <p id={`${id}-error`} role="alert" className="mt-2 text-sm font-medium text-red-700">{shown}</p>}
     </div>
   );
@@ -159,8 +159,8 @@ export function PdfUploadField({ id, label, value, onChange, hint, error }: { id
   const shown = problem ?? error;
   return (
     <div>
-      <p id={`${id}-label`} className="mb-1 font-semibold text-forest">{label}<span className="ml-1 font-normal text-ink/55">(optional)</span></p>
-      <p id={`${id}-hint`} className="mb-2 text-sm text-ink/65">{hint ?? "A PDF up to 10 MB."}</p>
+      <p id={`${id}-label`} className="mb-1 font-semibold text-forest">{label}<span className="ml-1 font-normal text-ink/70">(optional)</span></p>
+      <p id={`${id}-hint`} className="mb-2 text-sm text-ink/70">{hint ?? "A PDF up to 10 MB."}</p>
       <input ref={input} id={id} type="file" accept="application/pdf" className="sr-only" aria-labelledby={`${id}-label`} aria-describedby={describedBy(id, true, !!shown)} onChange={(e) => void choose(e.target.files?.[0])} />
       {value ? (
         <div className="flex flex-col gap-3 rounded-xl bg-mist/60 p-4 sm:flex-row sm:items-center">
@@ -180,7 +180,7 @@ export function PdfUploadField({ id, label, value, onChange, hint, error }: { id
           <span className="font-semibold">Attach a PDF</span>
         </button>
       )}
-      {percent !== null && <div className="mt-3"><Progress percent={percent} /><p className="mt-1 text-sm text-ink/65" role="status">Uploading {percent}%</p></div>}
+      {percent !== null && <div className="mt-3"><Progress percent={percent} /><p className="mt-1 text-sm text-ink/70" role="status">Uploading {percent}%</p></div>}
       {shown && <p id={`${id}-error`} role="alert" className="mt-2 text-sm font-medium text-red-700">{shown}</p>}
     </div>
   );
@@ -219,8 +219,8 @@ export function ImagesField({ id, label, value, onChange, max, hint, error }: { 
   const shown = error ?? undefined;
   return (
     <div>
-      <p id={`${id}-label`} className="mb-1 font-semibold text-forest">{label}<span className="ml-1 font-normal text-ink/55">(optional)</span></p>
-      <p id={`${id}-hint`} className="mb-2 text-sm text-ink/65">{hint ?? `Up to ${max} pictures. JPEG, PNG or WebP, each up to 5 MB.`}</p>
+      <p id={`${id}-label`} className="mb-1 font-semibold text-forest">{label}<span className="ml-1 font-normal text-ink/70">(optional)</span></p>
+      <p id={`${id}-hint`} className="mb-2 text-sm text-ink/70">{hint ?? `Up to ${max} pictures. JPEG, PNG or WebP, each up to 5 MB.`}</p>
       <input ref={input} id={id} type="file" multiple accept="image/jpeg,image/png,image/webp" className="sr-only" aria-labelledby={`${id}-label`} onChange={(e) => void add(e.target.files)} />
       {value.length > 0 && (
         <ul className="mb-3 flex flex-wrap gap-3">
@@ -236,7 +236,7 @@ export function ImagesField({ id, label, value, onChange, max, hint, error }: { 
       {value.length < max && (
         <Button variant="outline" size="sm" onClick={() => input.current?.click()} disabled={progress !== null} leftIcon={<ImagePlus aria-hidden className="h-4 w-4" />}>{value.length === 0 ? "Add pictures" : "Add more pictures"}</Button>
       )}
-      {progress && <div className="mt-3"><Progress percent={progress.percent} /><p className="mt-1 text-sm text-ink/65" role="status">Uploading picture {progress.index} of {progress.total}: {progress.percent}%</p></div>}
+      {progress && <div className="mt-3"><Progress percent={progress.percent} /><p className="mt-1 text-sm text-ink/70" role="status">Uploading picture {progress.index} of {progress.total}: {progress.percent}%</p></div>}
       {problems.length > 0 && <ul role="alert" className="mt-2 list-disc pl-5 text-sm font-medium text-red-700">{problems.map((p) => <li key={p}>{p}</li>)}</ul>}
       {shown && <p id={`${id}-error`} role="alert" className="mt-2 text-sm font-medium text-red-700">{shown}</p>}
     </div>

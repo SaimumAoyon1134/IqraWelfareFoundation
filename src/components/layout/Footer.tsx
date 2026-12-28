@@ -14,10 +14,10 @@ const pathOf = (key: PageKey) => ALL_PAGES.find((p) => p.key === key)?.path ?? "
 function LinkList({ keys }: { keys: PageKey[] }) {
   const { t } = useLanguage();
   return (
-    <ul className="space-y-2.5">
+    <ul className="space-y-1">
       {keys.map((k) => (
         <li key={k}>
-          <Link to={pathOf(k)} className="text-white/80 underline-offset-4 hover:text-white hover:underline">{t.nav[k]}</Link>
+          <Link to={pathOf(k)} className="inline-block py-1 text-white/80 underline decoration-transparent underline-offset-4 transition-colors hover:text-white hover:decoration-gold">{t.nav[k]}</Link>
         </li>
       ))}
     </ul>
@@ -30,12 +30,12 @@ export function Footer() {
   const hasContact = SITE.email || SITE.phone || SITE.address;
 
   return (
-    <footer className="border-t-4 border-gold bg-forest-dark text-white">
-      <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.2fr_.9fr_.9fr_1.6fr]">
-        <div className="space-y-4">
+    <footer className="bg-forest-dark text-white">
+      <Container className="grid gap-x-10 gap-y-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_.9fr_.9fr_1.6fr] lg:py-20">
+        <div className="space-y-5">
           <Logo tone="light" />
           <p className="max-w-xs text-white/80">{t.footer.about}</p>
-          <p className="font-display text-lg text-gold">{t.brand.tagline}</p>
+          <p className="font-display text-2xl font-medium text-gold">{t.brand.tagline}</p>
         </div>
 
         <nav aria-label={t.footer.quickLinks}>
@@ -67,7 +67,7 @@ export function Footer() {
                   const Icon = ICONS[s.kind];
                   return (
                     <li key={s.kind}>
-                      <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid h-10 w-10 place-items-center rounded-full bg-white/10 transition hover:bg-gold hover:text-ink">
+                      <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 transition-colors hover:bg-gold hover:text-forest-dark">
                         <Icon aria-hidden className="h-5 w-5" />
                       </a>
                     </li>
@@ -79,7 +79,7 @@ export function Footer() {
         </div>
       </Container>
 
-      <div className="border-t border-white/15">
+      <div className="border-t border-white/12">
         <Container className="py-5 text-sm text-white/70">
           © {new Date().getFullYear()} {t.brand.name}. {t.footer.rights}
         </Container>

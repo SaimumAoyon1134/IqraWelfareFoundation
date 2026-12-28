@@ -13,13 +13,13 @@ export const NoticeCard = memo(function NoticeCard({ notice }: { notice: Notice 
   const { t, language } = useLanguage();
   const n = t.noticesPage;
   return (
-    <Card className="flex h-full flex-col p-6">
+    <Card className="flex h-full flex-col p-5 sm:p-7">
       <div className="flex flex-wrap items-center gap-2">
         <Badge tone={TONE[notice.type]}>{n.types[notice.type]}</Badge>
         {notice.pinned && <Badge tone="gold"><Pin aria-hidden className="mr-1 h-3.5 w-3.5" />{n.important}</Badge>}
       </div>
       <h3 className="text-h3 mt-4 text-forest">{notice.title[language]}</h3>
-      <p className="mt-2 flex-1 text-ink/75">{notice.summary[language]}</p>
+      <p className="mt-2 max-w-prose flex-1 whitespace-pre-line text-ink/75">{notice.summary[language]}</p>
       <dl className="mt-5 space-y-1 text-sm text-ink/70">
         <div className="flex gap-2"><dt>{n.published}:</dt><dd><time dateTime={notice.date}>{formatDate(notice.date, language)}</time></dd></div>
         {notice.deadline && (
@@ -33,7 +33,7 @@ export const NoticeCard = memo(function NoticeCard({ notice }: { notice: Notice 
         <a
           href={notice.attachment.url}
           download
-          className="mt-5 inline-flex min-h-10 items-center gap-2 self-start rounded-full border-2 border-forest px-4 text-sm font-semibold text-forest transition hover:bg-forest hover:text-white"
+          className="mt-5 inline-flex min-h-11 items-center gap-2 self-start rounded-xl border border-forest/35 px-4 text-sm font-semibold text-forest transition-colors hover:border-forest hover:bg-forest hover:text-white"
         >
           <Download aria-hidden className="h-4 w-4" />
           {n.download}

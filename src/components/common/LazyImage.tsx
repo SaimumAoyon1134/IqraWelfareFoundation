@@ -42,7 +42,7 @@ export const LazyImage = memo(function LazyImage({ src, alt, aspect = "aspect-[4
       decoding="async"
       onLoad={() => setLoaded(true)}
       onError={() => setFailed(true)}
-      className={cn("h-full w-full object-cover transition-[opacity,transform] duration-500", loaded ? "opacity-100" : "opacity-0", imgClassName)}
+      className={cn("h-full w-full object-cover transition-[opacity,scale] duration-700 ease-out", loaded ? "opacity-100" : "opacity-0", imgClassName)}
     />
   );
 

@@ -96,7 +96,7 @@ export function SchemaEditor({ def, record, info }: { def: ResourceDef; record: 
       busy={ed.busy} dirty={ed.dirty} general={ed.general} onSave={() => void ed.save()} onPublish={() => void ed.publish()} onChange={(a) => void ed.change(a)} onDelete={() => void ed.remove()}
     >
       {saved && info?.(saved)}
-      <form onSubmit={(e) => { e.preventDefault(); void ed.save(); }} noValidate className="rounded-2xl bg-white p-5 shadow-soft ring-1 ring-forest/8 sm:p-8">
+      <form onSubmit={(e) => { e.preventDefault(); void ed.save(); }} noValidate className="rounded-2xl bg-white p-5 shadow-soft ring-1 ring-forest/10 sm:p-8">
         <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2">
           {fields.map((f) => {
             if (f.createOnly && saved) {
@@ -111,7 +111,7 @@ export function SchemaEditor({ def, record, info }: { def: ResourceDef; record: 
           })}
         </div>
       </form>
-      {!can(def.perms.publish) && <p className="mt-4 text-sm text-ink/65">Your account can save drafts but not publish.</p>}
+      {!can(def.perms.publish) && <p className="mt-4 text-sm text-ink/70">Your account can save drafts but not publish.</p>}
     </EditorFrame>
   );
 }

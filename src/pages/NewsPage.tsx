@@ -55,7 +55,7 @@ export default function NewsPage() {
               {upcoming.map((e) => (
                 <li key={e.id}>
                   <Card interactive className="flex items-center gap-5 p-5">
-                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-forest text-white"><CalendarDays aria-hidden className="h-7 w-7" /></span>
+                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-mist text-forest"><CalendarDays aria-hidden className="h-7 w-7" /></span>
                     <div className="min-w-0">
                       <time dateTime={e.eventDate} className="text-sm font-semibold text-forest">{formatDate(e.eventDate!, language)}</time>
                       <h3 className="text-h3 text-forest"><Link to={`/news/${e.slug}`} className="hover:underline">{e.title[language]}</Link></h3>
@@ -79,7 +79,7 @@ export default function NewsPage() {
           <SearchInput value={query} onChange={(v) => update("q", v)} label={p.searchLabel} placeholder={p.searchPlaceholder} clearLabel={p.clear} />
         </div>
 
-        <p role="status" aria-live="polite" className="mt-6 text-sm text-ink/65">{p.results.replace("{count}", String(filtered.length))}</p>
+        <p role="status" aria-live="polite" className="mt-6 text-sm text-ink/70">{p.results.replace("{count}", String(filtered.length))}</p>
 
         <div className="mt-6">
           <AsyncContent loading={loading} error={error} onRetry={reload} skeleton={<SkeletonGrid count={6} columns="md:grid-cols-2 lg:grid-cols-3" />}>

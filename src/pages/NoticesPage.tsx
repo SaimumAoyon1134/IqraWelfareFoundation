@@ -4,6 +4,8 @@ import { Seo } from "@/components/common/Seo";
 import { NoticeCard } from "@/components/notices";
 import { useNews } from "@/context/NewsContext";
 import { useLanguage } from "@/hooks/useLanguage";
+import { cn } from "@/utils/cn";
+import { columnsFor } from "@/utils/grid";
 import type { NoticeType } from "@/types/content";
 
 type Filter = "all" | NoticeType;
@@ -30,13 +32,13 @@ export default function NoticesPage() {
           onChange={setFilter}
           options={[{ value: "all", label: n.all }, ...TYPES.map((x) => ({ value: x, label: n.types[x] }))]}
         />
-        <p role="status" aria-live="polite" className="mt-6 text-sm text-ink/65">{n.results.replace("{count}", String(shown.length))}</p>
+        <p role="status" aria-live="polite" className="mt-6 text-sm text-ink/70">{n.results.replace("{count}", String(shown.length))}</p>
         <div className="mt-6">
           <AsyncContent loading={loading} error={error} onRetry={reload} skeleton={<SkeletonGrid count={6} columns="md:grid-cols-2 lg:grid-cols-3" />}>
             {shown.length === 0 ? (
               <EmptyState />
             ) : (
-              <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <ul className={cn("grid gap-6", shown.length < 3 ? columnsFor(shown.length) : "md:grid-cols-2 lg:grid-cols-3")}>
                 {shown.map((x) => <li key={x.id} className="flex"><NoticeCard notice={x} /></li>)}
               </ul>
             )}

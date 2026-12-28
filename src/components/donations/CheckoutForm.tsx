@@ -49,7 +49,7 @@ export function CheckoutForm({ amount, campaignId }: { amount: number; campaignI
   const a11y = (id: keyof Values) => ({ id, "aria-invalid": !!errors[id], "aria-describedby": errors[id] ? `${id}-error` : undefined });
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 space-y-4 rounded-2xl bg-white p-5 text-ink">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 space-y-5 rounded-2xl bg-white p-5 text-ink sm:p-6">
       <h4 className="font-display text-lg font-semibold text-forest">{c.title}</h4>
       <FormField id="donorName" label={c.name} error={errors.donorName?.message}>
         <input {...a11y("donorName")} type="text" autoComplete="name" className={inputClass} {...register("donorName", { required: c.errors.required, minLength: { value: 2, message: c.errors.name } })} />
@@ -61,14 +61,14 @@ export function CheckoutForm({ amount, campaignId }: { amount: number; campaignI
         <input {...a11y("donorPhone")} type="tel" autoComplete="tel" className={inputClass} {...register("donorPhone", { required: c.errors.required, pattern: { value: PHONE, message: c.errors.phone } })} />
       </FormField>
       <label className="flex items-start gap-3 text-sm text-ink/80">
-        <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-forest" {...register("showInPublicHistory")} />
+        <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-forest" {...register("showInPublicHistory")} />
         {c.publicHistory}
       </label>
 
       <Button type="submit" size="lg" className="w-full" disabled={isSubmitting || redirecting} leftIcon={<Lock aria-hidden className="h-5 w-5" />}>
         {isSubmitting || redirecting ? c.submitting : c.submit}
       </Button>
-      <p className="text-center text-xs text-ink/65">{c.secureNote}</p>
+      <p className="text-center text-xs text-ink/70">{c.secureNote}</p>
       <div role="status" aria-live="polite">{message && <p className="rounded-xl bg-gold-soft p-3 text-sm font-medium text-ink">{message}</p>}</div>
     </form>
   );

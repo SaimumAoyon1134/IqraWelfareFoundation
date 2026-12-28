@@ -1,5 +1,5 @@
 import { ClipboardCheck, FileCheck2, HandHelping, Heart, ShieldCheck, Users, type LucideIcon } from "lucide-react";
-import { Card, Reveal, Section, SectionHeading } from "@/components/common";
+import { RevealItem, RevealList, Section, SectionHeading } from "@/components/common";
 import { useLanguage } from "@/hooks/useLanguage";
 
 type ValueKey = keyof ReturnType<typeof useLanguage>["t"]["about"]["values"];
@@ -17,20 +17,16 @@ export function CoreValues() {
   const a = t.about;
   return (
     <Section tone="mist" labelledBy="values-title">
-      <Reveal><SectionHeading id="values-title" title={a.valuesTitle} description={a.valuesText} /></Reveal>
-      <Reveal className="mt-12">
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {VALUES.map(({ key, icon: Icon }) => (
-            <li key={key} className="flex">
-              <Card interactive className="w-full p-7">
-                <span className="grid h-12 w-12 place-items-center rounded-full bg-forest text-white"><Icon aria-hidden className="h-6 w-6" /></span>
-                <h3 className="text-h3 mt-5 text-forest">{a.values[key].title}</h3>
-                <p className="mt-2 text-ink/75">{a.values[key].text}</p>
-              </Card>
-            </li>
-          ))}
-        </ul>
-      </Reveal>
+      <SectionHeading id="values-title" title={a.valuesTitle} description={a.valuesText} />
+      <RevealList className="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+        {VALUES.map(({ key, icon: Icon }) => (
+          <RevealItem key={key} className="border-t border-forest/20 pt-6">
+            <Icon aria-hidden className="h-7 w-7 text-gold-deep" />
+            <h3 className="text-h3 mt-4 text-forest">{a.values[key].title}</h3>
+            <p className="mt-2 max-w-sm text-ink/75">{a.values[key].text}</p>
+          </RevealItem>
+        ))}
+      </RevealList>
     </Section>
   );
 }

@@ -60,7 +60,7 @@ export function EditorFrame(p: Props) {
         {p.publicUrl && <a href={p.publicUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-forest underline underline-offset-4">View on website <ExternalLink aria-hidden className="h-4 w-4" /></a>}
       </div>
       {(p.updatedAt || p.publishedAt) && (
-        <p className="-mt-4 mb-6 text-sm text-ink/65">
+        <p className="-mt-4 mb-6 text-sm text-ink/70">
           {p.publishedAt ? `Published ${timeAgo(p.publishedAt)}` : ""}{p.publishedAt && p.updatedAt ? " · " : ""}{p.updatedAt ? `Last saved ${timeAgo(p.updatedAt)}` : ""}
         </p>
       )}

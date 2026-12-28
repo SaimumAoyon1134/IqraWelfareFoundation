@@ -1,11 +1,10 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, CheckCircle2, Heart, Sparkles } from "lucide-react";
+import { ArrowLeft, Check, Heart, Sparkles } from "lucide-react";
 import { Button, Card, ErrorState, LazyImage, PageHero, PageLoader, Reveal, Section } from "@/components/common";
 import { Seo } from "@/components/common/Seo";
 import { ACTIVITY_ICONS } from "@/components/activities/activityIcons";
 import { useActivities } from "@/context/ActivitiesContext";
 import { useLanguage } from "@/hooks/useLanguage";
-import { placeholderImage } from "@/utils/placeholder";
 import NotFoundPage from "./NotFoundPage";
 
 export default function ActivityDetailPage() {
@@ -20,8 +19,6 @@ export default function ActivityDetailPage() {
   const p = t.activitiesPage;
   const title = activity.title[language];
   const Icon = ACTIVITY_ICONS[activity.icon];
-  const seed = Number(activity.id.slice(1)) * 7;
-  const photos = [1, 2, 3].map((k) => placeholderImage(seed + k, k % 2 ? "mist" : "gold", 600, 450));
   const others = activities.filter((a) => a.id !== activity.id).slice(0, 4);
 
   return (
@@ -30,34 +27,29 @@ export default function ActivityDetailPage() {
       <PageHero title={title} description={activity.summary[language]} />
 
       <Section>
-        <Link to="/activities" className="mb-10 inline-flex items-center gap-2 font-semibold text-forest hover:underline">
+        <Link to="/activities" className="mb-6 inline-flex min-h-11 items-center gap-2 font-semibold text-forest underline-offset-4 hover:underline">
           <ArrowLeft aria-hidden className="h-4 w-4" />{p.back}
         </Link>
 
         <div className="grid gap-12 lg:grid-cols-3">
           <div className="space-y-12 lg:col-span-2">
             <Reveal>
-              <LazyImage src={activity.image} alt={title} aspect="aspect-[16/9]" priority className="rounded-3xl shadow-lift" sizes="(min-width:1024px) 66vw, 100vw" />
-              <ul aria-label={p.photos} className="mt-3 grid grid-cols-3 gap-3">
-                {photos.map((src, i) => (
-                  <li key={i}><LazyImage src={src} alt={`${title} ${i + 1}`} aspect="aspect-[4/3]" className="rounded-xl" sizes="22vw" /></li>
-                ))}
-              </ul>
+              <LazyImage src={activity.image} alt={title} aspect="aspect-[16/9]" priority className="rounded-3xl" sizes="(min-width:1024px) 66vw, 100vw" />
             </Reveal>
 
             <Reveal>
               <h2 className="text-h2 flex items-center gap-3 text-forest">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gold text-ink"><Icon aria-hidden className="h-6 w-6" /></span>
+                <Icon aria-hidden className="h-8 w-8 shrink-0 text-gold-deep" />
                 {p.overviewTitle}
               </h2>
-              <p className="text-lead mt-5 text-ink/80">{activity.description[language]}</p>
+              <p className="text-lead mt-5 max-w-prose whitespace-pre-line text-ink/80">{activity.description[language]}</p>
             </Reveal>
 
             <Reveal>
               <h2 className="text-h2 text-forest">{p.objectivesTitle}</h2>
               <ul className="mt-6 space-y-4">
                 {activity.objectives[language].map((o) => (
-                  <li key={o} className="flex gap-3 text-lead text-ink/85"><CheckCircle2 aria-hidden className="mt-1 h-6 w-6 shrink-0 text-emerald" />{o}</li>
+                  <li key={o} className="flex gap-3 text-lead text-ink/85"><Check aria-hidden className="mt-1 h-5 w-5 shrink-0 text-gold-deep" />{o}</li>
                 ))}
               </ul>
             </Reveal>
@@ -66,15 +58,15 @@ export default function ActivityDetailPage() {
               <h2 className="text-h2 text-forest">{p.impactTitle}</h2>
               <ul className="mt-6 space-y-4">
                 {activity.impact[language].map((o) => (
-                  <li key={o} className="flex gap-3 text-lead text-ink/85"><Sparkles aria-hidden className="mt-1 h-6 w-6 shrink-0 text-gold" />{o}</li>
+                  <li key={o} className="flex gap-3 text-lead text-ink/85"><Sparkles aria-hidden className="mt-1 h-5 w-5 shrink-0 text-gold-deep" />{o}</li>
                 ))}
               </ul>
-              <p className="mt-6 border-l-4 border-gold pl-4 text-sm text-ink/65">{p.aimNote}</p>
+              <p className="mt-6 text-sm text-ink/70">{p.aimNote}</p>
             </Reveal>
           </div>
 
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-            <div className="rounded-2xl bg-forest p-7 text-white shadow-soft">
+            <div className="rounded-2xl bg-forest-dark p-7 text-white">
               <h2 className="text-h3">{p.helpTitle}</h2>
               <p className="mt-3 text-white/85">{p.helpText}</p>
               <div className="mt-6 flex flex-col gap-3">
@@ -82,14 +74,14 @@ export default function ActivityDetailPage() {
                 <Button to="/contact" variant="outline-light">{t.home.cta.volunteer}</Button>
               </div>
             </div>
-            <Card className="p-7">
+            {others.length > 0 && <Card className="p-7">
               <h2 className="text-h3 text-forest">{p.moreTitle}</h2>
-              <ul className="mt-4 space-y-2">
+              <ul className="-mx-3 mt-3 space-y-1">
                 {others.map((o) => (
-                  <li key={o.id}><Link to={`/activities/${o.slug}`} className="block rounded-lg px-3 py-2 font-medium text-forest hover:bg-mist">{o.title[language]}</Link></li>
+                  <li key={o.id}><Link to={`/activities/${o.slug}`} className="block rounded-lg px-3 py-2.5 font-medium text-forest hover:bg-mist">{o.title[language]}</Link></li>
                 ))}
               </ul>
-            </Card>
+            </Card>}
           </aside>
         </div>
       </Section>

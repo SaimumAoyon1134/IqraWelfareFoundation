@@ -9,19 +9,16 @@ export function MissionVision() {
     <Section tone="white" labelledBy="mission-title">
       <h2 id="mission-title" className="sr-only">{a.missionTitle} / {a.visionTitle}</h2>
       <Reveal>
-        <div className="grid gap-6 lg:grid-cols-2">
-           <article className="rounded-3xl bg-gold-soft p-8 sm:p-12">
-            <Eye aria-hidden className="h-10 w-10 text-forest" />
-            <h3 className="text-h3 mt-6 text-forest">{a.visionTitle}</h3>
-            <p className="mt-4 font-display text-2xl font-semibold text-forest sm:text-3xl">{a.vision}</p>
+        <div className="grid overflow-hidden rounded-3xl lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <article className="bg-gold-soft p-7 sm:p-12 lg:p-14">
+            <h3 className="flex items-center gap-3 font-semibold text-forest"><Eye aria-hidden className="h-6 w-6" />{a.visionTitle}</h3>
+            <p className="text-statement mt-6 text-forest">{a.vision}</p>
           </article>
-          <article className="rounded-3xl bg-forest p-8 text-white sm:p-12">
-            <Target aria-hidden className="h-10 w-10 text-gold" />
-            <h3 className="text-h3 mt-6">{a.missionTitle}</h3>
-            <p className="mt-4 font-display text-3xl font-semibold sm:text-4xl">{a.mission}</p>
-            <p className="mt-4 text-white/85">{a.missionText}</p>
+          <article className="bg-forest p-7 text-white sm:p-12 lg:p-14">
+            <h3 className="flex items-center gap-3 font-semibold"><Target aria-hidden className="h-6 w-6 text-gold" />{a.missionTitle}</h3>
+            <p className="text-h2 mt-6">{a.mission}</p>
+            <p className="mt-5 max-w-prose leading-relaxed text-white/85">{a.missionText}</p>
           </article>
-         
         </div>
       </Reveal>
     </Section>

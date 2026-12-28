@@ -101,7 +101,7 @@ function UploadForm() {
     <form onSubmit={(e) => void submit(e)} noValidate className="mx-auto max-w-4xl space-y-8 pb-10">
       {general.length > 0 && <ul role="alert" className="list-disc rounded-xl bg-red-50 p-4 pl-9 text-red-900">{general.map((m) => <li key={m}>{m}</li>)}</ul>}
 
-      <section className="space-y-4 rounded-2xl bg-white p-5 shadow-soft ring-1 ring-forest/8 sm:p-8" aria-labelledby="photos-h">
+      <section className="space-y-4 rounded-2xl bg-white p-5 shadow-soft ring-1 ring-forest/10 sm:p-8" aria-labelledby="photos-h">
         <h2 id="photos-h" className="font-display text-xl font-semibold text-forest">1. Choose the photos</h2>
         <input ref={input} type="file" multiple accept="image/jpeg,image/png,image/webp" className="sr-only" aria-label="Choose photos" onChange={(e) => add(e.target.files)} />
         <button type="button" onClick={() => input.current?.click()} disabled={saving || picked.length >= MAX_FILES}
@@ -109,7 +109,7 @@ function UploadForm() {
           className={`flex w-full flex-col items-center gap-2 rounded-xl border-2 border-dashed px-4 py-10 text-forest disabled:opacity-60 ${over ? "border-forest bg-mist" : "border-forest/30 bg-mist/50 hover:bg-mist"}`}>
           <ImagePlus aria-hidden className="h-9 w-9" />
           <span className="font-semibold">Click to choose photos, or drop them here</span>
-          <span className="text-sm text-ink/65">Up to {MAX_FILES} at a time. JPEG, PNG or WebP, each up to 5 MB.</span>
+          <span className="text-sm text-ink/70">Up to {MAX_FILES} at a time. JPEG, PNG or WebP, each up to 5 MB.</span>
         </button>
         {picked.length > 0 && (
           <>
@@ -121,14 +121,14 @@ function UploadForm() {
                 </li>
               ))}
             </ul>
-            <p className="text-sm text-ink/65">{picked.length} photo{picked.length === 1 ? "" : "s"} selected ({(total / 1024 / 1024).toFixed(1)} MB). Nothing is uploaded until you press the button below.</p>
+            <p className="text-sm text-ink/70">{picked.length} photo{picked.length === 1 ? "" : "s"} selected ({(total / 1024 / 1024).toFixed(1)} MB). Nothing is uploaded until you press the button below.</p>
           </>
         )}
       </section>
 
-      <section className="space-y-6 rounded-2xl bg-white p-5 shadow-soft ring-1 ring-forest/8 sm:p-8" aria-labelledby="details-h">
+      <section className="space-y-6 rounded-2xl bg-white p-5 shadow-soft ring-1 ring-forest/10 sm:p-8" aria-labelledby="details-h">
         <h2 id="details-h" className="font-display text-xl font-semibold text-forest">2. Describe them</h2>
-        <p className="-mt-3 text-sm text-ink/65">All the photos share these details. You can edit each photo's details afterwards.</p>
+        <p className="-mt-3 text-sm text-ink/70">All the photos share these details. You can edit each photo's details afterwards.</p>
         <LocalizedField id="up-title" label="Title" required maxLength={200} en={v.titleEn} bn={v.titleBn} errorEn={errors.titleEn} errorBn={errors.titleBn} onChange={(x) => { set("titleEn", x.en); set("titleBn", x.bn); }} />
         <LocalizedField id="up-desc" label="Description" multiline rows={3} maxLength={1000} en={v.descriptionEn} bn={v.descriptionBn} errorEn={errors.descriptionEn} errorBn={errors.descriptionBn} onChange={(x) => { set("descriptionEn", x.en); set("descriptionBn", x.bn); }} />
         <div className="grid gap-6 sm:grid-cols-2">

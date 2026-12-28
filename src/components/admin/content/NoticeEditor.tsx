@@ -29,7 +29,7 @@ export function NoticeEditor({ record }: { record: AdminNotice | null }) {
       status={saved?.status ?? null} updatedAt={saved?.updatedAt} publishedAt={saved?.publishedAt} publicUrl={saved?.status === "PUBLISHED" ? "/notices" : null}
       busy={ed.busy} dirty={ed.dirty} general={ed.general} onSave={() => void ed.save()} onPublish={() => void ed.publish()} onChange={(a) => void ed.change(a)} onDelete={() => void ed.remove()} onPreview={() => setPreview(true)}
     >
-      <form onSubmit={(e) => { e.preventDefault(); void ed.save(); }} noValidate className="space-y-8 rounded-2xl bg-white p-5 shadow-soft ring-1 ring-forest/8 sm:p-8">
+      <form onSubmit={(e) => { e.preventDefault(); void ed.save(); }} noValidate className="space-y-8 rounded-2xl bg-white p-5 shadow-soft ring-1 ring-forest/10 sm:p-8">
         <LocalizedField id="notice-title" label="Title" required maxLength={200} en={form.titleEn} bn={form.titleBn} errorEn={errors.titleEn} errorBn={errors.titleBn}
           onChange={(v) => { set("titleEn", v.en); set("titleBn", v.bn); }} />
         <LocalizedField id="notice-description" label="Details" required multiline rows={8} maxLength={5000} hint="Plain text. Leave an empty line between paragraphs."
@@ -61,7 +61,7 @@ export function NoticeEditor({ record }: { record: AdminNotice | null }) {
         {warnings.length > 0 && (
           <ul role="status" className="rounded-xl bg-gold-soft p-4 text-ink">{warnings.map((w) => <li key={w}>{w}</li>)}</ul>
         )}
-        <p className="-mt-4 text-sm text-ink/65">
+        <p className="-mt-4 text-sm text-ink/70">
           {saved?.publishedAt ? `Published on ${shortDate(saved.publishedAt)}.` : "The publication date is set automatically at the moment you press Publish now."} Notices cannot be scheduled for a later date.
         </p>
 

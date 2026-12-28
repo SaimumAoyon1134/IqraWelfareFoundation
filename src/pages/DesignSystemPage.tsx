@@ -16,8 +16,9 @@ const COLORS = [
   ["Deep Green", "#14532D", "bg-forest text-white"],
   ["Emerald", "#16A34A", "bg-emerald text-white"],
   ["Golden", "#D4A017", "bg-gold text-ink"],
+  ["Gold for text", "#85620A", "bg-gold-deep text-white"],
   ["Off White", "#FAFAF7", "bg-paper text-ink ring-1 ring-forest/15"],
-  ["Charcoal", "#1F2937", "bg-ink text-white"],
+  ["Ink", "#1B2A22", "bg-ink text-white"],
   ["Mist", "#EEF4EF", "bg-mist text-ink"],
 ] as const;
 
@@ -36,7 +37,7 @@ export default function DesignSystemPage() {
 
       <Section>
         <SectionHeading title="Color" />
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-7">
           {COLORS.map(([name, hex, cls]) => (
             <div key={hex} className={`rounded-xl p-4 pt-14 ${cls}`}>
               <p className="font-semibold">{name}</p>
@@ -44,7 +45,7 @@ export default function DesignSystemPage() {
             </div>
           ))}
         </div>
-        <p className="mt-4 max-w-2xl text-ink/70">Gold carries charcoal text, never white. Emerald is for fills and large text only; small green text uses Deep Green to keep 4.5:1 contrast.</p>
+        <p className="mt-4 max-w-2xl text-ink/70">Gold carries dark green text, never white. Gold text on light backgrounds uses the deeper gold. Emerald is for fills and large text only; small green text uses Deep Green to keep 4.5:1 contrast.</p>
       </Section>
 
       <Section tone="white">

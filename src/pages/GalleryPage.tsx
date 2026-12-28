@@ -45,14 +45,14 @@ export default function GalleryPage() {
             onChange={setCategory}
             options={[{ value: "all", label: g.all }, ...CATEGORIES.map((c) => ({ value: c, label: g.categories[c] }))]}
           />
-          <div role="group" aria-label={g.layoutLabel} className="inline-flex gap-1 self-start rounded-full bg-white p-1 ring-1 ring-forest/15">
+          <div role="group" aria-label={g.layoutLabel} className="inline-flex gap-1 self-start rounded-xl bg-white p-1 ring-1 ring-forest/15">
             {layouts.map(({ value, label, Icon }) => (
               <button
                 key={value}
                 type="button"
                 aria-pressed={layout === value}
                 onClick={() => setLayout(value)}
-                className={cn("inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors", layout === value ? "bg-forest text-white" : "text-forest hover:bg-mist")}
+                className={cn("inline-flex min-h-10 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors", layout === value ? "bg-forest text-white" : "text-forest hover:bg-mist")}
               >
                 <Icon aria-hidden className="h-4 w-4" />{label}
               </button>
@@ -61,7 +61,7 @@ export default function GalleryPage() {
         </div>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <p role="status" aria-live="polite" className="text-sm text-ink/65">{g.results.replace("{count}", String(photos.length))}</p>
+          <p role="status" aria-live="polite" className="text-sm text-ink/70">{g.results.replace("{count}", String(photos.length))}</p>
         </div>
 
         <div className="mt-6">
@@ -72,7 +72,7 @@ export default function GalleryPage() {
             // Keyed so the entrance animation replays when the filter or layout changes.
             <motion.ul
               key={`${category}-${layout}`}
-              className={masonry ? "columns-2 gap-3 md:columns-3 lg:columns-4" : "grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4"}
+              className={masonry ? "columns-2 gap-2 sm:gap-3 md:columns-3 lg:columns-4" : "grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 lg:grid-cols-4"}
             >
               {photos.map((p, i) => (
                 <motion.li

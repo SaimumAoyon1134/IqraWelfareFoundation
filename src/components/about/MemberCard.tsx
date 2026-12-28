@@ -1,6 +1,6 @@
 import { memo, useState } from "react";
 import { Facebook, Linkedin, Mail, UserRound } from "lucide-react";
-import { Badge, Card, LazyImage, Modal } from "@/components/common";
+import { Card, LazyImage, Modal } from "@/components/common";
 import { useLanguage } from "@/hooks/useLanguage";
 import { cn } from "@/utils/cn";
 import type { Member } from "@/types/content";
@@ -10,9 +10,12 @@ const BIO_LIMIT = 300;
 export const MemberCard = memo(function MemberCard({
   member,
   className,
+  wide = false,
 }: {
   member: Member;
   className?: string;
+  /** Portrait beside the text on wider screens: used for the head of the foundation */
+  wide?: boolean;
 }) {
   const { t, language } = useLanguage();
   const [showBio, setShowBio] = useState(false);
@@ -36,32 +39,32 @@ export const MemberCard = memo(function MemberCard({
 
   return (
     <>
-      <Card interactive className={cn("flex h-full flex-col", className)}>
+      <Card className={cn("flex h-full flex-col", wide && "sm:grid sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]", className)}>
         {member.photo ? (
           <LazyImage
             src={member.photo}
             alt={name ?? role}
-            aspect="aspect-square"
-            sizes="(min-width:1024px) 25vw, 50vw"
+            aspect="aspect-[4/5]"
+            imgClassName="object-top"
+            sizes={wide ? "(min-width:640px) 350px, 100vw" : "(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"}
           />
         ) : (
-          <div aria-hidden className="grid aspect-square place-items-center bg-mist">
-            <span className="grid h-24 w-24 place-items-center rounded-full bg-white text-forest/40 shadow-soft">
+          <div aria-hidden className="grid aspect-[4/5] place-items-center bg-mist">
+            <span className="grid h-24 w-24 place-items-center rounded-full bg-white text-forest/40">
               <UserRound className="h-12 w-12" />
             </span>
           </div>
         )}
 
-        <div className="flex flex-1 flex-col gap-3 p-5">
-          <Badge tone="gold" className="self-start">
-            {role}
-          </Badge>
+        <div className={cn("flex flex-1 flex-col gap-3 p-5", wide && "sm:justify-center sm:p-8")}>
+          <div>
+            <h3 className={cn(wide ? "text-statement" : "text-h3", name ? "text-forest" : "text-forest/70")}>
+              {name ?? t.org.nameTbd}
+            </h3>
+            <p className="mt-1 text-sm font-semibold text-gold-deep">{role}</p>
+          </div>
 
-          <h3 className={cn("text-h3", name ? "text-forest" : "text-forest/60")}>
-            {name ?? t.org.nameTbd}
-          </h3>
-
-          <p className="flex-1 text-ink/70">
+          <p className={cn("whitespace-pre-line text-ink/75", !wide && "flex-1")}>
             {isLongBio
               ? `${bio.slice(0, BIO_LIMIT).trimEnd()}...`
               : bio}
@@ -71,7 +74,7 @@ export const MemberCard = memo(function MemberCard({
             <button
               type="button"
               onClick={() => setShowBio(true)}
-              className="self-start text-sm font-semibold text-forest underline underline-offset-4 hover:text-gold"
+              className="min-h-8 self-start text-sm font-semibold text-forest underline decoration-gold underline-offset-4 hover:decoration-forest"
             >
               {language === "bn" ? "আরও পড়ুন" : "Read More"}
             </button>
@@ -86,7 +89,7 @@ export const MemberCard = memo(function MemberCard({
                     target={label === "Email" ? undefined : "_blank"}
                     rel="noopener noreferrer"
                     aria-label={`${label}: ${name ?? role}`}
-                    className="grid h-9 w-9 place-items-center rounded-full bg-forest/8 text-forest hover:bg-forest hover:text-white"
+                    className="grid h-10 w-10 place-items-center rounded-xl bg-forest/8 text-forest transition-colors hover:bg-forest hover:text-white"
                   >
                     <Icon aria-hidden className="h-4 w-4" />
                   </a>
@@ -104,7 +107,7 @@ export const MemberCard = memo(function MemberCard({
         size="md"
       >
         <div className="space-y-4">
-          <Badge tone="gold">{role}</Badge>
+          <p className="font-semibold text-gold-deep">{role}</p>
 
           <p className="whitespace-pre-line text-base leading-8 text-ink/80">
             {bio}

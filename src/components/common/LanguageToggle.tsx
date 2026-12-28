@@ -26,12 +26,12 @@ export const LanguageToggle = memo(function LanguageToggle({ tone = "dark", clas
       role="group"
       aria-label={t.nav.language}
       className={cn(
-        "relative inline-flex items-center rounded-full p-1 text-sm font-semibold backdrop-blur",
-        light ? "bg-white/15 text-white ring-1 ring-white/30" : "bg-forest/5 text-forest ring-1 ring-forest/15",
+        "relative inline-flex items-center rounded-xl p-1 text-sm font-semibold",
+        light ? "bg-forest-dark/40 text-white ring-1 ring-white/25" : "bg-forest/5 text-forest ring-1 ring-forest/15",
         className,
       )}
     >
-      <Languages aria-hidden className="mx-1.5 h-4 w-4 opacity-70" />
+      <Languages aria-hidden className="mx-1.5 h-4 w-4 opacity-70 lg:max-xl:hidden" />
       {OPTIONS.map((o) => {
         const active = language === o.value;
         return (
@@ -42,12 +42,12 @@ export const LanguageToggle = memo(function LanguageToggle({ tone = "dark", clas
             aria-label={o.aria}
             aria-pressed={active}
             onClick={() => setLanguage(o.value)}
-            className={cn("relative z-10 min-w-11 rounded-full px-3 py-1.5 transition-colors", active && "text-white")}
+            className={cn("relative z-10 min-h-9 min-w-11 rounded-lg px-3 py-1 transition-colors", active && (light ? "text-forest" : "text-white"))}
           >
             {active && (
               <motion.span
                 layoutId="lang-pill"
-                className="absolute inset-0 -z-10 rounded-full bg-forest shadow-sm"
+                className={cn("absolute inset-0 -z-10 rounded-lg", light ? "bg-white" : "bg-forest")}
                 transition={{ type: "spring", stiffness: 500, damping: 36 }}
               />
             )}

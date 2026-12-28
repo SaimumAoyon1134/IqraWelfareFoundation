@@ -29,7 +29,7 @@ export function NewsEditor({ record }: { record: AdminNews | null }) {
       status={saved?.status ?? null} updatedAt={saved?.updatedAt} publishedAt={saved?.publishedAt} publicUrl={saved?.status === "PUBLISHED" ? `/news/${saved.slug}` : null}
       busy={ed.busy} dirty={ed.dirty} general={ed.general} onSave={() => void ed.save()} onPublish={() => void ed.publish()} onChange={(a) => void ed.change(a)} onDelete={() => void ed.remove()} onPreview={() => setPreview(true)}
     >
-      <form onSubmit={(e) => { e.preventDefault(); void ed.save(); }} noValidate className="space-y-8 rounded-2xl bg-white p-5 shadow-soft ring-1 ring-forest/8 sm:p-8">
+      <form onSubmit={(e) => { e.preventDefault(); void ed.save(); }} noValidate className="space-y-8 rounded-2xl bg-white p-5 shadow-soft ring-1 ring-forest/10 sm:p-8">
         <LocalizedField id="news-title" label="Title" required maxLength={200} en={form.titleEn} bn={form.titleBn} errorEn={errors.titleEn} errorBn={errors.titleBn}
           onChange={(v) => { set("titleEn", v.en); set("titleBn", v.bn); }} />
         <LocalizedField id="news-excerpt" label="Short summary" required multiline rows={3} maxLength={300} hint="One or two sentences. It appears in lists and when the article is shared."

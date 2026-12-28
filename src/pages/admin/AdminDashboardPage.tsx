@@ -65,7 +65,7 @@ function DashboardContent({ refresh }: { refresh: number }) {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-display text-2xl font-semibold text-forest">Welcome back{profile ? `, ${profile.name.split(" ")[0]}` : ""}</h2>
+        <h2 className="text-statement text-forest">Welcome back{profile ? `, ${profile.name.split(" ")[0]}` : ""}</h2>
         <p className="mt-1 text-ink/70">
           {new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Dhaka" })}. Here is what needs your attention.
         </p>
@@ -80,7 +80,7 @@ function DashboardContent({ refresh }: { refresh: number }) {
       </ul>
 
       <div className="grid gap-6 xl:grid-cols-2">
-        <div id="pending-approvals" className="scroll-mt-24"><PendingApprovalsPanel view={pending} /></div>
+        <div id="pending-approvals" className="min-w-0 scroll-mt-24"><PendingApprovalsPanel view={pending} /></div>
         <RecentActivityPanel entries={data?.recentActivity} allowed={can("audit:read")} loading={overview.loading} error={overview.error} retry={overview.retry} />
       </div>
 
@@ -106,15 +106,15 @@ function DashboardContent({ refresh }: { refresh: number }) {
           ) : (
             <div className="space-y-4">
               <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                <div><dt className="text-sm text-ink/65">Last 30 days</dt><dd className="font-display text-xl font-bold text-forest">{formatCurrency(don.last30Days.amount, "en")}</dd><dd className="text-sm text-ink/60">{formatNumber(don.last30Days.count, "en")} donations</dd></div>
+                <div><dt className="text-sm text-ink/70">Last 30 days</dt><dd className="font-display text-2xl font-medium tabular-nums text-forest">{formatCurrency(don.last30Days.amount, "en")}</dd><dd className="text-sm text-ink/70">{formatNumber(don.last30Days.count, "en")} donations</dd></div>
                 <div>
-                  <dt className="text-sm text-ink/65">Compared with the 30 days before</dt>
-                  <dd className="flex items-center gap-1 font-display text-xl font-bold text-forest">
+                  <dt className="text-sm text-ink/70">Compared with the 30 days before</dt>
+                  <dd className="flex items-center gap-1 font-display text-2xl font-medium tabular-nums text-forest">
                     {don.trendPercent === null ? "—" : <>{don.trendPercent >= 0 ? <TrendingUp aria-hidden className="h-5 w-5 text-emerald" /> : <TrendingDown aria-hidden className="h-5 w-5 text-red-700" />}{don.trendPercent > 0 ? "+" : ""}{don.trendPercent}%</>}
                   </dd>
                 </div>
-                <div><dt className="text-sm text-ink/65">Average donation</dt><dd className="font-display text-xl font-bold text-forest">{formatCurrency(don.verified.average, "en")}</dd></div>
-                <div><dt className="text-sm text-ink/65">Unpaid for over 24 hours</dt><dd className="font-display text-xl font-bold text-forest">{formatNumber(don.pending.olderThan24h, "en")}</dd></div>
+                <div><dt className="text-sm text-ink/70">Average donation</dt><dd className="font-display text-2xl font-medium tabular-nums text-forest">{formatCurrency(don.verified.average, "en")}</dd></div>
+                <div><dt className="text-sm text-ink/70">Unpaid for over 24 hours</dt><dd className="font-display text-2xl font-medium tabular-nums text-forest">{formatNumber(don.pending.olderThan24h, "en")}</dd></div>
               </dl>
               <DonationsChart data={don.timeline} />
               {!don.reconciliation.ok && (

@@ -60,12 +60,12 @@ export function Lightbox({ photos, index, onClose, onChange }: Props) {
           aria-modal="true"
           aria-label={photo.alt[language]}
           tabIndex={-1}
-          className="fixed inset-0 z-50 flex flex-col bg-forest-dark/95 text-white outline-none backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex flex-col bg-forest-dark/97 text-white outline-none"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}
         >
           <div className="flex items-center justify-between p-4">
             <p aria-live="polite" className="font-semibold">{formatNumber((index ?? 0) + 1, language)} / {formatNumber(total, language)}</p>
-            <button type="button" onClick={onClose} aria-label={g.closeViewer} className="grid h-11 w-11 place-items-center rounded-full bg-white/10 hover:bg-white/25">
+            <button type="button" onClick={onClose} aria-label={g.closeViewer} className="grid h-11 w-11 place-items-center rounded-xl bg-white/10 hover:bg-white/25">
               <X aria-hidden className="h-6 w-6" />
             </button>
           </div>
@@ -84,10 +84,10 @@ export function Lightbox({ photos, index, onClose, onChange }: Props) {
             />
             {total > 1 && (
               <>
-                <button type="button" onClick={() => go(-1)} aria-label={g.prev} className="absolute left-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 hover:bg-white/25 sm:left-4">
+                <button type="button" onClick={() => go(-1)} aria-label={g.prev} className="absolute left-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-xl bg-white/10 hover:bg-white/25 sm:left-4">
                   <ChevronLeft aria-hidden className="h-7 w-7" />
                 </button>
-                <button type="button" onClick={() => go(1)} aria-label={g.next} className="absolute right-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 hover:bg-white/25 sm:right-4">
+                <button type="button" onClick={() => go(1)} aria-label={g.next} className="absolute right-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-xl bg-white/10 hover:bg-white/25 sm:right-4">
                   <ChevronRight aria-hidden className="h-7 w-7" />
                 </button>
               </>

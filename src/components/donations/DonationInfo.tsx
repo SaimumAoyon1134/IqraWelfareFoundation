@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { FileText, HeartHandshake, ShieldCheck, Users, type LucideIcon } from "lucide-react";
-import { AsyncContent, Card, Reveal, Section, SectionHeading, SkeletonGrid } from "@/components/common";
+import { AsyncContent, EmptyState, Reveal, RevealItem, RevealList, Section, SectionHeading, SkeletonGrid } from "@/components/common";
 import { ACTIVITY_ICONS } from "@/components/activities/activityIcons";
 import { useActivities } from "@/context/ActivitiesContext";
 import { useLanguage } from "@/hooks/useLanguage";
@@ -14,20 +14,16 @@ export function WhyDonate() {
   ];
   return (
     <Section labelledBy="why-title">
-      <Reveal><SectionHeading id="why-title" title={d.whyTitle} description={d.whyText} /></Reveal>
-      <Reveal className="mt-12">
-        <ul className="grid gap-6 md:grid-cols-3">
-          {items.map(({ key, Icon }) => (
-            <li key={key} className="flex">
-              <Card className="w-full p-7">
-                <span className="grid h-12 w-12 place-items-center rounded-full bg-forest text-white"><Icon aria-hidden className="h-6 w-6" /></span>
-                <h3 className="text-h3 mt-5 text-forest">{d.why[key].title}</h3>
-                <p className="mt-2 text-ink/75">{d.why[key].text}</p>
-              </Card>
-            </li>
-          ))}
-        </ul>
-      </Reveal>
+      <SectionHeading id="why-title" title={d.whyTitle} description={d.whyText} />
+      <RevealList className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-3 lg:mt-14">
+        {items.map(({ key, Icon }) => (
+          <RevealItem key={key} className="border-t border-forest/20 pt-6">
+            <Icon aria-hidden className="h-7 w-7 text-gold-deep" />
+            <h3 className="text-h3 mt-4 text-forest">{d.why[key].title}</h3>
+            <p className="mt-2 max-w-sm text-ink/75">{d.why[key].text}</p>
+          </RevealItem>
+        ))}
+      </RevealList>
     </Section>
   );
 }
@@ -37,24 +33,26 @@ export function DonationPurposes() {
   const { activities, loading, error, reload } = useActivities();
   return (
     <Section tone="white" labelledBy="purposes-title">
-      <Reveal><SectionHeading id="purposes-title" title={t.donatePage.purposesTitle} description={t.donatePage.purposesText} /></Reveal>
+      <SectionHeading id="purposes-title" title={t.donatePage.purposesTitle} description={t.donatePage.purposesText} />
       <div className="mt-10">
         <AsyncContent loading={loading} error={error} onRetry={reload} skeleton={<SkeletonGrid count={4} columns="sm:grid-cols-2 lg:grid-cols-4" />}>
-          <Reveal>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {activities.length === 0 ? (
+            <EmptyState />
+          ) : (
+            <RevealList className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {activities.map((a) => {
                 const Icon = ACTIVITY_ICONS[a.icon];
                 return (
-                  <li key={a.id}>
-                    <Link to={`/activities/${a.slug}`} className="flex items-center gap-4 rounded-2xl bg-mist p-4 font-semibold text-forest transition hover:-translate-y-0.5 hover:shadow-soft motion-reduce:hover:translate-y-0">
-                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gold text-ink"><Icon aria-hidden className="h-5 w-5" /></span>
+                  <RevealItem key={a.id} className="flex">
+                    <Link to={`/activities/${a.slug}`} className="flex min-h-18 w-full items-center gap-4 rounded-2xl bg-mist px-5 py-4 font-semibold text-forest transition-colors duration-200 hover:bg-forest hover:text-white [&:hover>svg]:text-gold">
+                      <Icon aria-hidden className="h-6 w-6 shrink-0 text-gold-deep transition-colors" />
                       {a.title[language]}
                     </Link>
-                  </li>
+                  </RevealItem>
                 );
               })}
-            </ul>
-          </Reveal>
+            </RevealList>
+          )}
         </AsyncContent>
       </div>
     </Section>
@@ -67,18 +65,18 @@ export function DonationSteps() {
   const keys = ["s1", "s2", "s3", "s4"] as const;
   return (
     <Section labelledBy="steps-title">
-      <Reveal><SectionHeading id="steps-title" title={d.stepsTitle} /></Reveal>
-      <Reveal className="mt-12">
-        <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {keys.map((k, i) => (
-            <li key={k} className="relative rounded-2xl bg-white p-6 shadow-soft ring-1 ring-forest/8">
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-gold font-display text-lg font-bold text-ink">{formatNumber(i + 1, language)}</span>
-              <h3 className="text-h3 mt-4 text-forest">{d.steps[k].title}</h3>
-              <p className="mt-2 text-ink/75">{d.steps[k].text}</p>
-            </li>
-          ))}
-        </ol>
-      </Reveal>
+      <SectionHeading id="steps-title" title={d.stepsTitle} />
+      <RevealList as="ol" className="mt-10 grid lg:mt-14 lg:grid-cols-4">
+        {keys.map((k, i) => (
+          // A line joins each step to the next: down the side on phones, across the top on wide screens.
+          <RevealItem key={k} className="group relative pb-10 pl-16 last:pb-0 lg:pb-0 lg:pl-0 lg:pr-8 lg:pt-16">
+            <span aria-hidden className="absolute bottom-0 left-5 top-5 w-px bg-gold/60 group-last:hidden lg:bottom-auto lg:left-0 lg:right-0 lg:h-px lg:w-auto" />
+            <span className="absolute left-0 top-0 grid h-10 w-10 place-items-center rounded-full bg-forest font-display text-lg font-semibold text-white">{formatNumber(i + 1, language)}</span>
+            <h3 className="text-h3 pt-1.5 text-forest lg:pt-0">{d.steps[k].title}</h3>
+            <p className="mt-2 text-ink/75">{d.steps[k].text}</p>
+          </RevealItem>
+        ))}
+      </RevealList>
     </Section>
   );
 }
@@ -91,19 +89,23 @@ export function Transparency() {
   ];
   return (
     <Section tone="white" labelledBy="transparency-title">
-      <Reveal><SectionHeading id="transparency-title" title={d.transparencyTitle} description={d.transparencyText} /></Reveal>
-      <Reveal className="mt-12">
-        <ul className="grid gap-6 md:grid-cols-3">
-          {items.map(({ key, Icon }) => (
-            <li key={key} className="rounded-2xl border-l-4 border-gold bg-mist p-6">
-              <Icon aria-hidden className="h-7 w-7 text-forest" />
-              <h3 className="text-h3 mt-4 text-forest">{d.transparency[key].title}</h3>
-              <p className="mt-2 text-ink/75">{d.transparency[key].text}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-8 text-sm text-ink/65">{d.reportsNone}</p>
-      </Reveal>
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+        <SectionHeading id="transparency-title" title={d.transparencyTitle} description={d.transparencyText} />
+        <Reveal>
+          <ul className="divide-y divide-forest/15 border-y border-forest/15">
+            {items.map(({ key, Icon }) => (
+              <li key={key} className="flex gap-5 py-6">
+                <Icon aria-hidden className="mt-0.5 h-6 w-6 shrink-0 text-gold-deep" />
+                <div>
+                  <h3 className="text-h3 text-forest">{d.transparency[key].title}</h3>
+                  <p className="mt-1 text-ink/75">{d.transparency[key].text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-sm text-ink/70">{d.reportsNone}</p>
+        </Reveal>
+      </div>
     </Section>
   );
 }

@@ -2,7 +2,7 @@ import { cn } from "@/utils/cn";
 import { Card } from "./Card";
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div aria-hidden className={cn("animate-pulse rounded-lg bg-forest/10", className)} />;
+  return <div aria-hidden className={cn("animate-pulse rounded-lg bg-forest/8", className)} />;
 }
 
 /** Loading placeholder matching Card + image + text, for API-driven grids. */

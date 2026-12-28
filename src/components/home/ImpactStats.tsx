@@ -26,14 +26,14 @@ export function ImpactStats() {
     <Section tone="forest" labelledBy="impact-title">
       <SectionHeading id="impact-title" tone="light" title={i.title} description={i.text} />
       <AsyncContent loading={loading} error={error} onRetry={reload} skeleton={<StatsSkeleton />}>
-        <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
+        <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/20 pt-10 lg:mt-14 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none lg:gap-x-10 lg:pt-12">
           {impact.stats.map(({ key, value }) => {
             const Icon = ICONS[key];
             return (
-              <div key={key} className="flex flex-col lg:border-l lg:border-white/20 lg:pl-8 first:lg:border-l-0 first:lg:pl-0">
-                <Icon aria-hidden className="h-8 w-8 text-gold" />
-                <dd className="order-2 mt-4 font-display text-5xl font-bold sm:text-6xl"><CountUp value={value} /></dd>
-                <dt className="order-3 mt-2 text-white/85">{i[key]}</dt>
+              <div key={key} className="flex flex-col">
+                <Icon aria-hidden className="h-7 w-7 text-gold" />
+                <dd className="order-2 mt-4 font-display text-5xl font-medium leading-none tracking-tight tabular-nums sm:text-6xl lg:text-7xl"><CountUp value={value} /></dd>
+                <dt className="order-3 mt-3 text-lead text-white/85">{i[key]}</dt>
               </div>
             );
           })}

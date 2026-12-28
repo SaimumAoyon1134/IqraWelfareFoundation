@@ -15,10 +15,10 @@ export function SearchInput({ value, onChange, label, placeholder, clearLabel }:
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="min-h-12 w-full rounded-full bg-white py-2 pl-12 pr-12 text-ink ring-1 ring-forest/20 placeholder:text-ink/50 focus:ring-2 focus:ring-forest"
+        className="min-h-12 w-full rounded-xl bg-white py-2 pl-12 pr-12 text-ink ring-1 ring-forest/45 transition-shadow placeholder:text-ink/60 hover:ring-forest/70 focus:ring-2 focus:ring-forest"
       />
       {value && (
-        <button type="button" onClick={() => onChange("")} aria-label={clearLabel} className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-forest hover:bg-forest/8">
+        <button type="button" onClick={() => onChange("")} aria-label={clearLabel} className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg text-forest hover:bg-forest/8">
           <X aria-hidden className="h-4 w-4" />
         </button>
       )}

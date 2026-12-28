@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { AsyncContent, Badge, Card, Section, SectionHeading, Skeleton } from "@/components/common";
+import { AsyncContent, Badge, Card, EmptyState, Section, SectionHeading, Skeleton } from "@/components/common";
 import { useOrganization } from "@/context/OrganizationContext";
 import { useLanguage } from "@/hooks/useLanguage";
 import { cn } from "@/utils/cn";
@@ -38,9 +38,10 @@ export function Timeline() {
   return (
     <Section labelledBy="history-title">
       <SectionHeading id="history-title" title={a.historyTitle} description={a.historyText} />
-      <p className="mt-4 max-w-2xl text-sm text-ink/65">{a.historyNote}</p>
+      {a.historyNote && <p className="mt-4 max-w-2xl text-sm text-ink/70">{a.historyNote}</p>}
 
       <AsyncContent loading={loading} error={error} onRetry={reload} skeleton={<Skeleton className="mt-14 h-72 w-full" />}>
+      {history.length === 0 ? <div className="mt-10"><EmptyState /></div> : (
       <div ref={rootRef} className="relative mt-14">
         <div aria-hidden className="absolute left-4 top-0 h-full w-0.5 bg-forest/15 md:left-1/2 md:-translate-x-1/2" />
         <div aria-hidden className="tl-line absolute left-4 top-0 h-full w-0.5 origin-top bg-gold md:left-1/2 md:-translate-x-1/2" />
@@ -60,6 +61,7 @@ export function Timeline() {
           ))}
         </ol>
       </div>
+      )}
       </AsyncContent>
     </Section>
   );

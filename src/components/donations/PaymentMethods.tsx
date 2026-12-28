@@ -30,7 +30,7 @@ export function PaymentMethods() {
 
   return (
     <Section id="methods" tone="white" labelledBy="methods-title">
-      <Reveal><SectionHeading id="methods-title" title={d.methodsTitle} description={d.methodsText} /></Reveal>
+      <SectionHeading id="methods-title" title={d.methodsTitle} description={d.methodsText} />
       <Reveal className="mt-12">
         <AsyncContent loading={loading} error={error} onRetry={reload} skeleton={<SkeletonGrid />}>
         <ul className="grid gap-6 md:grid-cols-3">
@@ -41,10 +41,10 @@ export function PaymentMethods() {
               <li key={m.id} className="flex">
                 <Card className="flex w-full flex-col gap-4 p-6">
                   <div className="flex items-center gap-4">
-                    <span className="grid h-12 w-12 place-items-center rounded-full bg-forest text-white"><Icon aria-hidden className="h-6 w-6" /></span>
+                    <span className="grid h-12 w-12 place-items-center rounded-xl bg-mist text-forest"><Icon aria-hidden className="h-6 w-6" /></span>
                     <div>
                       <h3 className="text-h3 text-forest">{d.methods[m.id].name}</h3>
-                      <p className="text-sm text-ink/65">{d.methods[m.id].type}</p>
+                      <p className="text-sm text-ink/70">{d.methods[m.id].type}</p>
                     </div>
                   </div>
                   <Badge tone={live ? "green" : "gold"} className="self-start">{live ? d.verifiedBadge : d.pendingBadge}</Badge>
@@ -54,10 +54,10 @@ export function PaymentMethods() {
                         const key = `${m.id}-${row.value}`;
                         return (
                           <div key={key} className="rounded-xl bg-mist p-3">
-                            <dt className="text-sm text-ink/65">{row.label[language]}</dt>
+                            <dt className="text-sm text-ink/70">{row.label[language]}</dt>
                             <dd className="flex items-center justify-between gap-3">
                               <span className="break-all font-semibold text-forest">{row.value}</span>
-                              <button type="button" onClick={() => copy(key, row.value)} className="inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold text-forest hover:bg-white">
+                              <button type="button" onClick={() => copy(key, row.value)} className="inline-flex shrink-0 items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-forest hover:bg-white">
                                 {copied === key ? <Check aria-hidden className="h-4 w-4" /> : <Copy aria-hidden className="h-4 w-4" />}
                                 <span aria-live="polite">{copied === key ? d.copied : d.copy}</span>
                               </button>
