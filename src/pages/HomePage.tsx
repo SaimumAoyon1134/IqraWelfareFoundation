@@ -12,7 +12,7 @@ export default function HomePage() {
       <HeroSection />
       <ChairmanMessage />
       <AboutPreview />
-      <ImpactStats />
+      {/* <ImpactStats /> */}
       <ActivitiesPreview />
       {/* <FeaturedCampaigns /> */}
       <NewsPreview />
