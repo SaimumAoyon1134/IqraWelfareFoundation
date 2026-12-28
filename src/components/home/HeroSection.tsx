@@ -37,7 +37,7 @@ export function HeroSection() {
   }, [ready, language]);
 
   return (
-    <section ref={rootRef} aria-labelledby="hero-title" className="relative isolate flex items-end overflow-hidden bg-forest-dark md:min-h-[min(100svh,56rem)] md:items-center text-white">
+    <section ref={rootRef} aria-labelledby="hero-title" className="relative isolate flex min-h-svh items-center overflow-hidden bg-forest-dark text-white">
       <div aria-hidden className="absolute inset-0 -z-10">
         {HERO_IMAGE ? (
           <>
@@ -52,7 +52,9 @@ export function HeroSection() {
         )}
       </div>
 
-      <Container className="grid items-center gap-12 pb-14 pt-28 md:grid-cols-2 md:gap-8 md:pb-16 md:pt-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:gap-14">
+      {/* The fixed header (5rem) lies over the hero, so the section is a full 100svh and the top padding is 5rem more
+          than the bottom: that centres the content in the space below the header. */}
+      <Container className="grid items-center gap-12 pb-12 pt-32 md:grid-cols-2 md:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:gap-14">
         <div>
           <div className="hero-fade">
             <p className="font-semibold text-white/90">{t.brand.name}</p>
