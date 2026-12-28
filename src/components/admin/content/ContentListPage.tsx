@@ -135,11 +135,11 @@ function ListBody<T extends AdminListItem>({ config }: { config: ListConfig<T> }
 
   return (
     <div className="space-y-5">
-      <div className="space-y-4 rounded-2xl bg-white p-4 shadow-soft ring-1 ring-forest/8 sm:p-5">
+      <div className="space-y-4 rounded-2xl bg-white p-4 shadow-soft ring-1 ring-forest/10 sm:p-5">
         <div role="group" aria-label="Filter by status" className="flex flex-wrap gap-2">
           {tabs.map((t) => (
             <button key={t.value} type="button" aria-pressed={status === t.value} onClick={() => update({ status: t.value || null })}
-              className={`min-h-10 rounded-full px-4 text-sm font-semibold ring-1 transition-colors ${status === t.value ? "bg-forest text-white ring-forest" : "bg-white text-forest ring-forest/25 hover:bg-mist"}`}>
+              className={`min-h-10 rounded-xl px-4 text-sm font-semibold ring-1 transition-colors ${status === t.value ? "bg-forest text-white ring-forest" : "bg-white text-forest ring-forest/25 hover:bg-mist"}`}>
               {t.label}
             </button>
           ))}
@@ -147,7 +147,7 @@ function ListBody<T extends AdminListItem>({ config }: { config: ListConfig<T> }
         <div className="flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
             <label htmlFor="list-search" className="sr-only">Search {config.title}</label>
-            <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-ink/45" />
+            <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-ink/70" />
             <input id="list-search" type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={`Search by title`} className={`${inputClass} pl-10`} />
           </div>
           {config.categories.length > 0 && (
@@ -195,7 +195,7 @@ function ListBody<T extends AdminListItem>({ config }: { config: ListConfig<T> }
                           <span className="truncate font-semibold text-forest">{title}</span>
                           {d.flag}
                         </span>
-                        <span className="mt-0.5 block truncate text-sm text-ink/65">{d.meta} · updated {timeAgo(item.updatedAt)}</span>
+                        <span className="mt-0.5 block truncate text-sm text-ink/70">{d.meta} · updated {timeAgo(item.updatedAt)}</span>
                       </span>
                     </Link>
                     <div className="flex flex-wrap items-center gap-2">

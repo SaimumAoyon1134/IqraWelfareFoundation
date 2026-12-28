@@ -19,8 +19,8 @@ export function Seo({ title, description, path = "/", image, noIndex }: Props) {
   const desc = description ?? t.home.heroText;
   const url = `${SITE.url}${path}`;
   return (
+    // <html lang> belongs to LanguageProvider alone: when Helmet managed it too, it was removed again on first load.
     <Helmet>
-      <html lang={language} />
       <title>{fullTitle}</title>
       <meta name="description" content={desc} />
       <link rel="canonical" href={url} />

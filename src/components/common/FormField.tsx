@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export const inputClass =
-  "min-h-12 w-full rounded-xl bg-white px-4 py-3 text-ink ring-1 ring-forest/25 placeholder:text-ink/45 focus:ring-2 focus:ring-forest aria-invalid:ring-2 aria-invalid:ring-red-700";
+  "min-h-12 w-full rounded-xl bg-white px-4 py-3 text-ink ring-1 ring-forest/45 transition-shadow placeholder:text-ink/60 hover:ring-forest/70 focus:ring-2 focus:ring-forest aria-invalid:ring-2 aria-invalid:ring-red-700";
 
 interface Props { id: string; label: string; error?: string; optionalLabel?: string; children: ReactNode }
 

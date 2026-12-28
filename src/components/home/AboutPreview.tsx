@@ -6,26 +6,23 @@ export function AboutPreview() {
   const a = t.home.about;
   return (
     <Section labelledBy="about-title">
-      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-        <Reveal>
-          <LazyImage src="/logo-512.png" alt={t.brand.name} aspect="aspect-square" className="mx-auto w-full max-w-md rounded-full shadow-lift" />
-        </Reveal>
-        <Reveal delay={0.1}>
-          <SectionHeading id="about-title" title={a.title} description={a.text} />
-          <dl className="mt-8 space-y-6">
-              <div className="border-l-4 border-gold pl-5">
-              <dt className="font-display text-xl font-semibold text-forest">{a.visionTitle}</dt>
-              <dd className="mt-1 text-ink/80">{a.vision}</dd>
-            </div>
-            <div className="border-l-4 border-gold pl-5">
-              <dt className="font-display text-xl font-semibold text-forest">{a.missionTitle}</dt>
-              <dd className="mt-1 text-ink/80">{a.mission}</dd>
-            </div>
-          
-          </dl>
-          <Button to="/about" variant="outline" className="mt-10">{a.cta}</Button>
-        </Reveal>
-      </div>
+      <Reveal className="flex flex-col-reverse items-start gap-8 md:flex-row md:items-center md:justify-between md:gap-12">
+        <SectionHeading id="about-title" title={a.title} description={a.text} />
+        <LazyImage src="/logo-256.png" srcSet="/logo-256.png 1x, /logo-512.png 2x" alt={t.brand.name} aspect="aspect-square" className="w-32 shrink-0 rounded-full md:w-44 lg:w-52" />
+      </Reveal>
+      <Reveal className="mt-12 lg:mt-16">
+        <dl className="grid gap-10 border-t border-forest/15 pt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20 lg:pt-14">
+          <div>
+            <dt className="font-semibold text-gold-deep">{a.visionTitle}</dt>
+            <dd className="text-statement mt-3 text-forest">{a.vision}</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-gold-deep">{a.missionTitle}</dt>
+            <dd className="text-lead mt-3 max-w-prose text-ink/80">{a.mission}</dd>
+          </div>
+        </dl>
+        <Button to="/about" variant="outline" className="mt-10">{a.cta}</Button>
+      </Reveal>
     </Section>
   );
 }

@@ -21,7 +21,7 @@ export function QuickActions() {
         {actions.map((a) => {
           const Icon = a.icon;
           return (
-            <Button key={a.to} to={a.to} variant="outline" size="lg" className="w-full justify-start" leftIcon={<span className="relative"><Icon aria-hidden className="h-5 w-5" /><Plus aria-hidden className="absolute -right-2 -top-2 h-3.5 w-3.5 rounded-full bg-gold text-ink" /></span>}>
+            <Button key={a.to} to={a.to} variant="outline" className="w-full justify-start gap-4" leftIcon={<span className="relative"><Icon aria-hidden className="h-5 w-5" /><Plus aria-hidden className="absolute -right-2 -top-2 h-3.5 w-3.5 rounded-full bg-gold text-ink" /></span>}>
               {a.label}
             </Button>
           );

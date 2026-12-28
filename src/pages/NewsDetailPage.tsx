@@ -34,19 +34,19 @@ export default function NewsDetailPage() {
 
       <Section>
         <Container className="max-w-4xl px-0 sm:px-0 lg:px-0">
-          <Link to="/news" className="mb-8 inline-flex items-center gap-2 font-semibold text-forest hover:underline">
+          <Link to="/news" className="mb-6 inline-flex min-h-11 items-center gap-2 font-semibold text-forest underline-offset-4 hover:underline">
             <ArrowLeft aria-hidden className="h-4 w-4" />{p.back}
           </Link>
 
-          <LazyImage src={item.image} alt={title} aspect="aspect-[16/9]" priority className="rounded-3xl shadow-lift" sizes="(min-width:1024px) 896px, 100vw" />
+          <LazyImage src={item.image} alt={title} aspect="aspect-[16/9]" priority className="rounded-3xl" sizes="(min-width:1024px) 896px, 100vw" />
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Badge>{t.categories[item.category]}</Badge>
-            <span className="text-sm text-ink/65">{p.published}: <time dateTime={item.date}>{formatDate(item.date, language)}</time></span>
+            <span className="text-sm text-ink/70">{p.published}: <time dateTime={item.date}>{formatDate(item.date, language)}</time></span>
           </div>
 
           {item.eventDate && (
-            <Card className="mt-8 border-l-4 border-gold p-6">
+            <Card className="mt-8 bg-gold-soft p-6">
               <h2 className="text-h3 text-forest">{p.eventDetails}</h2>
               <dl className="mt-4 space-y-3">
                 <div className="flex items-center gap-3"><CalendarDays aria-hidden className="h-5 w-5 text-forest" /><dt className="font-semibold">{p.eventDate}:</dt><dd><time dateTime={item.eventDate}>{formatDate(item.eventDate, language)}</time></dd></div>
@@ -55,7 +55,7 @@ export default function NewsDetailPage() {
             </Card>
           )}
 
-          <div className="mt-8 max-w-prose space-y-5 text-lead text-ink/85">
+          <div className="mt-8 max-w-prose space-y-5 whitespace-pre-line text-lead text-ink/85">
             {item.body[language].map((para) => <p key={para}>{para}</p>)}
           </div>
           <Button to="/news" variant="outline" className="mt-10">{p.back}</Button>

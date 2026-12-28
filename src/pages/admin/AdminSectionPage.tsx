@@ -34,7 +34,7 @@ const base = (def: ResourceDef, title: string, categories: readonly string[]): P
   titleOf: (r) => def.heading(r), publication: (r) => publicationOf(def, r),
 });
 
-const InfoBox = ({ children }: { children: ReactNode }) => <div className="mb-6 rounded-2xl bg-white p-5 shadow-soft ring-1 ring-forest/8 sm:p-6">{children}</div>;
+const InfoBox = ({ children }: { children: ReactNode }) => <div className="mb-6 rounded-2xl bg-white p-5 shadow-soft ring-1 ring-forest/10 sm:p-6">{children}</div>;
 
 const SECTIONS: Record<string, Section> = {
   activities: {
@@ -76,7 +76,7 @@ const SECTIONS: Record<string, Section> = {
           <h3 className="font-display text-lg font-semibold text-forest">Funding</h3>
           <p className="mt-1 text-ink/80">{formatCurrency(raised, "en")} raised of {formatCurrency(goal, "en")} ({pct}%)</p>
           <div role="progressbar" aria-label="Funding" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} className="mt-3 h-3 overflow-hidden rounded-full bg-mist"><div className="h-full bg-emerald" style={{ width: `${pct}%` }} /></div>
-          <p className="mt-2 text-sm text-ink/65">The amount raised is added up automatically from confirmed donations. It cannot be edited by hand.</p>
+          <p className="mt-2 text-sm text-ink/70">The amount raised is added up automatically from confirmed donations. It cannot be edited by hand.</p>
         </InfoBox>
       );
     },
@@ -111,7 +111,7 @@ const SECTIONS: Record<string, Section> = {
     },
     info: (r) => {
       const url = imageUrl(r, "image");
-      return url ? <InfoBox><img src={url} alt={text(r, "title")} className="max-h-96 w-auto max-w-full rounded-xl object-contain" /><p className="mt-2 text-sm text-ink/65">The picture itself cannot be replaced. To change it, delete this photo and upload a new one.</p></InfoBox> : null;
+      return url ? <InfoBox><img src={url} alt={text(r, "title")} className="max-h-96 w-auto max-w-full rounded-xl object-contain" /><p className="mt-2 text-sm text-ink/70">The picture itself cannot be replaced. To change it, delete this photo and upload a new one.</p></InfoBox> : null;
     },
   },
   videos: {
@@ -129,7 +129,7 @@ const SECTIONS: Record<string, Section> = {
       return (
         <InfoBox>
           {file ? <video controls preload="metadata" src={file} poster={typeof r.thumbnail === "string" ? r.thumbnail : undefined} className="max-h-96 w-full rounded-xl bg-black" /> : yt ? <a href={`https://www.youtube.com/watch?v=${yt}`} target="_blank" rel="noopener noreferrer" className="inline-block"><img src={youtubeThumbnail(yt)} alt="Video thumbnail" className="max-h-60 rounded-xl" /><span className="mt-2 block text-sm font-semibold text-forest underline underline-offset-4">Watch on YouTube</span></a> : null}
-          <p className="mt-2 text-sm text-ink/65">The video itself cannot be replaced. To change it, delete this video and add a new one.</p>
+          <p className="mt-2 text-sm text-ink/70">The video itself cannot be replaced. To change it, delete this video and add a new one.</p>
         </InfoBox>
       );
     },

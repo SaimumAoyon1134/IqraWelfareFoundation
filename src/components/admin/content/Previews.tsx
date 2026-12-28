@@ -41,7 +41,7 @@ export function NewsPreview({ form, open, onClose }: { form: NewsForm; open: boo
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink/90">
             {paragraphsOf(pick(form.contentEn, form.contentBn, lang)).map((p, i) => <p key={i} className="whitespace-pre-line">{p}</p>)}
           </div>
-          {form.tags.trim() && <p className="mt-6 text-sm text-ink/60">Tags: {form.tags}</p>}
+          {form.tags.trim() && <p className="mt-6 text-sm text-ink/70">Tags: {form.tags}</p>}
         </article>
       )}
     </Frame>
@@ -62,8 +62,8 @@ export function NoticePreview({ form, open, onClose }: { form: NoticeForm; open:
             {paragraphsOf(pick(form.descriptionEn, form.descriptionBn, lang)).map((p, i) => <p key={i} className="whitespace-pre-line">{p}</p>)}
           </div>
           <dl className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
-            {form.deadline && <div className="rounded-xl bg-white p-3 ring-1 ring-forest/10"><dt className="text-ink/60">Deadline</dt><dd className="font-semibold text-forest">{shortDate(`${form.deadline}T12:00:00+06:00`)}</dd></div>}
-            {form.expiryDate && <div className="rounded-xl bg-white p-3 ring-1 ring-forest/10"><dt className="text-ink/60">Visible until</dt><dd className="font-semibold text-forest">{shortDate(`${form.expiryDate}T12:00:00+06:00`)}</dd></div>}
+            {form.deadline && <div className="rounded-xl bg-white p-3 ring-1 ring-forest/10"><dt className="text-ink/70">Deadline</dt><dd className="font-semibold text-forest">{shortDate(`${form.deadline}T12:00:00+06:00`)}</dd></div>}
+            {form.expiryDate && <div className="rounded-xl bg-white p-3 ring-1 ring-forest/10"><dt className="text-ink/70">Visible until</dt><dd className="font-semibold text-forest">{shortDate(`${form.expiryDate}T12:00:00+06:00`)}</dd></div>}
           </dl>
           {form.attachment && <p className="mt-6"><a href={form.attachment.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-forest underline underline-offset-4">Download the attached PDF</a></p>}
         </article>

@@ -21,7 +21,7 @@ function MobileLink({ item, pathname }: { item: NavItem; pathname: string }) {
     <Link
       to={item.path}
       aria-current={active ? "page" : undefined}
-      className={cn("block rounded-xl px-3 py-3 font-display text-2xl font-semibold text-white hover:bg-white/10", active && "bg-white/10 text-gold")}
+      className={cn("block rounded-xl px-3 py-2.5 font-display text-2xl font-medium hover:bg-white/10", active ? "text-gold" : "text-white")}
     >
       {t.nav[item.key]}
     </Link>
@@ -51,18 +51,18 @@ export function MobileMenu({ id, open, onClose }: { id: string; open: boolean; o
         >
           <div className="flex h-20 shrink-0 items-center justify-between px-5 sm:px-8">
             <Logo tone="light" compact />
-            <button type="button" onClick={onClose} aria-label={t.nav.close} className="grid h-11 w-11 place-items-center rounded-full text-white hover:bg-white/15">
+            <button type="button" onClick={onClose} aria-label={t.nav.close} className="grid h-11 w-11 place-items-center rounded-xl text-white hover:bg-white/15">
               <X aria-hidden className="h-6 w-6" />
             </button>
           </div>
 
           <nav aria-label={t.nav.main} className="flex-1 px-5 pb-6 sm:px-8">
-            <motion.ul variants={list} initial="hidden" animate="show" className="space-y-1">
+            <motion.ul variants={list} initial="hidden" animate="show" className="divide-y divide-white/10">
               {NAV.map((entry) => (
-                <motion.li key={entry.key} variants={row}>
+                <motion.li key={entry.key} variants={row} className="py-2">
                   {"children" in entry ? (
                     <>
-                      <p className="px-3 pb-1 pt-3 text-sm font-semibold text-gold">{t.nav[entry.key]}</p>
+                      <p className="px-3 pb-1 pt-4 text-sm font-semibold text-white/70">{t.nav[entry.key]}</p>
                       <ul>
                         {entry.children.map((c) => (
                           <li key={c.key}><MobileLink item={c} pathname={pathname} /></li>

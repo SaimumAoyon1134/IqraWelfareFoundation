@@ -14,9 +14,9 @@ export function ContactDetails() {
     <div className="space-y-6">
       {has ? (
         <ul className="space-y-4">
-          {SITE.address && <li className="flex gap-3"><MapPin aria-hidden className="mt-1 h-5 w-5 shrink-0 text-forest" /><div><p className="text-sm text-ink/60">{c.addressLabel}</p><p>{SITE.address}</p></div></li>}
-          {SITE.phone && <li className="flex gap-3"><Phone aria-hidden className="mt-1 h-5 w-5 shrink-0 text-forest" /><div><p className="text-sm text-ink/60">{c.phoneLabel}</p><a href={`tel:${SITE.phone}`} className="hover:underline">{SITE.phone}</a></div></li>}
-          {SITE.email && <li className="flex gap-3"><Mail aria-hidden className="mt-1 h-5 w-5 shrink-0 text-forest" /><div><p className="text-sm text-ink/60">{c.emailLabel}</p><a href={`mailto:${SITE.email}`} className="break-all hover:underline">{SITE.email}</a></div></li>}
+          {SITE.address && <li className="flex gap-3"><MapPin aria-hidden className="mt-1 h-5 w-5 shrink-0 text-forest" /><div><p className="text-sm text-ink/70">{c.addressLabel}</p><p>{SITE.address}</p></div></li>}
+          {SITE.phone && <li className="flex gap-3"><Phone aria-hidden className="mt-1 h-5 w-5 shrink-0 text-forest" /><div><p className="text-sm text-ink/70">{c.phoneLabel}</p><a href={`tel:${SITE.phone}`} className="hover:underline">{SITE.phone}</a></div></li>}
+          {SITE.email && <li className="flex gap-3"><Mail aria-hidden className="mt-1 h-5 w-5 shrink-0 text-forest" /><div><p className="text-sm text-ink/70">{c.emailLabel}</p><a href={`mailto:${SITE.email}`} className="break-all hover:underline">{SITE.email}</a></div></li>}
         </ul>
       ) : (
         <p className="text-ink/70">{t.footer.pending}</p>
@@ -29,7 +29,7 @@ export function ContactDetails() {
               const Icon = ICONS[s.kind];
               return (
                 <li key={s.kind}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid h-10 w-10 place-items-center rounded-full bg-forest/8 text-forest transition hover:bg-forest hover:text-white">
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid h-10 w-10 place-items-center rounded-xl bg-forest/8 text-forest transition hover:bg-forest hover:text-white">
                     <Icon aria-hidden className="h-5 w-5" />
                   </a>
                 </li>

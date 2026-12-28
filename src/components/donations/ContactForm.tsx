@@ -73,7 +73,7 @@ export function ContactForm() {
 
       <div role="status" aria-live="polite">
         {status !== "idle" && (
-          <p className={cn("rounded-xl p-4 font-medium", status === "sent" ? "bg-mist text-forest" : status === "notConnected" ? "bg-gold-soft text-ink" : "bg-red-50 text-red-800")}>
+          <p className={cn("rounded-xl p-4 font-medium ring-1 ring-current/15", status === "sent" ? "bg-mist text-forest" : status === "notConnected" ? "bg-gold-soft text-ink" : "bg-red-50 text-red-800")}>
             {c.status[status]}
           </p>
         )}

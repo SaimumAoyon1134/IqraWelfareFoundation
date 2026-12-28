@@ -55,7 +55,7 @@ export function Modal({ open, onClose, title, children, size = "md", hideTitle }
           className="fixed inset-0 z-50 grid place-items-center p-4"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}
         >
-          <div aria-hidden className="absolute inset-0 bg-forest-dark/70 backdrop-blur-sm" onClick={onClose} />
+          <div aria-hidden className="absolute inset-0 bg-forest-dark/75" onClick={onClose} />
           <motion.div
             ref={ref}
             role="dialog"
@@ -63,12 +63,12 @@ export function Modal({ open, onClose, title, children, size = "md", hideTitle }
             aria-labelledby={titleId}
             tabIndex={-1}
             className={cn("relative max-h-[90vh] w-full overflow-auto rounded-2xl bg-white shadow-lift outline-none", size === "xl" ? "max-w-5xl" : "max-w-lg")}
-            initial={{ opacity: 0, scale: 0.96, y: 16 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97, y: 8 }}
-            transition={{ type: "spring", stiffness: 380, damping: 32 }}
+            initial={{ opacity: 0, scale: 0.98, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97, y: 8 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className={cn("flex items-center justify-between gap-4 p-4", hideTitle && "absolute right-0 top-0 z-10 p-2")}>
+            <div className={cn("flex items-center justify-between gap-4 px-6 pb-3 pt-5", hideTitle && "absolute right-0 top-0 z-10 p-2")}>
               <h2 id={titleId} className={cn("text-h3 text-forest", hideTitle && "sr-only")}>{title}</h2>
-              <button type="button" onClick={onClose} aria-label={t.common.close} className="grid h-10 w-10 place-items-center rounded-full bg-forest/8 text-forest hover:bg-forest hover:text-white">
+              <button type="button" onClick={onClose} aria-label={t.common.close} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-forest ring-1 ring-forest/15 hover:bg-forest hover:text-white">
                 <X aria-hidden className="h-5 w-5" />
               </button>
             </div>

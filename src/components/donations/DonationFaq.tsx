@@ -10,20 +10,22 @@ export function DonationFaq() {
   const d = t.donatePage;
   return (
     <Section labelledBy="faq-title">
-      <Reveal><SectionHeading id="faq-title" title={d.faqTitle} /></Reveal>
-      <Reveal className="mt-10">
-        <div className="max-w-3xl space-y-3">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+      <SectionHeading id="faq-title" title={d.faqTitle} className="lg:sticky lg:top-32 lg:self-start" />
+      <Reveal>
+        <div className="divide-y divide-forest/15 border-y border-forest/15">
           {KEYS.map((k) => (
-            <details key={k} className="group rounded-2xl bg-white p-5 ring-1 ring-forest/10 open:shadow-soft">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold text-forest [&::-webkit-details-marker]:hidden">
+            <details key={k} className="group">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-5 font-display text-lg font-semibold text-forest transition-colors hover:text-gold-deep [&::-webkit-details-marker]:hidden">
                 {d.faq[k].q}
-                <ChevronDown aria-hidden className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" />
+                <ChevronDown aria-hidden className="h-5 w-5 shrink-0 text-gold-deep transition-transform duration-200 group-open:rotate-180" />
               </summary>
-              <p className="mt-3 text-ink/75">{d.faq[k].a}</p>
+              <p className="max-w-prose pb-6 pr-9 text-ink/80">{d.faq[k].a}</p>
             </details>
           ))}
         </div>
       </Reveal>
+      </div>
     </Section>
   );
 }

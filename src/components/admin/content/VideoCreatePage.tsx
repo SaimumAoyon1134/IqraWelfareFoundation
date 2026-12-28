@@ -104,7 +104,7 @@ function VideoForm() {
     <form onSubmit={(e) => void submit(e)} noValidate className="mx-auto max-w-4xl space-y-8 pb-10">
       {general.length > 0 && <ul role="alert" className="list-disc rounded-xl bg-red-50 p-4 pl-9 text-red-900">{general.map((m) => <li key={m}>{m}</li>)}</ul>}
 
-      <section className="space-y-4 rounded-2xl bg-white p-5 shadow-soft ring-1 ring-forest/8 sm:p-8" aria-labelledby="src-h">
+      <section className="space-y-4 rounded-2xl bg-white p-5 shadow-soft ring-1 ring-forest/10 sm:p-8" aria-labelledby="src-h">
         <h2 id="src-h" className="font-display text-xl font-semibold text-forest">1. Where is the video?</h2>
         <div role="tablist" aria-label="Video source" className="flex flex-wrap gap-2">{tab("YOUTUBE", "A YouTube link", Link2)}{tab("UPLOAD", "Upload a file", Upload)}</div>
 
@@ -117,7 +117,7 @@ function VideoForm() {
           </div>
         ) : (
           <div role="tabpanel" className="space-y-3">
-            <p id="video-file-hint" className="text-sm text-ink/65">MP4, WebM or MOV, up to 200 MB. The upload can take several minutes: keep this page open.</p>
+            <p id="video-file-hint" className="text-sm text-ink/70">MP4, WebM or MOV, up to 200 MB. The upload can take several minutes: keep this page open.</p>
             <input id="video-file" type="file" accept="video/mp4,video/webm,video/quicktime" aria-describedby={describedBy("video-file", true, !!errors.publicId)} aria-invalid={!!errors.publicId}
               onChange={(e) => { setFile(e.target.files?.[0] ?? null); setErrors((x) => { const n = { ...x }; delete n.publicId; return n; }); }}
               className="block w-full rounded-xl bg-white p-3 ring-1 ring-forest/25 file:mr-4 file:rounded-lg file:border-0 file:bg-forest file:px-4 file:py-2 file:font-semibold file:text-white" />
@@ -127,7 +127,7 @@ function VideoForm() {
         )}
       </section>
 
-      <section className="space-y-6 rounded-2xl bg-white p-5 shadow-soft ring-1 ring-forest/8 sm:p-8" aria-labelledby="vd-h">
+      <section className="space-y-6 rounded-2xl bg-white p-5 shadow-soft ring-1 ring-forest/10 sm:p-8" aria-labelledby="vd-h">
         <h2 id="vd-h" className="font-display text-xl font-semibold text-forest">2. Describe it</h2>
         <LocalizedField id="vd-title" label="Title" required maxLength={200} en={v.titleEn} bn={v.titleBn} errorEn={errors.titleEn} errorBn={errors.titleBn} onChange={(x) => { set("titleEn", x.en); set("titleBn", x.bn); }} />
         <LocalizedField id="vd-desc" label="Description" multiline rows={3} maxLength={1000} en={v.descriptionEn} bn={v.descriptionBn} errorEn={errors.descriptionEn} errorBn={errors.descriptionBn} onChange={(x) => { set("descriptionEn", x.en); set("descriptionBn", x.bn); }} />

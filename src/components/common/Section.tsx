@@ -15,7 +15,7 @@ export function Section({ tone = "paper", id, className, children, labelledBy }:
   tone?: Tone; id?: string; className?: string; children: ReactNode; labelledBy?: string;
 }) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={cn("py-16 sm:py-24", tones[tone], className)}>
+    <section id={id} aria-labelledby={labelledBy} className={cn("py-16 sm:py-20 lg:py-28", tones[tone], className)}>
       <Container>{children}</Container>
     </section>
   );

@@ -16,7 +16,7 @@ const readingTime = (index: number) => {
   const a = QURAN_AYAT[index];
   return a ? Math.min(21, 6 + (a.arabic.length + a.translation.length) * 0.036) : 12;
 };
-const control = "grid h-9 w-9 place-items-center rounded-full text-white ring-1 ring-white/30 transition-colors hover:bg-gold hover:text-forest-dark hover:ring-gold";
+const control = "grid h-10 w-10 place-items-center rounded-xl text-white ring-1 ring-white/25 transition-colors hover:bg-gold hover:text-forest-dark hover:ring-gold";
 
 /**
  * The verses one at a time, for the hero. Verses only cross-fade, so the Arabic never moves. All of them share one
@@ -51,7 +51,7 @@ export function AyahCarousel({ className }: { className?: string }) {
       ref={rootRef}
       aria-roledescription="carousel"
       aria-label={QURAN_CHARITY.title}
-      className={cn("relative isolate touch-pan-y overflow-hidden rounded-3xl bg-forest-dark/85 text-white shadow-lift ring-1 ring-gold/50 backdrop-blur-sm", className)}
+      className={cn("relative isolate touch-pan-y overflow-hidden rounded-3xl bg-forest text-white ring-1 ring-gold/35", className)}
       initial={{ opacity: 0 }}
       animate={{ opacity: ready ? 1 : 0 }}
       transition={{ duration: 1, delay: 0.7 }}
@@ -90,7 +90,7 @@ export function AyahCarousel({ className }: { className?: string }) {
                 </div>
               </header>
               <AyahText arabic={ayah.arabic} className="mt-3 !text-[1.375rem] !leading-[2] text-gold-soft lg:!text-[1.625rem]" />
-              <p className="mt-3 border-l-2 border-gold pl-4 text-[.9375rem] leading-[1.75] text-white/90 lg:text-base lg:leading-[1.75]">{ayah.translation}</p>
+              <p className="mt-3 border-t border-gold/35 pt-3 text-[.9375rem] leading-[1.75] text-white/90 lg:text-base lg:leading-[1.75]">{ayah.translation}</p>
             </article>
           );
         })}

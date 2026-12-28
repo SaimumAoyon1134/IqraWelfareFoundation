@@ -15,12 +15,12 @@ export default function ContactPage() {
 
       <Section>
         <div className="grid gap-8 lg:grid-cols-3">
-          <Card className="p-6 sm:p-10 lg:col-span-2">
+          <Card className="p-5 sm:p-10 lg:col-span-2">
             <h2 className="text-h2 text-forest">{c.formTitle}</h2>
             <p className="mb-8 mt-3 text-ink/75">{c.formText}</p>
             <ContactForm />
           </Card>
-          <aside className="self-start rounded-2xl bg-white p-6 shadow-soft ring-1 ring-forest/8 sm:p-8">
+          <aside className="self-start border-t border-forest/20 pt-8 lg:border-t-0 lg:pl-6 lg:pt-10">
             <h2 className="text-h3 mb-6 text-forest">{c.infoTitle}</h2>
             <ContactDetails />
           </aside>

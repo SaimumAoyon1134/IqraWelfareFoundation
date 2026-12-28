@@ -3,23 +3,42 @@
 /* Design tokens: Iqra Welfare Foundation palette */
 @theme {
   --color-forest: #14532d;
-  --color-forest-dark: #0e3f21;
-  --color-gold-soft: #f6ecc9;
-  --color-mist: #eef4ef;
+  --color-forest-dark: #0b3a20;
   --color-emerald: #16a34a;
   --color-gold: #d4a017;
+  /* Gold for text and icons on light backgrounds (5:1 on paper). Plain gold is for fills and dark backgrounds. */
+  --color-gold-deep: #85620a;
+  --color-gold-soft: #f7efd6;
+  --color-mist: #eef4ef;
   --color-paper: #fafaf7;
-  --color-ink: #1f2937;
+  --color-ink: #1b2a22;
 
   --font-display: "Fraunces", "Hind Siliguri", Georgia, serif;
-  --shadow-soft: 0 1px 2px rgb(20 83 45 / .06), 0 8px 24px -8px rgb(20 83 45 / .14);
-  --shadow-lift: 0 2px 4px rgb(20 83 45 / .06), 0 18px 40px -12px rgb(20 83 45 / .26);
   --font-quran: "Amiri", "Traditional Arabic", "Geeza Pro", serif;
   --font-sans: "Source Sans 3", "Hind Siliguri", system-ui, sans-serif;
+
+  /* Corners: small on controls, a little larger on surfaces. Full circles are kept for portraits and the logo. */
+  --radius-lg: .375rem;
+  --radius-xl: .5rem;
+  --radius-2xl: .75rem;
+  --radius-3xl: 1rem;
+
+  /* Resting surfaces are held by a hairline; only raised or hovered ones cast a real shadow. */
+  --shadow-soft: 0 1px 2px rgb(11 58 32 / .05);
+  --shadow-lift: 0 2px 4px rgb(11 58 32 / .04), 0 16px 36px -14px rgb(11 58 32 / .24);
 }
 
 @layer base {
   html { scroll-behavior: smooth; }
+  /* Bangla needs extra line-height for matras and conjuncts. Utilities such as text-sm read these variables. */
+  html[lang="bn"] {
+    --text-xs--line-height: 1.7;
+    --text-sm--line-height: 1.7;
+    --text-base--line-height: 1.8;
+    --text-lg--line-height: 1.7;
+    --text-xl--line-height: 1.6;
+    --text-2xl--line-height: 1.5;
+  }
   body {
     background: var(--color-paper);
     color: var(--color-ink);
@@ -27,21 +46,56 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
-  /* Bangla needs extra line-height for matras and conjuncts */
   html[lang="bn"] body { line-height: 1.8; }
-  html[lang="bn"] h1, html[lang="bn"] h2, html[lang="bn"] h3 { line-height: 1.35; letter-spacing: 0; }
-  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, summary, select, label:has(input[type="radio"]) { cursor: pointer; }
+  ::selection { background: var(--color-gold); color: var(--color-forest-dark); }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   }
 }
 
-/* Type scale (fluid). Headings use the display face, body uses sans. */
-@utility text-h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.5rem, 1.6rem + 4vw, 4.75rem); line-height: 1.05; letter-spacing: -0.02em; }
-@utility text-h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.875rem, 1.4rem + 2vw, 3rem); line-height: 1.15; letter-spacing: -0.015em; }
-@utility text-h3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.25rem, 1.1rem + .7vw, 1.625rem); line-height: 1.25; }
-@utility text-lead { font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); line-height: 1.65; }
+/* One arrow for every select, set in from the edge. Outside the layers so it wins over the shared input padding. */
+select {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314532d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 1rem center;
+  background-repeat: no-repeat;
+  background-size: 1.125rem;
+}
+
+/* Type scale (fluid). Headings use the display face, body uses sans.
+   Bangla has no 500 weight loaded and needs taller lines, so each heading adjusts itself. */
+@utility text-h1 {
+  font-family: var(--font-display); font-weight: 500; font-size: clamp(2.5rem, 1.55rem + 4vw, 4.75rem); line-height: 1.04; letter-spacing: -0.025em;
+  html[lang="bn"] & { font-weight: 600; font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4rem); line-height: 1.3; letter-spacing: 0; }
+}
+/* Title of an inner page: calmer than the home headline, and safe for long news titles. */
+@utility text-title {
+  font-family: var(--font-display); font-weight: 500; font-size: clamp(2.125rem, 1.6rem + 2.3vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em;
+  html[lang="bn"] & { font-weight: 600; font-size: clamp(1.875rem, 1.5rem + 1.8vw, 3rem); line-height: 1.35; letter-spacing: 0; }
+}
+@utility text-h2 {
+  font-family: var(--font-display); font-weight: 500; font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem); line-height: 1.14; letter-spacing: -0.018em;
+  html[lang="bn"] & { font-weight: 600; line-height: 1.4; letter-spacing: 0; }
+}
+@utility text-h3 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1875rem, 1.1rem + .4vw, 1.4375rem); line-height: 1.28; letter-spacing: -0.005em;
+  html[lang="bn"] & { line-height: 1.5; letter-spacing: 0; }
+}
+/* A sentence set large, such as the vision statement. */
+@utility text-statement {
+  font-family: var(--font-display); font-weight: 500; font-size: clamp(1.375rem, 1.15rem + 1.05vw, 2rem); line-height: 1.35; letter-spacing: -0.01em;
+  html[lang="bn"] & { font-weight: 600; line-height: 1.6; letter-spacing: 0; }
+}
+@utility text-lead {
+  font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem); line-height: 1.65;
+  html[lang="bn"] & { line-height: 1.85; }
+}
 /* Quranic Arabic: tall lines so stacked diacritics never touch. */
 @utility text-quran { font-family: var(--font-quran); font-weight: 400; font-size: clamp(1.625rem, 1.35rem + 1.2vw, 2.25rem); line-height: 2.15; letter-spacing: 0; }
 @utility skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--color-forest); color: #fff; padding: .75rem 1rem; border-radius: .5rem; }

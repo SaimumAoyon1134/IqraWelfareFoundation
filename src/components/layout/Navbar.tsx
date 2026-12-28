@@ -13,16 +13,16 @@ import type { NavGroup, NavItem } from "@/types";
 
 const linkClass = (overHero: boolean) =>
   cn(
-    "relative inline-flex items-center gap-1 rounded-full px-3 py-2 text-[15px] font-semibold transition-colors",
+    "relative inline-flex items-center gap-1 rounded-lg px-2 py-2 text-[15px] font-semibold whitespace-nowrap transition-colors xl:px-3.5",
     overHero ? "text-white/90 hover:text-white" : "text-forest/85 hover:text-forest",
   );
 
-function Underline({ overHero }: { overHero: boolean }) {
+function Underline() {
   return (
     <motion.span
       layoutId="nav-underline"
       aria-hidden
-      className={cn("absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full", overHero ? "bg-gold" : "bg-forest")}
+      className="absolute inset-x-2 bottom-0 h-0.5 bg-gold xl:inset-x-3.5"
       transition={{ type: "spring", stiffness: 500, damping: 38 }}
     />
   );
@@ -34,7 +34,7 @@ function DesktopLink({ item, pathname, overHero }: { item: NavItem; pathname: st
   return (
     <Link to={item.path} aria-current={active ? "page" : undefined} className={linkClass(overHero)}>
       {t.nav[item.key]}
-      {active && <Underline overHero={overHero} />}
+      {active && <Underline />}
     </Link>
   );
 }
@@ -58,7 +58,7 @@ function DesktopDropdown({ group, pathname, overHero }: { group: NavGroup; pathn
       <button type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((o) => !o)} className={linkClass(overHero)}>
         {t.nav[group.key]}
         <ChevronDown aria-hidden className={cn("h-4 w-4 transition-transform duration-200", open && "rotate-180")} />
-        {active && <Underline overHero={overHero} />}
+        {active && <Underline />}
       </button>
       <AnimatePresence>
         {open && (
@@ -67,7 +67,7 @@ function DesktopDropdown({ group, pathname, overHero }: { group: NavGroup; pathn
             className="absolute left-0 top-full z-10 pt-3"
             initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}
           >
-            <ul className="min-w-56 rounded-xl bg-white p-2 shadow-lift ring-1 ring-forest/10">
+            <ul className="min-w-56 rounded-2xl bg-white p-1.5 shadow-lift ring-1 ring-forest/10">
               {group.children.map((c) => (
                 <li key={c.key}>
                   <Link
@@ -103,15 +103,15 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-300",
-          overHero ? "bg-transparent" : "bg-paper/92 shadow-soft backdrop-blur-md",
+          "fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color] duration-300",
+          overHero ? "border-transparent bg-transparent" : "border-forest/12 bg-paper/95 backdrop-blur-md",
         )}
       >
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
           <Logo tone={overHero ? "light" : "dark"} compact />
 
           <nav aria-label={t.nav.main} className="hidden lg:block">
-            <ul className="flex items-center gap-1">
+            <ul className="flex items-center xl:gap-1">
               {NAV.map((entry) => (
                 <li key={entry.key}>
                   {"children" in entry ? (
@@ -137,7 +137,7 @@ export function Navbar() {
               aria-expanded={menuOpen}
               aria-controls={menuId}
               onClick={() => setMenuOpen(true)}
-              className={cn("grid h-11 w-11 place-items-center rounded-full lg:hidden", overHero ? "text-white hover:bg-white/15" : "text-forest hover:bg-forest/8")}
+              className={cn("grid h-11 w-11 place-items-center rounded-xl lg:hidden", overHero ? "text-white hover:bg-white/15" : "text-forest hover:bg-forest/8")}
             >
               <Menu aria-hidden className="h-6 w-6" />
             </button>

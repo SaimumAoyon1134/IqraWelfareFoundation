@@ -17,7 +17,7 @@ export function PendingApprovalsPanel({ view }: { view: AsyncView<PendingApprova
     <Panel
       id="pending-title"
       title="Pending approvals"
-      action={data && data.total > 0 ? <span className="rounded-full bg-gold px-3 py-0.5 text-sm font-bold text-ink">{data.total}</span> : undefined}
+      action={data && data.total > 0 ? <span className="rounded-lg bg-gold px-2.5 py-0.5 text-sm font-bold text-ink">{data.total}</span> : undefined}
     >
       {loading ? (
         <PanelSkeleton rows={3} />
@@ -40,18 +40,18 @@ export function PendingApprovalsPanel({ view }: { view: AsyncView<PendingApprova
                     <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-mist text-forest"><Icon className="h-5 w-5" /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-semibold text-forest">{item.title.en}</span>
-                      <span className="block truncate text-sm text-ink/65">
+                      <span className="block truncate text-sm text-ink/70">
                         {info.label}
                         {item.submittedBy ? ` · by ${item.submittedBy}` : ""} · {timeAgo(item.updatedAt)}
                       </span>
                     </span>
-                    {item.canApprove && <span className="hidden shrink-0 rounded-full bg-forest px-3 py-1 text-xs font-semibold text-white sm:inline">Review</span>}
+                    {item.canApprove && <span className="hidden shrink-0 rounded-lg bg-forest px-2.5 py-1 text-xs font-semibold text-white sm:inline">Review</span>}
                   </Link>
                 </li>
               );
             })}
           </ul>
-          {data.total > data.items.length && <p className="mt-3 text-sm text-ink/65">and {data.total - data.items.length} more waiting.</p>}
+          {data.total > data.items.length && <p className="mt-3 text-sm text-ink/70">and {data.total - data.items.length} more waiting.</p>}
         </>
       )}
     </Panel>
@@ -81,7 +81,7 @@ export function RecentActivityPanel({ entries, allowed, loading, error, retry }:
                 </span>
                 <p className="min-w-0 flex-1 text-sm text-ink/85">
                   <strong className="break-all font-semibold text-forest">{s.actor}</strong> {s.text}
-                  <time dateTime={e.createdAt} title={new Date(e.createdAt).toLocaleString("en-GB")} className="mt-0.5 block text-xs text-ink/55">{timeAgo(e.createdAt)}</time>
+                  <time dateTime={e.createdAt} title={new Date(e.createdAt).toLocaleString("en-GB")} className="mt-0.5 block text-xs text-ink/70">{timeAgo(e.createdAt)}</time>
                 </p>
               </li>
             );
@@ -120,7 +120,7 @@ export function RecentContentPanel<T>({ id, title, icon: Icon, view, toRow, empt
                       <span className="truncate font-semibold text-forest">{row.title}</span>
                       {row.flag}
                     </span>
-                    <span className="mt-0.5 block truncate text-sm text-ink/65">{row.meta}</span>
+                    <span className="mt-0.5 block truncate text-sm text-ink/70">{row.meta}</span>
                   </span>
                   <StatusPill status={row.status} />
                 </Link>
@@ -134,5 +134,5 @@ export function RecentContentPanel<T>({ id, title, icon: Icon, view, toRow, empt
 }
 
 export const PinnedFlag = () => (
-  <span title="Pinned" className="inline-flex shrink-0 items-center text-gold"><Pin aria-label="Pinned" className="h-4 w-4" /></span>
+  <span title="Pinned" className="inline-flex shrink-0 items-center text-gold-deep"><Pin aria-label="Pinned" className="h-4 w-4" /></span>
 );

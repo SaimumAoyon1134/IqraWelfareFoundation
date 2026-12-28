@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Button, Container, LogoMark, inputClass } from "@/components/common";
 import { Seo } from "@/components/common/Seo";
+import { GeometricPattern } from "@/components/quran/GeometricPattern";
 import { RECAPTCHA_CONTAINER_ID, type Step } from "@/context/AuthContext";
 import { useAuth } from "@/hooks/useAuth";
 import { AUTH_MESSAGES, type AuthErrorCode } from "@/lib/authErrors";
@@ -95,12 +96,13 @@ export default function AdminLoginPage() {
   return (
     <>
       <Seo title="Administrator sign-in" noIndex path="/admin/login" />
-      <div className="grid min-h-screen place-items-center bg-mist px-5 py-12">
-        <Container className="max-w-md">
-          <div className="rounded-3xl bg-white p-8 shadow-lift sm:p-10">
+      <div className="relative isolate grid min-h-screen place-items-center overflow-hidden bg-forest-dark py-12">
+        <GeometricPattern className="-z-10 text-gold opacity-15" />
+        <Container className="max-w-lg">
+          <div className="rounded-3xl bg-white p-6 shadow-lift sm:p-10">
             <div className="mb-6 flex items-center gap-3">
               <LogoMark className="h-16 w-16" />
-              <h1 className="font-display text-2xl font-semibold text-forest">Administrator sign-in</h1>
+              <h1 className="text-h3 text-forest">Administrator sign-in</h1>
             </div>
 
             {!auth.firebaseConfigured && <p role="alert" className="mb-5 rounded-xl bg-gold-soft p-4 text-ink">{AUTH_MESSAGES.not_configured} Add the Firebase settings to the .env file.</p>}
@@ -114,9 +116,9 @@ export default function AdminLoginPage() {
                   {busy ? "Signing in" : "Continue with Google"}
                 </Button>
                 {PASSWORD_LOGIN ? (
-                  <p className="flex items-center gap-3 text-sm text-ink/60" aria-hidden><span className="h-px flex-1 bg-forest/15" />or use email and password<span className="h-px flex-1 bg-forest/15" /></p>
+                  <p className="flex items-center gap-3 text-sm text-ink/70" aria-hidden><span className="h-px flex-1 bg-forest/15" />or use email and password<span className="h-px flex-1 bg-forest/15" /></p>
                 ) : (
-                  <p className="text-center text-sm text-ink/65">Sign in with the foundation&rsquo;s Google account.</p>
+                  <p className="text-center text-sm text-ink/70">Sign in with the foundation&rsquo;s Google account.</p>
                 )}
               </div>
             )}

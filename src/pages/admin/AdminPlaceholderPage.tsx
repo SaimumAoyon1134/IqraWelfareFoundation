@@ -15,7 +15,7 @@ export default function AdminPlaceholderPage() {
       <Seo title="Administration" noIndex path={`/admin/${section}`} />
       <RequireAuth {...(item ? { permission: item.permission } : {})}>
         <AdminShell title={item?.label ?? "Page not found"}>
-          <div className="mx-auto max-w-xl rounded-2xl bg-white p-8 text-center shadow-soft ring-1 ring-forest/8">
+          <div className="mx-auto max-w-xl rounded-2xl bg-white p-8 text-center shadow-soft ring-1 ring-forest/10">
             <Construction aria-hidden className="mx-auto h-10 w-10 text-gold" />
             <h2 className="text-h3 mt-4 text-forest">{item ? `${item.label}: coming next` : "There is no such page"}</h2>
             <p className="mt-2 text-ink/75">

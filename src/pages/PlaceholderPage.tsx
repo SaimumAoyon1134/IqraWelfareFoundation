@@ -8,7 +8,7 @@ export default function PlaceholderPage({ pageKey, path }: { pageKey: PageKey; p
   return (
     <div className="mx-auto max-w-3xl px-6 py-32">
       <Seo title={t.nav[pageKey]} path={path} />
-      <h1 className="font-display text-4xl font-bold text-forest">{t.nav[pageKey]}</h1>
+      <h1 className="text-title text-forest">{t.nav[pageKey]}</h1>
       <p className="mt-4 text-ink/70">{t.common.comingSoon}</p>
       <Link to="/" className="mt-8 inline-block font-semibold text-forest underline underline-offset-4">
         {t.common.backHome}

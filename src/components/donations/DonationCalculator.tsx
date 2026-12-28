@@ -40,14 +40,14 @@ export function DonationCalculator({ campaignId, onCampaignChange }: Props) {
   const purposeLabel = campaign ? campaign.title[language] : d.generalFund;
 
   const chip = (selected: boolean) =>
-    cn("flex min-h-12 cursor-pointer items-center justify-center rounded-xl px-4 font-semibold ring-1 transition-colors peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold",
-      selected ? "bg-forest text-white ring-forest" : "bg-white text-forest ring-forest/25 hover:bg-mist");
+    cn("flex min-h-14 cursor-pointer items-center justify-center rounded-xl px-4 text-lg font-semibold tabular-nums ring-1 transition-colors peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold",
+      selected ? "bg-forest text-white ring-forest" : "bg-white text-forest ring-forest/45 hover:bg-mist hover:ring-forest");
 
   return (
-    <Section id="donate" tone="mist" labelledBy="amount-title">
+    <Section id="donate" tone="mist" className="scroll-mt-20 border-t border-forest/12" labelledBy="amount-title">
       <SectionHeading id="amount-title" title={d.amountTitle} description={d.amountText} />
-      <div className="mt-12 grid gap-8 lg:grid-cols-5">
-        <Card className="space-y-8 p-6 sm:p-8 lg:col-span-3">
+      <div className="mt-10 grid items-start gap-6 lg:mt-14 lg:grid-cols-5 lg:gap-8">
+        <Card className="space-y-8 p-5 sm:p-8 lg:sticky lg:top-28 lg:col-span-3">
           <fieldset>
             <legend className="mb-4 font-semibold text-forest">{d.amountLegend}</legend>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -91,13 +91,13 @@ export function DonationCalculator({ campaignId, onCampaignChange }: Props) {
           </div>
         </Card>
 
-        <aside aria-live="polite" className="rounded-2xl bg-forest p-6 text-white shadow-soft sm:p-8 lg:col-span-2">
+        <aside aria-live="polite" className="rounded-2xl bg-forest-dark p-6 text-white sm:p-8 lg:col-span-2">
           <h3 className="text-h3">{d.summary.title}</h3>
           {amount ? (
             <>
               <dl className="mt-6 space-y-4">
-                <div><dt className="text-sm text-white/75">{d.summary.amount}</dt><dd className="font-display text-4xl font-bold text-gold">{formatCurrency(amount, language)}</dd></div>
-                <div><dt className="text-sm text-white/75">{d.summary.purpose}</dt><dd className="font-semibold">{purposeLabel}</dd></div>
+                <div><dt className="text-sm text-white/80">{d.summary.amount}</dt><dd className="font-display text-5xl font-medium tracking-tight text-gold">{formatCurrency(amount, language)}</dd></div>
+                <div><dt className="text-sm text-white/80">{d.summary.purpose}</dt><dd className="font-semibold">{purposeLabel}</dd></div>
               </dl>
               <p className="mt-6 text-white/85">{d.summary.next}</p>
               <CheckoutForm amount={amount} campaignId={campaign?.id} />

@@ -1,4 +1,4 @@
-import { AsyncContent, Button, LazyImage, Reveal, Section, SectionHeading, SkeletonTiles } from "@/components/common";
+import { AsyncContent, Button, EmptyState, LazyImage, RevealItem, RevealList, Section, SectionHeading, SkeletonTiles } from "@/components/common";
 import { useGallery } from "@/context/GalleryContext";
 import { useLanguage } from "@/hooks/useLanguage";
 import { cn } from "@/utils/cn";
@@ -9,21 +9,22 @@ export function GalleryPreview() {
   const g = t.home.gallery;
   return (
     <Section tone="white" labelledBy="gallery-title">
-      <Reveal><SectionHeading id="gallery-title" title={g.title} description={g.text} /></Reveal>
-      <div className="mt-12">
+      <SectionHeading id="gallery-title" title={g.title} description={g.text} action={<Button to="/gallery" variant="outline">{g.view}</Button>} />
+      <div className="mt-10 lg:mt-14">
         <AsyncContent loading={loading} error={error} onRetry={reload} skeleton={<SkeletonTiles count={5} />}>
-          <Reveal>
-            <ul className="grid grid-cols-2 gap-3 md:auto-rows-[13rem] md:grid-cols-4">
+          {photos.length === 0 ? (
+            <EmptyState />
+          ) : (
+            <RevealList className="grid grid-cols-2 gap-2 sm:gap-3 md:auto-rows-[14rem] md:grid-cols-4 lg:auto-rows-[17rem]">
               {photos.slice(0, 5).map((img, i) => (
-                <li key={img.id} className={cn("group overflow-hidden rounded-2xl", i === 0 && "col-span-2 md:row-span-2")}>
-                  <LazyImage src={img.src} srcSet={img.srcSet} alt={img.alt[language]} aspect="aspect-square md:aspect-auto" className="h-full" imgClassName="group-hover:scale-105" />
-                </li>
+                <RevealItem key={img.id} className={cn("group overflow-hidden rounded-2xl", i === 0 && "col-span-2 md:row-span-2")}>
+                  <LazyImage src={img.src} srcSet={img.srcSet} sizes={i === 0 ? "(min-width:768px) 50vw, 100vw" : "(min-width:768px) 25vw, 50vw"} alt={img.alt[language]} aspect={i === 0 ? "aspect-[4/3] md:aspect-auto" : "aspect-square md:aspect-auto"} className="h-full" imgClassName="group-hover:scale-[1.03]" />
+                </RevealItem>
               ))}
-            </ul>
-          </Reveal>
+            </RevealList>
+          )}
         </AsyncContent>
       </div>
-      <div className="mt-12"><Button to="/gallery" variant="outline">{g.view}</Button></div>
     </Section>
   );
 }

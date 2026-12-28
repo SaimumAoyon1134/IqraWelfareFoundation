@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ShieldCheck } from "lucide-react";
-import { AsyncContent, Button, PageHero, Reveal, Section, SectionHeading, SkeletonGrid } from "@/components/common";
+import { AsyncContent, Button, EmptyState, PageHero, RevealItem, RevealList, Section, SectionHeading, SkeletonGrid } from "@/components/common";
 import { Seo } from "@/components/common/Seo";
 import {
   CampaignCard, DonationCalculator, DonationFaq, DonationPurposes, DonationSteps, PaymentMethods, Transparency, WhyDonate,
@@ -21,8 +21,8 @@ export default function DonationPage() {
       <PageHero title={t.nav.donate} description={d.description} />
 
       <div className="bg-gold-soft">
-        <div className="mx-auto flex max-w-7xl items-start gap-4 px-5 py-5 sm:px-8 lg:px-12">
-          <ShieldCheck aria-hidden className="mt-1 h-6 w-6 shrink-0 text-forest" />
+        <div className="mx-auto flex max-w-7xl items-start gap-4 px-5 py-4 sm:px-8 lg:px-12">
+          <ShieldCheck aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-forest" />
           <p className="text-ink"><strong className="font-semibold">{d.noticeTitle}.</strong> {d.notice}</p>
         </div>
       </div>
@@ -31,18 +31,20 @@ export default function DonationPage() {
       <DonationPurposes />
 
       <Section tone="mist" labelledBy="dcampaigns-title">
-        <Reveal><SectionHeading id="dcampaigns-title" title={d.campaignsTitle} description={d.campaignsText} /></Reveal>
-        <div className="mt-12">
+        <SectionHeading id="dcampaigns-title" title={d.campaignsTitle} description={d.campaignsText} />
+        <div className="mt-10 lg:mt-14">
           <AsyncContent loading={loading} error={error} onRetry={reload} skeleton={<SkeletonGrid />}>
-            <Reveal>
-              <ul className="grid gap-6 md:grid-cols-3">
+            {campaigns.length === 0 ? (
+              <EmptyState />
+            ) : (
+              <RevealList className="grid gap-6 md:grid-cols-3">
                 {campaigns.map((c) => (
-                  <li key={c.id} className="flex">
+                  <RevealItem key={c.id} className="flex">
                     <CampaignCard campaign={c} onDonate={() => { setCampaignId(c.id); scrollToDonate(); }} />
-                  </li>
+                  </RevealItem>
                 ))}
-              </ul>
-            </Reveal>
+              </RevealList>
+            )}
           </AsyncContent>
         </div>
       </Section>

@@ -60,14 +60,14 @@ export default function DonationResultPage() {
       <Seo title={r.title} noIndex path="/donations/result" />
       <PageHero title={r.title} />
       <Section tone="white">
-        <Card className="mx-auto max-w-xl p-8 text-center">
+        <Card className="mx-auto max-w-xl p-6 text-center sm:p-10">
           <Icon aria-hidden className={`mx-auto h-14 w-14 ${tone}`} />
           <p role="status" aria-live="polite" className="text-lead mt-5 text-ink/90">{text}</p>
           {data && (
             <dl className="mx-auto mt-6 max-w-sm space-y-3 text-left">
-              <div><dt className="text-sm text-ink/60">{r.reference}</dt><dd className="break-all font-mono font-semibold text-forest">{data.transactionId}</dd></div>
-              <div><dt className="text-sm text-ink/60">{r.amount}</dt><dd className="font-semibold text-forest">{formatCurrency(data.amount, language)}</dd></div>
-              {data.campaign && <div><dt className="text-sm text-ink/60">{r.campaign}</dt><dd className="font-semibold text-forest">{data.campaign.title[language]}</dd></div>}
+              <div><dt className="text-sm text-ink/70">{r.reference}</dt><dd className="break-all font-mono font-semibold text-forest">{data.transactionId}</dd></div>
+              <div><dt className="text-sm text-ink/70">{r.amount}</dt><dd className="font-semibold text-forest">{formatCurrency(data.amount, language)}</dd></div>
+              {data.campaign && <div><dt className="text-sm text-ink/70">{r.campaign}</dt><dd className="font-semibold text-forest">{data.campaign.title[language]}</dd></div>}
             </dl>
           )}
           {data?.status === "PENDING" && <p className="mt-6 text-sm text-ink/65">{r.stillPending}</p>}

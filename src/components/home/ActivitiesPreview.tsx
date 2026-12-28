@@ -1,27 +1,31 @@
-import { AsyncContent, Button, Reveal, Section, SectionHeading, SkeletonGrid } from "@/components/common";
+import { AsyncContent, Button, EmptyState, RevealItem, RevealList, Section, SectionHeading, SkeletonGrid } from "@/components/common";
 import { ActivityCard } from "@/components/activities";
 import { useActivities } from "@/context/ActivitiesContext";
 import { useLanguage } from "@/hooks/useLanguage";
+import { cn } from "@/utils/cn";
+import { columnsFor } from "@/utils/grid";
 
 export function ActivitiesPreview() {
   const { t } = useLanguage();
   const { activities, loading, error, reload } = useActivities();
   const a = t.home.activities;
+  const featured = activities.filter((x) => x.featuredOnHome);
   return (
     <Section tone="white" labelledBy="activities-title">
-      <Reveal><SectionHeading id="activities-title" title={a.title} description={a.text} /></Reveal>
-      <div className="mt-12">
+      <SectionHeading id="activities-title" title={a.title} description={a.text} action={<Button to="/activities" variant="outline">{a.viewAll}</Button>} />
+      <div className="mt-10 lg:mt-14">
         <AsyncContent loading={loading} error={error} onRetry={reload} skeleton={<SkeletonGrid count={4} columns="sm:grid-cols-2 lg:grid-cols-4" />}>
-          <Reveal>
-            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {activities.filter((x) => x.featuredOnHome).map((item) => (
-                <li key={item.id} className="flex"><ActivityCard activity={item} /></li>
+          {featured.length === 0 ? (
+            <EmptyState />
+          ) : (
+            <RevealList className={cn("grid gap-6", columnsFor(featured.length))}>
+              {featured.map((item) => (
+                <RevealItem key={item.id} className="flex"><ActivityCard activity={item} wide={featured.length === 1} /></RevealItem>
               ))}
-            </ul>
-          </Reveal>
+            </RevealList>
+          )}
         </AsyncContent>
       </div>
-      <div className="mt-12"><Button to="/activities" variant="outline">{a.viewAll}</Button></div>
     </Section>
   );
 }
