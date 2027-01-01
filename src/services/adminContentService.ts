@@ -26,8 +26,8 @@ export function contentApi<T extends { id: string; status?: string }>(resource: 
       await api.delete(`${base}/${id}`, { requiresAuth: true });
     },
     /** publish, unpublish, archive, ... Returns the item as it is afterwards. */
-    async transition(id: string, action: ContentAction): Promise<T> {
-      const { data } = await api.patch<Envelope<T | null>>(`${base}/${id}/${action}`, undefined, { requiresAuth: true });
+    async transition(id: string, action: ContentAction, body?: object): Promise<T> {
+      const { data } = await api.patch<Envelope<T | null>>(`${base}/${id}/${action}`, body, { requiresAuth: true });
       return data.data && typeof data.data === "object" && "status" in data.data ? data.data : get(id);
     },
   };

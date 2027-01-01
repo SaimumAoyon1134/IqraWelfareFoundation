@@ -114,7 +114,7 @@ function Progress({ percent }: { percent: number }) {
   );
 }
 
-export function ImageUploadField({ id, label, value, onChange, hint, error }: { id: string; label: string; value: UploadedImage | null; onChange: (v: UploadedImage | null) => void; hint?: string; error?: string | undefined }) {
+export function ImageUploadField({ id, label, value, onChange, hint, error, stacked = false }: { id: string; label: string; value: UploadedImage | null; onChange: (v: UploadedImage | null) => void; hint?: string; error?: string | undefined; /** Buttons under the picture, for a narrow column */ stacked?: boolean }) {
   const { percent, problem, input, pick } = useUploader((f, p) => mediaService.uploadImage(f, p), checkImageFile);
   const choose = async (file: File | undefined) => {
     const r = await pick(file);
@@ -129,7 +129,7 @@ export function ImageUploadField({ id, label, value, onChange, hint, error }: { 
       <p id={`${id}-hint`} className="mb-2 text-sm text-ink/70">{hint ?? "JPEG, PNG or WebP, up to 5 MB."}</p>
       <input ref={input} id={id} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" aria-labelledby={`${id}-label`} aria-describedby={describedBy(id, true, !!shown)} onChange={(e) => void choose(e.target.files?.[0])} />
       {value ? (
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+        <div className={cn("flex flex-col gap-3", !stacked && "sm:flex-row sm:items-start")}>
           <img src={value.url} alt="Selected picture" width={value.width} height={value.height} className="max-h-48 w-auto max-w-full rounded-xl object-cover ring-1 ring-forest/15" />
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" size="sm" onClick={() => input.current?.click()} disabled={percent !== null} leftIcon={<Upload aria-hidden className="h-4 w-4" />}>Replace</Button>

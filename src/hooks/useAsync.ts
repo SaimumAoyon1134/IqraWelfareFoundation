@@ -12,7 +12,10 @@ export function useAsync<T>(fn: (signal: AbortSignal) => Promise<T>, deps: unkno
     setState((s) => ({ ...s, loading: true, error: null }));
     fnRef
       .current(controller.signal)
-      .then((data) => setState({ data, loading: false, error: null }))
+      .then((data) => {
+        if (controller.signal.aborted) return; // a newer request replaced this one: its late answer must not overwrite the newer
+        setState({ data, loading: false, error: null });
+      })
       .catch((e: unknown) => {
         if (controller.signal.aborted) return;
         setState({ data: null, loading: false, error: e instanceof Error ? e.message : "Unknown error" });

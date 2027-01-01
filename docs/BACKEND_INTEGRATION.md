@@ -13,6 +13,7 @@ With `VITE_API_BASE_URL` empty the site keeps running on its built-in sample dat
 |---|---|---|
 | Activities | `GET /activities` | `activityService` |
 | News and Events | `GET /news` + `GET /events` (merged), `GET /notices` | `newsService` |
+| Blog | `GET /blogs`, `/blogs/featured`, `/blogs/:slug`, `/blog-categories` (all with `lang`) | `blogService` |
 | Photo gallery | `GET /gallery` | `galleryService` |
 | Videos | `GET /videos` (YouTube or Cloudinary) | `galleryService` |
 | Organization | `GET /organization-members`, `GET /history`, `GET /impact` | `organizationService` |
@@ -117,3 +118,15 @@ Activities, events, projects, team members and history timeline use the same lis
 - The web address of activities, events and projects is chosen when the item is created and fixed afterwards.
 - Every length and number limit in these forms was compared automatically with the backend's own validation files, so the form and the server agree.
 - The project's "raised so far", the donation counters and the publication dates are never editable.
+
+## Blog (`/blog`, `/admin/blogs`)
+**Website.** `/blog` lists articles with a featured one on top, search in both languages, category filter, sorting and "Load more"; all of it is kept in the address. Each language version of an article has its own address (`/blog/<slug>`). Opening a link shows the version it belongs to; the language switch moves to the other version and its address. An article without a translation is shown in its own language with a short note, and gets no `hreflang`. There is no sample data: without the API the blog is empty.
+
+**Administration.** *Blog management* in the sidebar: all blogs (counts, filters, quick actions), create new blog, categories.
+- The editor has one tab per language. Each tab shows whether that version is complete; only complete versions appear on the website. Author, category and picture are shared.
+- **Publishing date:** now, an earlier date, or a later one (scheduled, in Bangladesh time). The server makes a scheduled article visible at that moment.
+- **Preview** shows the unsaved form with the website's own components, inside the admin screen. There is no preview address.
+- Leaving through any link, or closing the tab, asks first when there are unsaved changes. The browser's Back button does not.
+- Article HTML is cleaned by the server and displayed by `RichText.tsx`, which rebuilds it as React elements and never injects HTML.
+
+The sitemap gets the articles that are published when the site is built; newer ones are added by the next build.

@@ -21,6 +21,8 @@ export interface EditorConfig<TForm, TRecord extends { id: string }> {
   toPayload: (f: TForm, mode: Mode) => Record<string, unknown>;
   knownFields: string[];
   aliases?: Record<string, string>;
+  /** What to say after publishing, when "it is now live" does not always fit (a scheduled article) */
+  publishedText?: (r: TRecord) => string;
 }
 
 /**
@@ -120,13 +122,14 @@ export function useContentEditor<TForm, TRecord extends { id: string }>(cfg: Edi
     return saved;
   }), [run, persist, adopt, toast, record, goToSaved]);
 
-  const publish = useCallback(() => run("publish", async () => {
+  /** `options` is sent along with the publish step, for content types that accept a date. */
+  const publish = useCallback((options?: object) => run("publish", async () => {
     const saved = await persist();
     if (!saved) return null;
     try {
-      const live = await api.transition(saved.id, "publish");
+      const live = await api.transition(saved.id, "publish", options);
       adopt(live);
-      toast.success("Published. It is now live on the website.");
+      toast.success(cfg.publishedText?.(live) ?? "Published. It is now live on the website.");
       goToSaved(live);
       return live;
     } catch (err) {
@@ -136,7 +139,7 @@ export function useContentEditor<TForm, TRecord extends { id: string }>(cfg: Edi
       goToSaved(saved);
       return null;
     }
-  }), [run, persist, api, adopt, toast, goToSaved, showServerError]);
+  }), [run, persist, api, cfg, adopt, toast, goToSaved, showServerError]);
 
   /** Unpublish, archive or send back. Unsaved edits stay in the form (only the status changes). */
   const change = useCallback((action: Extract<ContentAction, "unpublish" | "archive" | "reject">) => run(action, async () => {
@@ -156,5 +159,12 @@ export function useContentEditor<TForm, TRecord extends { id: string }>(cfg: Edi
     return record;
   }), [run, api, record, form, toast, navigate, cfg.adminPath]);
 
-  return { form, set, record, errors, general, busy, dirty, save, publish, change, remove };
+  /** Shows problems found by a check of the screen's own (e.g. "not ready to publish") and moves to the first one. */
+  const report = useCallback((problems: FormErrors, message: string) => {
+    setErrors(problems);
+    toast.error(message);
+    requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()));
+  }, [toast]);
+
+  return { form, set, record, setRecord, errors, general, busy, dirty, save, publish, change, remove, report };
 }

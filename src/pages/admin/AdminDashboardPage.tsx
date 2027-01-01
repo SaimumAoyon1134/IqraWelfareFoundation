@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bell, CalendarDays, ClipboardCheck, FolderKanban, HeartHandshake, Newspaper, RefreshCw, TrendingDown, TrendingUp, Wallet } from "lucide-react";
+import { Bell, BookOpenText, CalendarDays, ClipboardCheck, FolderKanban, HeartHandshake, Newspaper, RefreshCw, TrendingDown, TrendingUp, Wallet } from "lucide-react";
 import { Button } from "@/components/common";
 import { Seo } from "@/components/common/Seo";
 import { AdminShell } from "@/components/admin/AdminShell";
@@ -17,8 +17,8 @@ import { formatCurrency, formatNumber } from "@/utils/format";
 import { shortDate, timeAgo } from "@/utils/time";
 import type { DashboardOverview, DonationsSummary, RecentNewsItem, RecentNoticeItem } from "@/types/api";
 
-const CONTENT_ORDER = ["news", "notices", "activities", "events", "projects", "gallery", "videos"] as const;
-const CONTENT_LABEL: Record<string, string> = { news: "News", notices: "Notices", activities: "Activities", events: "Events", projects: "Projects", gallery: "Photos", videos: "Videos" };
+const CONTENT_ORDER = ["blogs", "news", "notices", "activities", "events", "projects", "gallery", "videos"] as const;
+const CONTENT_LABEL: Record<string, string> = { blogs: "Blog", news: "News", notices: "Notices", activities: "Activities", events: "Events", projects: "Projects", gallery: "Photos", videos: "Videos" };
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const n = (v: number | undefined) => (v === undefined ? null : formatNumber(v, "en"));
 
@@ -38,6 +38,7 @@ function DashboardContent({ refresh }: { refresh: number }) {
   // ---- statistic cards: only what this role may read ----
   const cards: { id: string; props: StatCardProps }[] = [];
   const c = content;
+  if (can("blogs:read")) cards.push({ id: "blogs", props: { ...base, label: "Published blogs", value: n(c.blogs?.published), hint: c.blogs ? `${n(c.blogs.total)} in total · ${n(c.blogs.draft)} drafts · ${n(c.blogs.scheduled ?? 0)} scheduled` : undefined, icon: BookOpenText, to: "/admin/blogs" } });
   if (can("news:read")) cards.push({ id: "news", props: { ...base, label: "Published news", value: n(c.news?.published), hint: c.news ? `${n(c.news.total)} in total · ${n(c.news.draft)} drafts` : undefined, icon: Newspaper, to: "/admin/news" } });
   if (can("notices:read")) cards.push({ id: "notices", props: { ...base, label: "Notices", value: n(c.notices?.total), hint: c.notices ? `${n(c.notices.published)} published · ${n(c.notices.pendingReview)} in review` : undefined, icon: Bell, to: "/admin/notices" } });
   if (can("activities:read")) cards.push({ id: "activities", props: { ...base, label: "Activities", value: n(c.activities?.total), hint: c.activities ? `${n(c.activities.published)} published` : undefined, icon: HeartHandshake, to: "/admin/activities" } });

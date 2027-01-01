@@ -16,6 +16,8 @@ const ActivitiesPage = lazyPage(() => import("@/pages/ActivitiesPage"));
 const ActivityDetailPage = lazyPage(() => import("@/pages/ActivityDetailPage"));
 const NewsPage = lazyPage(() => import("@/pages/NewsPage"));
 const NewsDetailPage = lazyPage(() => import("@/pages/NewsDetailPage"));
+const BlogPage = lazyPage(() => import("@/pages/BlogPage"));
+const BlogDetailPage = lazyPage(() => import("@/pages/BlogDetailPage"));
 const NoticesPage = lazyPage(() => import("@/pages/NoticesPage"));
 const GalleryPage = lazyPage(() => import("@/pages/GalleryPage"));
 const VideoGalleryPage = lazyPage(() => import("@/pages/VideoGalleryPage"));
@@ -30,6 +32,9 @@ const AdminNewsListPage = lazyPage(() => import("@/pages/admin/AdminNewsPages").
 const AdminNewsEditPage = lazyPage(() => import("@/pages/admin/AdminNewsPages").then((m) => ({ default: m.AdminNewsEditPage })));
 const AdminNoticesListPage = lazyPage(() => import("@/pages/admin/AdminNewsPages").then((m) => ({ default: m.AdminNoticesListPage })));
 const AdminNoticeEditPage = lazyPage(() => import("@/pages/admin/AdminNewsPages").then((m) => ({ default: m.AdminNoticeEditPage })));
+const AdminBlogListPage = lazyPage(() => import("@/pages/admin/AdminBlogListPage"));
+const AdminBlogEditPage = lazyPage(() => import("@/pages/admin/AdminBlogEditPage"));
+const AdminBlogCategoriesPage = lazyPage(() => import("@/pages/admin/AdminBlogCategoriesPage"));
 const DesignSystemPage = lazyPage(() => import("@/pages/DesignSystemPage"));
 const NotFoundPage = lazyPage(() => import("@/pages/NotFoundPage"));
 
@@ -39,6 +44,7 @@ const PAGES: Partial<Record<PageKey, LazyExoticComponent<ComponentType>>> = {
   body: OrganizationalBodyPage,
   activities: ActivitiesPage,
   news: NewsPage,
+  blog: BlogPage,
   notices: NoticesPage,
   photos: GalleryPage,
   videos: VideoGalleryPage,
@@ -73,9 +79,13 @@ export function AppRoutes() {
               ))}
               <Route path="/activities/:slug" element={<ActivityDetailPage />} />
               <Route path="/news/:slug" element={<NewsDetailPage />} />
+              <Route path="/blog/:slug" element={<BlogDetailPage />} />
               <Route path="/donations/result" element={<DonationResultPage />} />
               <Route path="/admin/login" element={<AdminLoginPage />} />
               <Route path="/admin" element={<AdminDashboardPage />} />
+              <Route path="/admin/blogs" element={<AdminBlogListPage />} />
+              <Route path="/admin/blogs/categories" element={<AdminBlogCategoriesPage />} />
+              <Route path="/admin/blogs/:id" element={<AdminBlogEditPage />} />
               <Route path="/admin/news" element={<AdminNewsListPage />} />
               <Route path="/admin/news/:id" element={<AdminNewsEditPage />} />
               <Route path="/admin/notices" element={<AdminNoticesListPage />} />

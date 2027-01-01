@@ -19,7 +19,7 @@ export interface AsyncState<T> {
 }
 
 export type PageKey =
-  | "home" | "about" | "body" | "activities" | "news" | "notices"
+  | "home" | "about" | "body" | "activities" | "news" | "blog" | "notices"
   | "photos" | "videos" | "donate" | "contact";
 export type GroupKey = "groupAbout" | "groupUpdates" | "gallery";
 

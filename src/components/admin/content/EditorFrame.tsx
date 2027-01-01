@@ -6,6 +6,7 @@ import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { StatusPill } from "@/components/admin/dashboard/Panel";
 import { useAuth } from "@/hooks/useAuth";
 import type { PublishStatus } from "@/types/api";
+import { cn } from "@/utils/cn";
 import { timeAgo } from "@/utils/time";
 import { allowedActions } from "./forms";
 import type { Busy } from "./useContentEditor";
@@ -29,6 +30,12 @@ interface Props {
   onDelete: () => void;
   /** Omit for content types that have no preview */
   onPreview?: (() => void) | undefined;
+  /** Room for a second column of settings */
+  wide?: boolean;
+  /** Replaces the usual status pill, e.g. "Scheduled" */
+  statusLabel?: ReactNode;
+  /** Replaces "Publish now", e.g. "Schedule" */
+  publishLabel?: string;
   children: ReactNode;
 }
 
@@ -49,14 +56,14 @@ export function EditorFrame(p: Props) {
   const saveLabel = isNew ? "Save as draft" : status === "PUBLISHED" || status === "ARCHIVED" ? "Save changes" : "Save draft";
 
   return (
-    <div className="mx-auto max-w-4xl pb-24">
+    <div className={cn("mx-auto pb-24", p.wide ? "max-w-7xl" : "max-w-4xl")}>
       <button type="button" onClick={leave} className="mb-4 inline-flex items-center gap-2 font-semibold text-forest underline-offset-4 hover:underline">
         <ArrowLeft aria-hidden className="h-4 w-4" /> Back to {p.listLabel}
       </button>
 
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <h2 className="min-w-0 flex-1 truncate font-display text-2xl font-semibold text-forest">{p.heading}</h2>
-        {!isNew && <StatusPill status={status} />}
+        {!isNew && (p.statusLabel ?? <StatusPill status={status} />)}
         {p.publicUrl && <a href={p.publicUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-forest underline underline-offset-4">View on website <ExternalLink aria-hidden className="h-4 w-4" /></a>}
       </div>
       {(p.updatedAt || p.publishedAt) && (
@@ -75,11 +82,11 @@ export function EditorFrame(p: Props) {
       {p.children}
 
       <div className="sticky bottom-0 z-20 -mx-4 mt-8 border-t border-forest/15 bg-white/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10">
-        <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-2">
+        <div className={cn("mx-auto flex flex-wrap items-center gap-2", p.wide ? "max-w-7xl" : "max-w-4xl")}>
           <Button onClick={p.onSave} disabled={working} leftIcon={<Save aria-hidden className="h-4 w-4" />}>{p.busy === "save" ? "Saving" : saveLabel}</Button>
           {p.onPreview && <Button variant="outline" onClick={p.onPreview} disabled={working} leftIcon={<Eye aria-hidden className="h-4 w-4" />}>Preview</Button>}
           {(isNew ? mayPublish : allowed.includes("publish")) && (
-            <Button variant="gold" onClick={p.onPublish} disabled={working}>{p.busy === "publish" ? "Publishing" : status === "ARCHIVED" ? "Publish again" : "Publish now"}</Button>
+            <Button variant="gold" onClick={p.onPublish} disabled={working}>{p.busy === "publish" ? "Publishing" : p.publishLabel ?? (status === "ARCHIVED" ? "Publish again" : "Publish now")}</Button>
           )}
           <span className="flex-1" />
           {p.dirty && <span className="text-sm font-medium text-ink/70" role="status">Unsaved changes</span>}

@@ -23,7 +23,27 @@ const activities = all(read("src/data/mock/activities.ts"), /slug:\s*"([^"]+)"/g
 // Slugs starting with "sample-" are placeholder content and stay out of the sitemap.
 const news = all(read("src/data/mock/news.ts"), /slug:\s*"([^"]+)"/g).filter((s) => !s.startsWith("sample-")).map((s) => `/news/${s}`);
 
-const urls = [...new Set([...pages, ...activities, ...news])];
+/** Published articles, both language versions. Without an answer from the API the sitemap is written without them: it never stops a build. */
+async function articles() {
+  const api = envValue("VITE_API_BASE_URL").replace(/\/+$/, "");
+  if (!api) return [];
+  try {
+    const found = [];
+    for (let page = 1, last = 1; page <= last && page <= 50; page++) {
+      const res = await fetch(`${api}/api/v1/blogs?limit=100&page=${page}`, { signal: AbortSignal.timeout(8000) });
+      if (!res.ok) throw new Error(`the API answered ${res.status}`);
+      const body = await res.json();
+      for (const a of body.data) for (const slug of Object.values(a.slugs)) if (/^[a-z0-9-]+$/.test(slug)) found.push(`/blog/${slug}`);
+      last = body.pagination.totalPages;
+    }
+    return found;
+  } catch (err) {
+    console.warn(`[sitemap] Blog articles left out: ${err.message}`);
+    return [];
+  }
+}
+
+const urls = [...new Set([...pages, ...activities, ...news, ...(await articles())])];
 const today = new Date().toISOString().slice(0, 10);
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
   .map((u) => `  <url><loc>${site}${u === "/" ? "" : u}</loc><lastmod>${today}</lastmod></url>`)

@@ -11,6 +11,7 @@ export const NAV: readonly NavEntry[] = [
     ],
   },
   { key: "activities", path: "/activities" },
+  { key: "blog", path: "/blog" },
   {
     key: "groupUpdates",
     children: [

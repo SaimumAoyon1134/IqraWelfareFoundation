@@ -1,4 +1,5 @@
 import type { Language } from "@/types";
+import type { BlogArticle } from "@/types/blog";
 import type { NewsItem } from "@/types/content";
 
 const isRealImage = (src: string | null) => !!src && /^https?:\/\//.test(src);
@@ -28,5 +29,24 @@ export function newsSchema(item: NewsItem, language: Language, orgName: string):
     datePublished: item.date,
     inLanguage: language,
     publisher: { "@type": "NGO", name: orgName },
+  };
+}
+
+export function blogSchema(a: BlogArticle, url: string, orgName: string): Record<string, unknown> {
+  const publisher = { "@type": "NGO", name: orgName };
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    mainEntityOfPage: url,
+    headline: a.title,
+    description: a.seo.description,
+    inLanguage: a.language,
+    datePublished: a.date,
+    dateModified: a.updated ?? a.date,
+    author: a.author ? { "@type": "Person", name: a.author } : publisher,
+    publisher,
+    ...(a.image && { image: a.image.url }),
+    ...(a.category && { articleSection: a.category.name }),
+    ...(a.tags.length > 0 && { keywords: a.tags.join(", ") }),
   };
 }
