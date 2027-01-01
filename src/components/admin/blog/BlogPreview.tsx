@@ -31,7 +31,6 @@ export function BlogPreview({ form, category, date, open, startWith, onClose }: 
             preview
             article={{
               language: lang, title: value("title") || "—", excerpt: value("excerpt"), content: value("content"),
-              image: form.image ? { url: form.image.url, srcSet: null, width: form.image.width ?? null, height: form.image.height ?? null, alt: value("imageAlt") || value("title") } : null,
               category: category ? { name: category.name[lang] } : null,
               author: value("author") || form[keyOf("author", other)].trim() || null, date, updated: null,
               readingTime: estimateMinutes(value("content"), lang), tags: parseTags(value("tags")),

@@ -19,7 +19,6 @@ function ArticleSkeleton() {
   return (
     <div aria-hidden className="mx-auto max-w-3xl space-y-5">
       <Skeleton className="h-6 w-32" /><Skeleton className="h-12 w-full" /><Skeleton className="h-12 w-2/3" /><Skeleton className="h-16 w-full" />
-      <Skeleton className="aspect-[16/9] w-full rounded-3xl" />
       {Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className={cn("h-5", i % 3 === 2 ? "w-2/3" : "w-full")} />)}
     </div>
   );

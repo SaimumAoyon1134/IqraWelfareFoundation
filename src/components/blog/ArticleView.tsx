@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
-import { Badge, LazyImage } from "@/components/common";
+import { Badge } from "@/components/common";
 import { dictionaries } from "@/data/i18n";
 import type { BlogArticle } from "@/types/blog";
 import { formatDhakaDate } from "@/utils/format";
 import { ArticleMeta } from "./ArticleMeta";
 import { RichText } from "./RichText";
 
-export type ArticleViewData = Pick<BlogArticle, "language" | "title" | "excerpt" | "image" | "author" | "date" | "updated" | "readingTime" | "tags" | "content"> & { category: { name: string } | null };
+export type ArticleViewData = Pick<BlogArticle, "language" | "title" | "excerpt" | "author" | "date" | "updated" | "readingTime" | "tags" | "content"> & { category: { name: string } | null };
 
 /**
  * The article itself. The public page and the administrator's preview both use this, so the preview is the real design.
@@ -26,9 +26,6 @@ export function ArticleView({ article: a, preview = false, children }: { article
           {a.updated && <p className="text-sm text-ink/70">{b.updated}: <time dateTime={a.updated}>{formatDhakaDate(a.updated, a.language)}</time></p>}
         </div>
       </header>
-      {a.image && (
-        <LazyImage src={a.image.url} srcSet={a.image.srcSet ?? undefined} alt={a.image.alt} aspect="aspect-[16/9]" priority sizes="(min-width:1100px) 64rem, 100vw" className="mx-auto mt-10 max-w-5xl rounded-3xl" />
-      )}
       <div className="mx-auto mt-10 max-w-[44rem]">
         <RichText html={a.content} />
         {a.tags.length > 0 && (
