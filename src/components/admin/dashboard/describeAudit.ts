@@ -10,7 +10,7 @@ export interface AuditSentence {
 }
 
 const NOUN: Record<string, string> = {
-  news: "a news item", events: "an event", activities: "an activity", projects: "a project", notices: "a notice",
+  news: "a news item", blogs: "a blog article", "blog-categories": "a blog category", events: "an event", activities: "an activity", projects: "a project", notices: "a notice",
   members: "a team member", history: "a history milestone", gallery: "a gallery photo", videos: "a video", campaigns: "a donation campaign",
 };
 
@@ -30,6 +30,9 @@ export function describeAudit(e: AuditEntry): AuditSentence {
         case "reject": return mk(`sent ${noun} back for changes`);
         case "publish": return mk(`published ${noun}`);
         case "unpublish": return mk(`unpublished ${noun}`);
+        case "schedule": return mk(`scheduled ${noun}`);
+        case "feature": return mk(`featured ${noun}`);
+        case "unfeature": return mk(`stopped featuring ${noun}`);
         case "archive": return mk(`archived ${noun}`);
         default: return mk(`changed the status of ${noun}`);
       }

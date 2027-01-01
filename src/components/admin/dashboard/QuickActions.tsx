@@ -1,9 +1,10 @@
-import { Bell, CalendarDays, HeartHandshake, Newspaper, Plus, type LucideIcon } from "lucide-react";
+import { Bell, BookOpenText, CalendarDays, HeartHandshake, Newspaper, Plus, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/common";
 import { useAuth } from "@/hooks/useAuth";
 import { Panel } from "./Panel";
 
 const ACTIONS: { label: string; to: string; permission: string; icon: LucideIcon }[] = [
+  { label: "Create blog", to: "/admin/blogs/new", permission: "blogs:create", icon: BookOpenText },
   { label: "Create news", to: "/admin/news/new", permission: "news:create", icon: Newspaper },
   { label: "Create notice", to: "/admin/notices/new", permission: "notices:create", icon: Bell },
   { label: "Create activity", to: "/admin/activities/new", permission: "activities:create", icon: HeartHandshake },
@@ -17,7 +18,7 @@ export function QuickActions() {
   if (actions.length === 0) return null;
   return (
     <Panel id="quick-title" title="Quick actions">
-      <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 xl:grid-cols-5">
         {actions.map((a) => {
           const Icon = a.icon;
           return (

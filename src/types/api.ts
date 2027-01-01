@@ -58,7 +58,7 @@ export interface AdminProfile {
 }
 
 export interface StatusCounts { published: number; pendingReview: number; draft: number; archived: number; total: number }
-export type ContentCounts = StatusCounts & { upcoming?: number; ongoing?: number };
+export type ContentCounts = StatusCounts & { upcoming?: number; ongoing?: number; scheduled?: number };
 export interface AuditEntry {
   id: string;
   action: string;
@@ -74,7 +74,7 @@ export interface AdministratorsSummary { total: number; active: number; inactive
 export interface DashboardOverview {
   generatedAt: string;
   sections: string[];
-  content: Partial<Record<"news" | "events" | "activities" | "projects" | "gallery" | "videos" | "notices", ContentCounts>>;
+  content: Partial<Record<"news" | "blogs" | "events" | "activities" | "projects" | "gallery" | "videos" | "notices", ContentCounts>>;
   /** Only for roles that manage administrators */
   administrators?: AdministratorsSummary;
   donations?: { verifiedAmount: number; verifiedCount: number; last30Days: { amount: number; count: number }; pendingCount: number; currency: string };

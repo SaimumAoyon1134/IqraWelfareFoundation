@@ -27,7 +27,7 @@ function NavList({ items }: { items: AdminNavItem[] }) {
                   <li key={item.to}>
                     <NavLink
                       to={item.to}
-                      end={item.to === "/admin"}
+                      end={item.end ?? item.to === "/admin"}
                       className={({ isActive }) =>
                         cn(
                           "flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 font-medium transition-colors",
