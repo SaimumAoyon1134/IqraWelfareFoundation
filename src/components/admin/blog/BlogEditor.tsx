@@ -4,7 +4,7 @@ import { ChevronDown, Star } from "lucide-react";
 import { Button, inputClass } from "@/components/common";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { EditorFrame } from "@/components/admin/content/EditorFrame";
-import { AdminField, describedBy, ImageUploadField } from "@/components/admin/content/fields";
+import { AdminField, describedBy } from "@/components/admin/content/fields";
 import { useContentEditor } from "@/components/admin/content/useContentEditor";
 import { toDhakaLocal } from "@/components/admin/content/schema";
 import { useToast } from "@/components/admin/Toast";
@@ -15,7 +15,7 @@ import type { Language } from "@/types";
 import type { AdminBlog, BlogCategory } from "@/types/blog";
 import { cn } from "@/utils/cn";
 import {
-  BLOG_ALIASES, BLOG_FIELDS, BLOG_LIMITS, blogFromRecord, blogToPayload, emptyBlogForm, isComplete, isStarted, keyOf, LANGUAGE_NAME, LANGUAGES, publishMoment, publishProblems, validateBlog,
+  BLOG_FIELDS, BLOG_LIMITS, blogFromRecord, blogToPayload, emptyBlogForm, isComplete, isStarted, keyOf, LANGUAGE_NAME, LANGUAGES, publishMoment, publishProblems, validateBlog,
   type BlogForm,
 } from "./blogForm";
 import { BlogPreview } from "./BlogPreview";
@@ -66,7 +66,7 @@ export function BlogEditor({ record, categories }: { record: AdminBlog | null; c
   const initialForm = useMemo(() => (record ? blogFromRecord(record) : emptyBlogForm(profile?.name ?? "")), [record, profile?.name]);
   const ed = useContentEditor<BlogForm, AdminBlog>({
     resource: "blogs", adminPath: "/admin/blogs", singular: "article", initialForm, record,
-    fromRecord: blogFromRecord, validate: validateBlog, toPayload: blogToPayload, knownFields: BLOG_FIELDS, aliases: BLOG_ALIASES,
+    fromRecord: blogFromRecord, validate: validateBlog, toPayload: blogToPayload, knownFields: BLOG_FIELDS,
     publishedText: (r) => (r.scheduled ? `Scheduled. It will appear on the website on ${moment(r.publishedAt)}.` : "Published. It is now live on the website."),
   });
   const { form, set, errors, record: saved } = ed;
@@ -119,7 +119,7 @@ export function BlogEditor({ record, categories }: { record: AdminBlog | null; c
   const guard = useLeaveGuard(ed.dirty && ed.busy === null);
 
   const c = COPY[lang];
-  const field = (name: "title" | "slugs" | "excerpt" | "seoTitle" | "seoDescription" | "author" | "tags" | "imageAlt", l: Language, hint: boolean) => {
+  const field = (name: "title" | "slugs" | "excerpt" | "seoTitle" | "seoDescription" | "author" | "tags", l: Language, hint: boolean) => {
     const key = keyOf(name, l);
     return {
       id: `blog-${key}`, value: form[key], lang: l, className: inputClass, "aria-invalid": !!errors[key], "aria-describedby": describedBy(`blog-${key}`, hint, !!errors[key]),
@@ -200,13 +200,6 @@ export function BlogEditor({ record, categories }: { record: AdminBlog | null; c
                 </div>
               </>
             ) : <p className="text-sm text-ink/75">Save your draft. A publisher will review it.</p>}
-          </Settings>
-
-          <Settings title="Featured image" alert={Boolean(errors.image || errors.imageAltEn || errors.imageAltBn)}>
-            <ImageUploadField stacked id="blog-image" label="Picture" value={form.image} onChange={(v) => set("image", v)} error={errors.image} hint="JPEG, PNG or WebP, up to 5 MB. A wide picture of at least 1600 × 900 looks best." />
-            {form.image?.width && form.image.height ? <p className="-mt-2 text-sm text-ink/70">{form.image.width} × {form.image.height} pixels{form.image.width < 1200 ? ". This is small and may look blurred on large screens." : ""}</p> : null}
-            <AdminField id="blog-imageAltEn" label="Image alt text" hint="Describe the picture for people who cannot see it." error={errors.imageAltEn}><input type="text" {...field("imageAlt", "en", true)} /></AdminField>
-            <AdminField id="blog-imageAltBn" label="ছবির বিকল্প টেক্সট" error={errors.imageAltBn}><input type="text" {...field("imageAlt", "bn", false)} /></AdminField>
           </Settings>
 
           <Settings title="Details" alert={Boolean(errors.category || errors.authorEn || errors.authorBn || errors.tagsEn || errors.tagsBn)}>

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { BlogCard, BlogHero, FeaturedArticle, useBlogList } from "@/components/blog";
-import { Button, EmptyState, ErrorState, FilterChips, inputClass, Reveal, SearchInput, Section, SectionHeading, Skeleton, SkeletonGrid } from "@/components/common";
+import { Button, EmptyState, ErrorState, FilterChips, inputClass, Reveal, SearchInput, Section, SectionHeading, Skeleton } from "@/components/common";
 import { Seo } from "@/components/common/Seo";
 import { useAsync } from "@/hooks/useAsync";
 import { useLanguage } from "@/hooks/useLanguage";
@@ -61,10 +61,7 @@ export default function BlogPage() {
         <Section tone="mist" labelledBy="featured-title" className="lg:py-20!"><Reveal><FeaturedArticle item={featured.data} /></Reveal></Section>
       ) : featured.loading ? (
         <Section tone="mist" className="lg:py-20!">
-          <div aria-hidden className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14">
-            <Skeleton className="aspect-[16/10] rounded-3xl" />
-            <div className="space-y-4"><Skeleton className="h-6 w-1/3" /><Skeleton className="h-10 w-full" /><Skeleton className="h-10 w-3/4" /><Skeleton className="h-20 w-full" /></div>
-          </div>
+          <div aria-hidden className="max-w-4xl space-y-4"><Skeleton className="h-6 w-1/3" /><Skeleton className="h-10 w-3/4" /><Skeleton className="h-20 w-full" /><Skeleton className="h-12 w-40" /></div>
         </Section>
       ) : null)}
 
@@ -90,7 +87,11 @@ export default function BlogPage() {
 
         <div className="mt-4" aria-busy={list.loading}>
           {waiting ? (
-            <SkeletonGrid count={6} columns={GRID} />
+            <ul aria-hidden className={cn("grid gap-6", GRID)}>
+              {Array.from({ length: 6 }, (_, i) => (
+                <li key={i} className="space-y-4 rounded-2xl bg-white p-5 ring-1 ring-forest/10 sm:p-6"><Skeleton className="h-6 w-1/3" /><Skeleton className="h-7 w-3/4" /><Skeleton className="h-16 w-full" /><Skeleton className="h-5 w-1/2" /></li>
+              ))}
+            </ul>
           ) : list.failed && list.items.length === 0 ? (
             <ErrorState message={b.error} onRetry={list.retry} />
           ) : list.items.length === 0 ? (

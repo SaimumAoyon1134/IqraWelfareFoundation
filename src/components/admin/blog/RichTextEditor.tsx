@@ -4,12 +4,9 @@ import { TextAlign } from "@tiptap/extension-text-align";
 import { EditorContent, useEditor, useEditorState, type Editor } from "@tiptap/react";
 import { StarterKit } from "@tiptap/starter-kit";
 import {
-  AlignCenter, AlignJustify, AlignLeft, AlignRight, Bold, ImagePlus, Italic, Link2, List, ListOrdered, Minus, Quote, Redo2, Underline, Undo2, Unlink, type LucideIcon,
+  AlignCenter, AlignJustify, AlignLeft, AlignRight, Bold, Italic, Link2, List, ListOrdered, Minus, Quote, Redo2, Underline, Undo2, Unlink, type LucideIcon,
 } from "lucide-react";
-import { checkImageFile } from "@/components/admin/content/forms";
 import { Button, inputClass } from "@/components/common";
-import { ApiError } from "@/services/api";
-import { mediaService } from "@/services/mediaService";
 import type { Language } from "@/types";
 import { cn } from "@/utils/cn";
 import { Figure } from "./figureNode";
@@ -43,7 +40,7 @@ function Tool({ label, icon: Icon, active, disabled, onClick }: { label: string;
 }
 const Group = ({ children }: { children: ReactNode }) => <div className="flex items-center gap-0.5 border-r border-forest/15 pr-1.5 last:border-0">{children}</div>;
 
-function Toolbar({ editor, onLink, onImage, uploading }: { editor: Editor; onLink: () => void; onImage: () => void; uploading: boolean }) {
+function Toolbar({ editor, onLink }: { editor: Editor; onLink: () => void }) {
   const s = useEditorState({
     editor,
     selector: ({ editor: e }) => ({
@@ -78,7 +75,6 @@ function Toolbar({ editor, onLink, onImage, uploading }: { editor: Editor; onLin
       </Group>
       <Group>
         <Tool label="Link" icon={Link2} active={s.link} onClick={onLink} />
-        <Tool label="Insert picture" icon={ImagePlus} disabled={uploading} onClick={onImage} />
         <Tool label="Dividing line" icon={Minus} onClick={() => run().setHorizontalRule().run()} />
       </Group>
       <Group>
@@ -95,8 +91,6 @@ interface Props { id: string; label: string; language: Language; value: string; 
 export function RichTextEditor({ id, label, language, value, onChange, error }: Props) {
   const notify = useRef(onChange);
   notify.current = onChange;
-  const file = useRef<HTMLInputElement>(null);
-  const [percent, setPercent] = useState<number | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [link, setLink] = useState<string | null>(null);
 
@@ -107,7 +101,7 @@ export function RichTextEditor({ id, label, language, value, onChange, error }: 
         link: { openOnClick: false, autolink: true, defaultProtocol: "https", protocols: ["mailto", "tel"], HTMLAttributes: { target: null, rel: null } },
       }),
       TextAlign.configure({ types: ["heading", "paragraph"] }),
-      Figure,
+      Figure, // new pictures cannot be added, but one already inside an older article must survive an edit
     ],
     content: value,
     editorProps: { attributes: { id, role: "textbox", "aria-multiline": "true", "aria-label": label, lang: language, class: "article-body min-h-96 px-4 py-5 outline-none sm:px-6" } },
@@ -129,22 +123,6 @@ export function RichTextEditor({ id, label, language, value, onChange, error }: 
 
   if (!editor) return <div className="h-96 animate-pulse rounded-xl bg-mist" />;
 
-  const upload = async (picked: File | undefined) => {
-    if (file.current) file.current.value = ""; // choosing the same file again must work
-    if (!picked) return;
-    const bad = checkImageFile(picked);
-    setProblem(bad);
-    if (bad) return;
-    setPercent(0);
-    try {
-      const r = await mediaService.uploadImage(picked, setPercent);
-      editor.chain().focus().insertContent({ type: "figure", attrs: { src: r.url, width: r.width ?? null, height: r.height ?? null } }).run();
-    } catch (err) {
-      setProblem(err instanceof ApiError ? err.message : "The upload failed. Please try again.");
-    } finally {
-      setPercent(null);
-    }
-  };
   const applyLink = () => {
     const href = normaliseLink(link ?? "");
     if (!href) { setProblem("Enter a web address such as https://example.org, an email address, or a page of this site such as /donations."); return; }
@@ -160,7 +138,7 @@ export function RichTextEditor({ id, label, language, value, onChange, error }: 
   return (
     <div>
       <div className={cn("rounded-xl bg-white ring-1 focus-within:ring-2", error ? "ring-2 ring-red-700" : "ring-forest/45 focus-within:ring-forest")}>
-        <Toolbar editor={editor} uploading={percent !== null} onImage={() => file.current?.click()} onLink={() => { setProblem(null); setLink(link === null ? ((editor.getAttributes("link").href as string | undefined) ?? "") : null); }} />
+        <Toolbar editor={editor} onLink={() => { setProblem(null); setLink(link === null ? ((editor.getAttributes("link").href as string | undefined) ?? "") : null); }} />
         {link !== null && (
           <div className="flex flex-wrap items-center gap-2 border-b border-forest/15 bg-mist/60 px-2 py-2">
             <input
@@ -174,8 +152,6 @@ export function RichTextEditor({ id, label, language, value, onChange, error }: 
         )}
         <EditorContent editor={editor} />
       </div>
-      <input ref={file} type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose a picture for the article" className="sr-only" tabIndex={-1} onChange={(e) => void upload(e.target.files?.[0])} />
-      {percent !== null && <p role="status" className="mt-2 text-sm text-ink/70">Uploading the picture: {percent}%</p>}
       {shown && <p id={`${id}-error`} role="alert" className="mt-2 text-sm font-medium text-red-700">{shown}</p>}
     </div>
   );

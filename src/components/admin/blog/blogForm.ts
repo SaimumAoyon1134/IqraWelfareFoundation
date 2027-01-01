@@ -1,34 +1,31 @@
-import { checkText, imageRef, parseTags, SLUG, TAG, type FormErrors } from "@/components/admin/content/forms";
+import { checkText, parseTags, SLUG, TAG, type FormErrors } from "@/components/admin/content/forms";
 import { fromDhakaLocal } from "@/components/admin/content/schema";
 import type { Language } from "@/types";
-import type { UploadedImage } from "@/types/admin";
 import type { AdminBlog } from "@/types/blog";
 
 /* Pure form logic for articles. The server applies the same rules and has the last word. */
 
 export const LANGUAGES: Language[] = ["en", "bn"];
 export const LANGUAGE_NAME: Record<Language, string> = { en: "English", bn: "বাংলা" };
-export const BLOG_LIMITS = { title: 200, excerpt: 400, content: 150_000, alt: 200, author: 100, seoTitle: 120, seoDescription: 320 } as const;
+export const BLOG_LIMITS = { title: 200, excerpt: 400, content: 150_000, author: 100, seoTitle: 120, seoDescription: 320 } as const;
 
 type Suffix<K extends string> = `${K}En` | `${K}Bn`;
-type TextKey = "title" | "excerpt" | "content" | "slugs" | "imageAlt" | "author" | "tags" | "seoTitle" | "seoDescription";
-export type BlogForm = Record<Suffix<TextKey>, string> & { category: string; image: UploadedImage | null };
+type TextKey = "title" | "excerpt" | "content" | "slugs" | "author" | "tags" | "seoTitle" | "seoDescription";
+export type BlogForm = Record<Suffix<TextKey>, string> & { category: string };
 
 /** "title" + "bn" = "titleBn": the form is flat so server messages ("title.bn") land on the right input. */
 export const keyOf = <K extends TextKey>(name: K, lang: Language) => `${name}${lang === "en" ? "En" : "Bn"}` as Suffix<K>;
-const TEXT_KEYS: TextKey[] = ["title", "excerpt", "content", "slugs", "imageAlt", "author", "tags", "seoTitle", "seoDescription"];
-export const BLOG_FIELDS = [...TEXT_KEYS.flatMap((k) => LANGUAGES.map((l) => keyOf(k, l))), "category", "image"];
-export const BLOG_ALIASES = { featuredImage: "image" };
+const TEXT_KEYS: TextKey[] = ["title", "excerpt", "content", "slugs", "author", "tags", "seoTitle", "seoDescription"];
+export const BLOG_FIELDS = [...TEXT_KEYS.flatMap((k) => LANGUAGES.map((l) => keyOf(k, l))), "category"];
 
 const pairs = (get: (name: TextKey, lang: Language) => string) =>
   Object.fromEntries(TEXT_KEYS.flatMap((k) => LANGUAGES.map((l) => [keyOf(k, l), get(k, l)]))) as Record<Suffix<TextKey>, string>;
 
-export const emptyBlogForm = (author = ""): BlogForm => ({ ...pairs(() => ""), authorEn: author, category: "", image: null });
+export const emptyBlogForm = (author = ""): BlogForm => ({ ...pairs(() => ""), authorEn: author, category: "" });
 
 export const blogFromRecord = (r: AdminBlog): BlogForm => ({
   ...pairs((k, l) => (k === "tags" ? r.tags[l].join(", ") : (r[k]?.[l] ?? ""))),
   category: r.category ?? "",
-  image: r.featuredImage ? { ...r.featuredImage } : null,
 });
 
 /** Words in the text; an article that is only empty paragraphs has none. */
@@ -54,7 +51,6 @@ export function validateBlog(f: BlogForm): FormErrors {
     const name = l === "en" ? "English" : "Bangla";
     checkText(e, keyOf("title", l), f[keyOf("title", l)], `The ${name} title`, 0, BLOG_LIMITS.title, false);
     checkText(e, keyOf("excerpt", l), f[keyOf("excerpt", l)], `The ${name} description`, 0, BLOG_LIMITS.excerpt, false);
-    checkText(e, keyOf("imageAlt", l), f[keyOf("imageAlt", l)], `The ${name} picture description`, 0, BLOG_LIMITS.alt, false);
     checkText(e, keyOf("author", l), f[keyOf("author", l)], `The ${name} author name`, 0, BLOG_LIMITS.author, false);
     checkText(e, keyOf("seoTitle", l), f[keyOf("seoTitle", l)], `The ${name} SEO title`, 0, BLOG_LIMITS.seoTitle, false);
     checkText(e, keyOf("seoDescription", l), f[keyOf("seoDescription", l)], `The ${name} SEO description`, 0, BLOG_LIMITS.seoDescription, false);
@@ -83,12 +79,11 @@ export function publishProblems(f: BlogForm): FormErrors {
 export function blogToPayload(f: BlogForm): Record<string, unknown> {
   const both = (k: TextKey) => ({ en: f[keyOf(k, "en")].trim(), bn: f[keyOf(k, "bn")].trim() });
   return {
-    title: both("title"), excerpt: both("excerpt"), content: both("content"), imageAlt: both("imageAlt"), author: both("author"),
+    title: both("title"), excerpt: both("excerpt"), content: both("content"), author: both("author"),
     seoTitle: both("seoTitle"), seoDescription: both("seoDescription"),
     slugs: { en: f.slugsEn.trim().toLowerCase(), bn: f.slugsBn.trim().toLowerCase() },
     tags: { en: parseTags(f.tagsEn), bn: parseTags(f.tagsBn) },
     category: f.category || null,
-    featuredImage: imageRef(f.image),
   };
 }
 

@@ -45,7 +45,6 @@ export function blogSchema(a: BlogArticle, url: string, orgName: string): Record
     dateModified: a.updated ?? a.date,
     author: a.author ? { "@type": "Person", name: a.author } : publisher,
     publisher,
-    ...(a.image && { image: a.image.url }),
     ...(a.category && { articleSection: a.category.name }),
     ...(a.tags.length > 0 && { keywords: a.tags.join(", ") }),
   };

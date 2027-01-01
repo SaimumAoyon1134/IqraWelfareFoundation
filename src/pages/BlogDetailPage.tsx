@@ -71,7 +71,7 @@ export default function BlogDetailPage() {
       {a && (
         <>
           <Seo
-            title={a.seo.title} description={a.seo.description} path={`/blog/${a.slug}`} image={a.image?.url} imageAlt={a.image?.alt} language={a.language}
+            title={a.seo.title} description={a.seo.description} path={`/blog/${a.slug}`} language={a.language}
             article={{ published: a.date, modified: a.updated, section: a.category?.name, tags: a.tags }}
             alternates={a.slugs.en && a.slugs.bn ? { en: `/blog/${a.slugs.en}`, bn: `/blog/${a.slugs.bn}` } : undefined}
           />

@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { Badge, Button, Card, LazyImage } from "@/components/common";
+import { Badge, Button, Card } from "@/components/common";
 import { useLanguage } from "@/hooks/useLanguage";
 import type { BlogCard as BlogCardData } from "@/types/blog";
 import { ArticleMeta } from "./ArticleMeta";
@@ -17,10 +17,6 @@ export const BlogCard = memo(function BlogCard({ item, as: Title = "h3" }: { ite
   const to = `/blog/${item.slug}`;
   return (
     <Card interactive className="flex h-full w-full flex-col">
-      <LazyImage
-        src={item.image?.url} srcSet={item.image?.srcSet ?? undefined} alt={item.image?.alt ?? item.title} aspect="aspect-[16/10]"
-        sizes="(min-width:1024px) 30vw, (min-width:768px) 50vw, 100vw" imgClassName="group-hover/card:scale-[1.03]"
-      />
       <article className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-2">
           {item.category && <Badge>{item.category.name}</Badge>}
@@ -49,26 +45,20 @@ export function FeaturedArticle({ item }: { item: BlogCardData }) {
   const { t, language } = useLanguage();
   const to = `/blog/${item.slug}`;
   return (
-    <article className="group/card grid items-center gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14">
-      <LazyImage
-        src={item.image?.url} srcSet={item.image?.srcSet ?? undefined} alt={item.image?.alt ?? item.title} aspect="aspect-[16/10]" priority
-        sizes="(min-width:1024px) 55vw, 100vw" className="rounded-3xl shadow-lift" imgClassName="group-hover/card:scale-[1.02]"
-      />
-      <div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge tone="dark">{t.blog.featured}</Badge>
-          {item.category && <Badge className="bg-white">{item.category.name}</Badge>}
-          <OtherLanguage item={item} />
-        </div>
-        <div lang={item.language}>
-          <h2 id="featured-title" className="text-h2 mt-4 text-forest">
-            <Link to={to} className="underline decoration-transparent underline-offset-4 transition-colors hover:decoration-gold">{item.title}</Link>
-          </h2>
-          <p className="text-lead mt-4 line-clamp-4 text-ink/80">{item.excerpt}</p>
-        </div>
-        <ArticleMeta language={language} author={item.author} date={item.date} readingTime={item.readingTime} className="mt-6" />
-        <Button to={to} className="mt-7" rightIcon={<ArrowRight aria-hidden className="h-4 w-4" />}>{t.blog.readArticle}</Button>
+    <article className="max-w-4xl">
+      <div className="flex flex-wrap items-center gap-2">
+        <Badge tone="dark">{t.blog.featured}</Badge>
+        {item.category && <Badge className="bg-white">{item.category.name}</Badge>}
+        <OtherLanguage item={item} />
       </div>
+      <div lang={item.language}>
+        <h2 id="featured-title" className="text-h2 mt-4 text-forest">
+          <Link to={to} className="underline decoration-transparent underline-offset-4 transition-colors hover:decoration-gold">{item.title}</Link>
+        </h2>
+        <p className="text-lead mt-4 line-clamp-4 text-ink/80">{item.excerpt}</p>
+      </div>
+      <ArticleMeta language={language} author={item.author} date={item.date} readingTime={item.readingTime} className="mt-6" />
+      <Button to={to} className="mt-7" rightIcon={<ArrowRight aria-hidden className="h-4 w-4" />}>{t.blog.readArticle}</Button>
     </article>
   );
 }

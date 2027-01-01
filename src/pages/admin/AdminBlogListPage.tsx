@@ -8,7 +8,6 @@ import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { RequireAuth } from "@/components/admin/RequireAuth";
 import { useToast } from "@/components/admin/Toast";
 import { BlogStatusPill, moment } from "@/components/admin/blog/BlogStatus";
-import { thumbUrl } from "@/components/admin/content/forms";
 import { Panel, PanelEmpty, PanelError, PanelSkeleton } from "@/components/admin/dashboard/Panel";
 import { useAsync } from "@/hooks/useAsync";
 import { useAuth } from "@/hooks/useAuth";
@@ -145,10 +144,6 @@ function Body({ refresh, onChanged }: { refresh: number; onChanged: () => void }
       </div>
     );
   };
-  const thumb = (b: AdminBlog) => {
-    const src = thumbUrl(b.featuredImage?.url);
-    return src ? <img src={src} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-lg object-cover ring-1 ring-forest/10" /> : <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-mist text-forest/50"><FileText className="h-6 w-6" /></span>;
-  };
   const title = (b: AdminBlog) => (
     <Link to={`/admin/blogs/${b.id}`} className="block min-w-0 hover:underline">
       <span className="flex items-center gap-1.5 font-semibold text-forest">{b.isFeatured && <Star aria-label="Featured" className="h-4 w-4 shrink-0 fill-gold text-gold" />}<span className="line-clamp-2">{titleOf(b)}</span></span>
@@ -210,7 +205,7 @@ function Body({ refresh, onChanged }: { refresh: number; onChanged: () => void }
                 <tbody className="divide-y divide-forest/10">
                   {data.items.map((b) => (
                     <tr key={b.id}>
-                      <td className="py-3 pr-2"><div className="flex min-w-56 items-center gap-3">{thumb(b)}{title(b)}</div></td>
+                      <td className="py-3 pr-2"><div className="flex min-w-56 items-center gap-3">{title(b)}</div></td>
                       <td className="px-2 py-3 text-sm">{nameOf(b.category)}</td>
                       <td className="px-2 py-3 text-sm">{author(b)}</td>
                       <td className="whitespace-nowrap px-2 py-3"><Languages blog={b} /></td>
@@ -225,7 +220,7 @@ function Body({ refresh, onChanged }: { refresh: number; onChanged: () => void }
             <ul className="divide-y divide-forest/10 xl:hidden">
               {data.items.map((b) => (
                 <li key={b.id} className="py-4">
-                  <div className="flex items-start gap-3">{thumb(b)}<div className="min-w-0 flex-1">{title(b)}<p className="mt-1 text-sm text-ink/70">{nameOf(b.category)} · {author(b)}</p></div></div>
+                  <div className="flex items-start gap-3"><div className="min-w-0 flex-1">{title(b)}<p className="mt-1 text-sm text-ink/70">{nameOf(b.category)} · {author(b)}</p></div></div>
                   <div className="mt-3 flex flex-wrap items-center gap-2"><BlogStatusPill blog={b} /><Languages blog={b} /><span className="text-sm text-ink/70">{published(b) === "—" ? `edited ${timeAgo(b.updatedAt)}` : published(b)}</span></div>
                   <div className="-ml-2 mt-1">{actions(b)}</div>
                 </li>
