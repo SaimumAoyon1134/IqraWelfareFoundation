@@ -406,7 +406,6 @@ export const bn: DeepStrings<Translation> = {
     errorTitle: "কিছু ভুল হয়েছে",
     retry: "আবার চেষ্টা করুন",
     close: "বন্ধ করুন",
-    imageUnavailable: "ছবি পাওয়া যায়নি",
     empty: "এখানে এখনও কিছু নেই",
     skip: "মূল অংশে যান",
     notFoundTitle: "পাতাটি পাওয়া যায়নি",

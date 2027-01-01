@@ -401,7 +401,6 @@ export const en = {
     errorTitle: "Something went wrong",
     retry: "Try again",
     close: "Close",
-    imageUnavailable: "Image unavailable",
     empty: "Nothing here yet",
     skip: "Skip to content",
     notFoundTitle: "Page not found",
