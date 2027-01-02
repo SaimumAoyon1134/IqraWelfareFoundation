@@ -7,7 +7,7 @@ import type { PageKey } from "@/types";
 
 const ICONS = { facebook: Facebook, youtube: Youtube, instagram: Instagram } as const;
 const QUICK: PageKey[] = ["home", "about", "body", "activities", "blog", "news", "contact"];
-const IMPORTANT: PageKey[] = ["donate", "notices", "photos", "videos"];
+const IMPORTANT: PageKey[] = ["donate", "membership", "members", "notices", "photos", "videos"];
 
 const pathOf = (key: PageKey) => ALL_PAGES.find((p) => p.key === key)?.path ?? "/";
 

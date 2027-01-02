@@ -23,6 +23,9 @@ const GalleryPage = lazyPage(() => import("@/pages/GalleryPage"));
 const VideoGalleryPage = lazyPage(() => import("@/pages/VideoGalleryPage"));
 const DonationPage = lazyPage(() => import("@/pages/DonationPage"));
 const ContactPage = lazyPage(() => import("@/pages/ContactPage"));
+const MembershipPage = lazyPage(() => import("@/pages/MembershipPage"));
+const MembershipTermsPage = lazyPage(() => import("@/pages/MembershipTermsPage"));
+const MembersPage = lazyPage(() => import("@/pages/MembersPage"));
 const DonationResultPage = lazyPage(() => import("@/pages/DonationResultPage"));
 const AdminLoginPage = lazyPage(() => import("@/pages/admin/AdminLoginPage"));
 const AdminDashboardPage = lazyPage(() => import("@/pages/admin/AdminDashboardPage"));
@@ -35,6 +38,9 @@ const AdminNoticeEditPage = lazyPage(() => import("@/pages/admin/AdminNewsPages"
 const AdminBlogListPage = lazyPage(() => import("@/pages/admin/AdminBlogListPage"));
 const AdminBlogEditPage = lazyPage(() => import("@/pages/admin/AdminBlogEditPage"));
 const AdminBlogCategoriesPage = lazyPage(() => import("@/pages/admin/AdminBlogCategoriesPage"));
+const AdminMembershipsPage = lazyPage(() => import("@/pages/admin/AdminMembershipsPage"));
+const AdminMembershipPage = lazyPage(() => import("@/pages/admin/AdminMembershipPage"));
+const AdminSignaturesPage = lazyPage(() => import("@/pages/admin/AdminSignaturesPage"));
 const DesignSystemPage = lazyPage(() => import("@/pages/DesignSystemPage"));
 const NotFoundPage = lazyPage(() => import("@/pages/NotFoundPage"));
 
@@ -50,6 +56,8 @@ const PAGES: Partial<Record<PageKey, LazyExoticComponent<ComponentType>>> = {
   videos: VideoGalleryPage,
   donate: DonationPage,
   contact: ContactPage,
+  membership: MembershipPage,
+  members: MembersPage,
 };
 
 function renderPage(key: PageKey, path: string) {
@@ -80,6 +88,7 @@ export function AppRoutes() {
               <Route path="/activities/:slug" element={<ActivityDetailPage />} />
               <Route path="/news/:slug" element={<NewsDetailPage />} />
               <Route path="/blog/:slug" element={<BlogDetailPage />} />
+              <Route path="/membership/terms" element={<MembershipTermsPage />} />
               <Route path="/donations/result" element={<DonationResultPage />} />
               <Route path="/admin/login" element={<AdminLoginPage />} />
               <Route path="/admin" element={<AdminDashboardPage />} />
@@ -90,6 +99,9 @@ export function AppRoutes() {
               <Route path="/admin/news/:id" element={<AdminNewsEditPage />} />
               <Route path="/admin/notices" element={<AdminNoticesListPage />} />
               <Route path="/admin/notices/:id" element={<AdminNoticeEditPage />} />
+              <Route path="/admin/memberships" element={<AdminMembershipsPage />} />
+              <Route path="/admin/memberships/signatures" element={<AdminSignaturesPage />} />
+              <Route path="/admin/memberships/:id" element={<AdminMembershipPage />} />
               <Route path="/admin/:section" element={<AdminSectionPage />} />
               <Route path="/admin/:section/:id" element={<AdminSectionPage />} />
               <Route path="/admin/:section/*" element={<AdminPlaceholderPage />} />

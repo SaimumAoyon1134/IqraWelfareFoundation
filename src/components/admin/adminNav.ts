@@ -1,9 +1,9 @@
 import {
-  Bell, BookOpenText, CalendarDays, FilePlus2, FolderKanban, HeartHandshake, History, Images, LayoutDashboard, Megaphone, Newspaper, Tags, Users, Video, Wallet,
+  Bell, BadgeCheck, BookOpenText, CalendarDays, FilePlus2, FolderKanban, HeartHandshake, History, Images, LayoutDashboard, Megaphone, Newspaper, Tags, Users, Video, Wallet,
   type LucideIcon,
 } from "lucide-react";
 
-export const NAV_GROUPS = ["Overview", "Blog management", "Content", "Fundraising"] as const;
+export const NAV_GROUPS = ["Overview", "Membership", "Blog management", "Content", "Fundraising"] as const;
 export type NavGroup = (typeof NAV_GROUPS)[number];
 
 export interface AdminNavItem {
@@ -21,6 +21,7 @@ export interface AdminNavItem {
 
 export const ADMIN_NAV: AdminNavItem[] = [
   { label: "Dashboard", to: "/admin", permission: "dashboard:read", icon: LayoutDashboard, group: "Overview", ready: true },
+  { label: "Membership Management", to: "/admin/memberships", permission: "memberships:read", icon: BadgeCheck, group: "Membership", ready: true },
   { label: "All blogs", to: "/admin/blogs", permission: "blogs:read", icon: BookOpenText, group: "Blog management", ready: true, end: true },
   { label: "Create new blog", to: "/admin/blogs/new", permission: "blogs:create", icon: FilePlus2, group: "Blog management", ready: true },
   { label: "Categories", to: "/admin/blogs/categories", permission: "blogs:read", icon: Tags, group: "Blog management", ready: true },

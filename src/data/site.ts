@@ -8,6 +8,8 @@ export const NAV: readonly NavEntry[] = [
     children: [
       { key: "about", path: "/about" },
       { key: "body", path: "/organizational-body" },
+      { key: "membership", path: "/membership", end: true },
+      { key: "members", path: "/members" },
     ],
   },
   { key: "activities", path: "/activities" },

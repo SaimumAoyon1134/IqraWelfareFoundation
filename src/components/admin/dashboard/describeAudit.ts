@@ -53,6 +53,15 @@ export function describeAudit(e: AuditEntry): AuditSentence {
     case "DONATION_GATEWAY_MISMATCH": return mk("flagged a payment that did not match the gateway's record", "warning");
     case "DONATION_EXPORTED": return mk("exported donation records");
     case "DONATIONS_EXPIRED": return mk("closed unpaid checkouts");
+    case "MEMBERSHIP_APPROVED": return mk("approved a membership");
+    case "MEMBERSHIP_REJECTED": return mk("rejected a membership application");
+    case "MEMBERSHIP_EMAIL_SENT": return mk("sent a membership email");
+    case "MEMBERSHIP_EMAIL_FAILED": return mk("could not send a membership email", "warning");
+    case "MEMBERSHIP_NID_VIEWED": return mk("viewed an applicant's NID number");
+    case "MEMBERSHIP_RECEIPT_VIEWED": return mk("downloaded a membership receipt");
+    case "MEMBERSHIP_LISTING_CHANGED": return mk("changed whether a member is publicly listed");
+    case "MEMBERSHIP_SIGNATURE_CHANGED": return mk("changed a receipt signature");
+    case "MEMBERSHIPS_PURGED": return mk("deleted old rejected applications");
     case "PAYMENT_CHANNEL_CREATED": return mk("added a payment channel");
     case "PAYMENT_CHANNEL_UPDATED": return mk("changed a payment channel");
     case "PAYMENT_CHANNEL_VERIFIED": return mk("verified a payment channel");
