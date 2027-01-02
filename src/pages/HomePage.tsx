@@ -2,7 +2,7 @@ import { ChairmanMessage } from "@/components/about/ChairmanMessage";
 import { Seo } from "@/components/common/Seo";
 import {
   AboutPreview, ActivitiesPreview, CallToAction,
-  GalleryPreview, HeroSection, NewsPreview,
+  GalleryPreview, HeroSection, MembersPreview, NewsPreview,
 } from "@/components/home";
 
 export default function HomePage() {
@@ -15,6 +15,7 @@ export default function HomePage() {
       {/* <ImpactStats /> */}
       <ActivitiesPreview />
       {/* <FeaturedCampaigns /> */}
+      <MembersPreview />
       <NewsPreview />
       <GalleryPreview />
       <CallToAction />

@@ -130,3 +130,10 @@ Activities, events, projects, team members and history timeline use the same lis
 - Article HTML is cleaned by the server and displayed by `RichText.tsx`, which rebuilds it as React elements and never injects HTML.
 
 The sitemap gets the articles that are published when the site is built; newer ones are added by the next build.
+
+## Memberships
+- Pages: `/membership` (form), `/membership/terms`, `/members`; admin: `/admin/memberships`, `/admin/memberships/:id`, `/admin/memberships/signatures`. Calls are in `src/services/membershipService.ts`.
+- There is no sample data: without the API the directory is empty and the form says it could not reach the server.
+- The fee and bKash number shown to visitors are in `src/data/membership.ts`; the server sets the real fee itself. Change both together.
+- The terms and privacy text is in `src/data/membershipTerms.ts`. The foundation must approve it.
+- Deploy the API (and its database indexes) before the website. Rules, email settings and PDFs: `docs/MEMBERSHIPS.md` in the backend.

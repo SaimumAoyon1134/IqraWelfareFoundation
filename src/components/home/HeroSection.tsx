@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import { Button, Container } from "@/components/common";
 import { AyahCarousel } from "@/components/quran";
 import { GeometricPattern } from "@/components/quran/GeometricPattern";
@@ -77,6 +78,14 @@ export function HeroSection() {
           <div className="hero-fade mt-9 flex flex-wrap gap-3 sm:gap-4">
             <Button to="/donations" variant="gold" size="lg">{t.nav.donateCta}</Button>
             <Button to="/activities" variant="outline-light" size="lg">{t.home.exploreCta}</Button>
+          </div>
+
+          <div className="hero-fade mt-9 max-w-xl border-l-2 border-gold pl-5">
+            <p className="text-white/85">{t.membership.heroText}</p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Button to="/membership" variant="outline-light" className="border-gold! text-gold! hover:bg-gold! hover:text-forest-dark!">{t.membership.cta}</Button>
+              <Link to="/members" className="py-2 font-semibold text-white underline decoration-gold underline-offset-4 transition-colors hover:text-gold">{t.membership.explore}</Link>
+            </div>
           </div>
         </div>
 
